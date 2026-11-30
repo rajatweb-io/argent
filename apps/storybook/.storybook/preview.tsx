@@ -30,8 +30,8 @@ const preview: Preview = {
       toolbar: { title: 'Finish', items: ['satin', 'brushed', 'mirror'], dynamicTitle: true },
     },
     surface: {
-      description: 'What core components sit on',
-      toolbar: { title: 'Surface', items: ['plate', 'oxidised plate', 'page'], dynamicTitle: true },
+      description: 'Preview core components on a plate',
+      toolbar: { title: 'Surface', items: ['page', 'plate', 'oxidised plate'], dynamicTitle: true },
     },
     corners: {
       description: 'Corners',
@@ -55,7 +55,7 @@ const preview: Preview = {
     metal: 'sterling',
     finish: 'brushed',
     corners: 'round',
-    surface: import.meta.env.STORYBOOK_SURFACE ?? 'plate',
+    surface: import.meta.env.STORYBOOK_SURFACE ?? 'page',
     theme: import.meta.env.STORYBOOK_THEME ?? 'dark',
   },
   decorators: [

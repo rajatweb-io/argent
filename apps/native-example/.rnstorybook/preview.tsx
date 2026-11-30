@@ -1,4 +1,4 @@
-import { ArgentProvider, Plate, useTheme, type ThemePreference } from '@rajatweb/argent-native'
+import { ArgentProvider, useTheme, type ThemePreference } from '@rajatweb/argent-native'
 import type { Preview } from '@storybook/react-native'
 import { useSyncExternalStore, type ReactNode } from 'react'
 import { Pressable, ScrollView, Text, View } from 'react-native'
@@ -63,17 +63,9 @@ function Themed({ children }: { children: ReactNode }) {
 
 const preview: Preview = {
   decorators: [
-    (Story, { title }) => (
+    (Story) => (
       <Themed>
-        {title.startsWith('Core/') ? (
-          <View style={{ padding: 14, borderRadius: 34, backgroundColor: '#08090b' }}>
-            <Plate label="Surface" style={{ padding: 24 }}>
-              <Story />
-            </Plate>
-          </View>
-        ) : (
-          <Story />
-        )}
+        <Story />
       </Themed>
     ),
   ],
