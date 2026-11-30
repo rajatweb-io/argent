@@ -50,6 +50,16 @@ const pairs = [
   ),
 ]
 
+/** Paints a translucent colour over an opaque one. */
+function over(top: string, bottom: string): string {
+  const [t, b] = [parseHex(top), parseHex(bottom)]
+  const mix = (x: number, y: number) =>
+    Math.round(x * t.a + y * (1 - t.a))
+      .toString(16)
+      .padStart(2, '0')
+  return `#${mix(t.r, b.r)}${mix(t.g, b.g)}${mix(t.b, b.b)}`
+}
+
 describe.each(Object.keys(themes))('%s theme contrast', (theme) => {
   const color = (path: string) =>
     String(themes[theme]!.find((t) => t.path.join('.') === `color.${path}`)!.value)
@@ -57,4 +67,15 @@ describe.each(Object.keys(themes))('%s theme contrast', (theme) => {
   it.each(pairs)('%s on %s is at least %d:1', (fg, bg, min) => {
     expect(contrast(color(fg), color(bg))).toBeGreaterThanOrEqual(min)
   })
+
+  const soft = [
+    ['accent.text', 'accent.soft'],
+    ...['success', 'warning', 'danger', 'info'].map((x) => [`status.${x}`, `status.${x}Soft`]),
+  ] as [string, string][]
+  it.each(soft.flatMap(([fg, fill]) => backgrounds.map((bg) => [fg, fill, bg] as const)))(
+    '%s on %s over %s is at least 4.5:1',
+    (fg, fill, bg) => {
+      expect(contrast(color(fg), over(color(fill), color(bg)))).toBeGreaterThanOrEqual(4.5)
+    },
+  )
 })

@@ -1,0 +1,46 @@
+.argent-accordion {
+  color: var(--argent-color-text-primary);
+  font-family: var(--argent-font-family-sans);
+}
+
+.argent-accordion__item {
+  border-bottom: var(--argent-border-thin) solid var(--argent-color-border-subtle);
+}
+
+.argent-accordion__heading {
+  margin: 0;
+  font-size: var(--argent-font-size-md);
+}
+
+.argent-accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--argent-space-4);
+  width: 100%;
+  min-height: var(--argent-size-control-lg);
+  padding: var(--argent-space-2) var(--argent-space-1);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--argent-font-weight-medium);
+  text-align: start;
+  cursor: pointer;
+}
+
+.argent-accordion__trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.argent-accordion__trigger[data-state='open'] .argent-chevron {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+.argent-accordion__body {
+  padding: 0 var(--argent-space-1) var(--argent-space-4);
+  color: var(--argent-color-text-secondary);
+  line-height: var(--argent-font-leading-normal);
+}

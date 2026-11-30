@@ -76,6 +76,38 @@
       },
       "on": {
         "$value": "#0c0d12"
+      },
+      "successSoft": {
+        "$value": "{color.status.success}",
+        "$extensions": {
+          "io.rajatweb": {
+            "alpha": 0.16
+          }
+        }
+      },
+      "warningSoft": {
+        "$value": "{color.status.warning}",
+        "$extensions": {
+          "io.rajatweb": {
+            "alpha": 0.16
+          }
+        }
+      },
+      "dangerSoft": {
+        "$value": "{color.status.danger}",
+        "$extensions": {
+          "io.rajatweb": {
+            "alpha": 0.16
+          }
+        }
+      },
+      "infoSoft": {
+        "$value": "{color.status.info}",
+        "$extensions": {
+          "io.rajatweb": {
+            "alpha": 0.16
+          }
+        }
       }
     },
     "glass": {

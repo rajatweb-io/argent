@@ -14,6 +14,8 @@ Nothing is on npm yet; v0.1 is in progress.
 
 ## Web
 
+Built on Radix UI.
+
 ```tsx
 import '@rajatweb/argent/styles.css'
 import { GlowButton, ThemeToggle } from '@rajatweb/argent'
@@ -38,6 +40,15 @@ import { ArgentProvider, GlowButton } from '@rajatweb/argent-native'
 </ArgentProvider>
 ```
 
+## Components
+
+Every component below is on web and React Native, except ThemeToggle, which is web only.
+
+- **Core:** Accordion, Badge, Button, Checkbox, Dialog, IconButton, Input, Popover, RadioGroup, Select, Switch, Tabs, Textarea, Toast, Tooltip
+- **Signature:** GlowButton, ThemeToggle
+
+Values report through `onValueChange`, `onCheckedChange` and `onOpenChange` on both platforms. On React Native, Select opens a bottom sheet and Tooltip opens on a long press.
+
 ## How it fits together
 
 ```
@@ -56,7 +67,8 @@ nvm use
 npm install
 npm run build
 npm run storybook   # web, http://localhost:6006
-npm run example     # native, press i for the iOS simulator
+npm run storybook:native   # native, press i for the iOS simulator
+npm run example     # native demo app
 npm test             # unit, native and Storybook tests
 ```
 

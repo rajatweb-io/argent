@@ -1,0 +1,5 @@
+.argent-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--argent-space-3);
+}

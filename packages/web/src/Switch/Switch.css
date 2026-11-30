@@ -1,0 +1,36 @@
+.argent-switch {
+  flex: none;
+  box-sizing: border-box;
+  width: 44px;
+  height: 26px;
+  padding: 2px;
+  border: var(--argent-border-thin) solid var(--argent-color-border-control);
+  border-radius: var(--argent-radius-full);
+  background: var(--argent-color-bg-surface);
+  cursor: pointer;
+}
+
+.argent-switch[data-state='checked'] {
+  border-color: var(--argent-color-accent-solid);
+  background: var(--argent-color-accent-solid);
+}
+
+.argent-switch__thumb {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--argent-color-border-control);
+  transition: transform var(--argent-motion-duration-fast) var(--argent-motion-easing-standard);
+}
+
+.argent-switch__thumb[data-state='checked'] {
+  background: var(--argent-color-accent-on);
+  transform: translateX(18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .argent-switch__thumb {
+    transition: none;
+  }
+}

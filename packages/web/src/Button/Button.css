@@ -1,0 +1,114 @@
+.argent-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--argent-space-2);
+  box-sizing: border-box;
+  border: var(--argent-border-thin) solid transparent;
+  border-radius: var(--argent-radius-md);
+  font-family: var(--argent-font-family-sans);
+  font-weight: var(--argent-font-weight-semibold);
+  line-height: var(--argent-font-leading-tight);
+  cursor: pointer;
+}
+
+.argent-button[data-size='sm'] {
+  min-height: var(--argent-size-control-sm);
+  padding: 0 var(--argent-space-3);
+  font-size: var(--argent-font-size-sm);
+}
+
+.argent-button[data-size='md'] {
+  min-height: var(--argent-size-control-md);
+  padding: 0 var(--argent-space-4);
+  font-size: var(--argent-font-size-md);
+}
+
+.argent-button[data-size='lg'] {
+  min-height: var(--argent-size-control-lg);
+  padding: 0 var(--argent-space-6);
+  font-size: var(--argent-font-size-lg);
+}
+
+.argent-button[data-icon-only] {
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+.argent-button[data-icon-only][data-size='sm'] {
+  width: var(--argent-size-control-sm);
+}
+
+.argent-button[data-icon-only][data-size='md'] {
+  width: var(--argent-size-control-md);
+}
+
+.argent-button[data-icon-only][data-size='lg'] {
+  width: var(--argent-size-control-lg);
+}
+
+.argent-button[data-full-width] {
+  width: 100%;
+}
+
+.argent-button[data-variant='solid'] {
+  background: var(--argent-color-accent-solid);
+  color: var(--argent-color-accent-on);
+}
+
+.argent-button[data-variant='outline'] {
+  border-color: var(--argent-color-border-control);
+  background: transparent;
+  color: var(--argent-color-text-primary);
+}
+
+.argent-button[data-variant='ghost'] {
+  background: transparent;
+  color: var(--argent-color-accent-text);
+}
+
+.argent-button[data-variant='danger'] {
+  background: var(--argent-color-status-danger);
+  color: var(--argent-color-status-on);
+}
+
+@media (hover: hover) {
+  .argent-button[data-variant='solid']:not(:disabled, [aria-disabled='true']):hover {
+    background: var(--argent-color-accent-hover);
+  }
+
+  .argent-button:is([data-variant='outline'], [data-variant='ghost']):not(
+      :disabled,
+      [aria-disabled='true']
+    ):hover {
+    background: var(--argent-color-accent-soft);
+  }
+
+  .argent-button[data-variant='danger']:not(:disabled, [aria-disabled='true']):hover {
+    filter: brightness(1.08);
+  }
+}
+
+.argent-button[data-variant='solid']:not(:disabled, [aria-disabled='true']):active {
+  background: var(--argent-color-accent-active);
+}
+
+.argent-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.argent-button[aria-disabled='true'] {
+  cursor: default;
+}
+
+.argent-button__spinner {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  box-sizing: border-box;
+  border: 2px solid currentcolor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: argent-spin 0.8s linear infinite;
+}

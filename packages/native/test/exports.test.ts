@@ -5,6 +5,8 @@ import { expect, it } from 'vitest'
 // React Native cannot be imported under Node, so this reads the entry file instead.
 it('exports exactly the native components in the manifest', () => {
   const source = readFileSync(new URL('../src/index.ts', import.meta.url), 'utf8')
-  const exported = [...source.matchAll(/export \{ (\w+),.*from '\.\/(\w+)\/\1'/g)].map((m) => m[1])
+  const exported = [...source.matchAll(/export \{ (\w+),[^}]*\} from '\.\/\w+\/\w+'/g)].map(
+    (m) => m[1],
+  )
   expect(exported.sort()).toEqual(componentsFor('native'))
 })

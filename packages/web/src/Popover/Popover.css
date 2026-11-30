@@ -1,0 +1,9 @@
+.argent-popover {
+  max-width: min(20rem, calc(100vw - 32px));
+  padding: var(--argent-space-4);
+  line-height: var(--argent-font-leading-normal);
+}
+
+.argent-popover:focus {
+  outline: none;
+}

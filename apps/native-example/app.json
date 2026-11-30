@@ -6,7 +6,10 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "ios": { "supportsTablet": true, "bundleIdentifier": "io.rajatweb.argent.example" },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "io.rajatweb.argent.example"
+    },
     "android": {
       "package": "io.rajatweb.argent.example",
       "adaptiveIcon": {
@@ -15,6 +18,7 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       }
-    }
+    },
+    "plugins": ["@react-native-community/datetimepicker"]
   }
 }

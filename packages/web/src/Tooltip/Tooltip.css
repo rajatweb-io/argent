@@ -1,0 +1,11 @@
+.argent-tooltip {
+  z-index: var(--argent-z-tooltip);
+  max-width: 16rem;
+  padding: var(--argent-space-2) var(--argent-space-3);
+  border-radius: var(--argent-radius-sm);
+  background: var(--argent-color-text-primary);
+  color: var(--argent-color-bg-canvas);
+  font-family: var(--argent-font-family-sans);
+  font-size: var(--argent-font-size-sm);
+  line-height: var(--argent-font-leading-snug);
+}

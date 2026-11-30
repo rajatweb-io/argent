@@ -1,8 +1,9 @@
 import { registerRootComponent } from 'expo'
 
-import App from './App'
+// `npm run storybook` sets this. Metro leaves Storybook out of the bundle otherwise.
+const App =
+  process.env.EXPO_PUBLIC_STORYBOOK === 'true'
+    ? require('./.rnstorybook').default
+    : require('./App').default
 
-// registerRootComponent calls AppRegistry.registerComponent('main', () => App);
-// It also ensures that whether you load the app in Expo Go or in a native build,
-// the environment is set up appropriately
 registerRootComponent(App)

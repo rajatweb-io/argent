@@ -6,7 +6,13 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig([
-  globalIgnores(['**/dist', 'coverage', '**/.expo']),
+  globalIgnores([
+    '**/storybook.requires.ts',
+    '**/dist-storybook',
+    '**/dist',
+    'coverage',
+    '**/.expo',
+  ]),
   {
     files: ['**/*.{ts,tsx,js,cjs}'],
     extends: [js.configs.recommended, tseslint.configs.recommended],
@@ -18,7 +24,7 @@ export default defineConfig([
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ['**/*.cjs'],
+    files: ['**/*.cjs', 'apps/native-example/index.ts'],
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
   {

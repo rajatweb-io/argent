@@ -1,0 +1,96 @@
+.argent-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--argent-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--argent-color-text-primary);
+  font-family: var(--argent-font-family-sans);
+}
+
+.argent-field__label {
+  padding: 0;
+  font-size: var(--argent-font-size-sm);
+  font-weight: var(--argent-font-weight-medium);
+}
+
+.argent-field__hint,
+.argent-field__error {
+  margin: 0;
+  font-size: var(--argent-font-size-sm);
+  line-height: var(--argent-font-leading-normal);
+}
+
+.argent-field__hint {
+  color: var(--argent-color-text-muted);
+}
+
+.argent-field__error {
+  color: var(--argent-color-status-danger);
+}
+
+.argent-control {
+  box-sizing: border-box;
+  width: 100%;
+  border: var(--argent-border-thin) solid var(--argent-color-border-control);
+  border-radius: var(--argent-radius-md);
+  background: var(--argent-color-bg-surface);
+  color: var(--argent-color-text-primary);
+  font-family: inherit;
+  font-size: var(--argent-font-size-md);
+  line-height: var(--argent-font-leading-normal);
+}
+
+.argent-control::placeholder,
+.argent-control[data-placeholder] {
+  color: var(--argent-color-text-muted);
+  opacity: 1;
+}
+
+.argent-control[data-size='sm'] {
+  min-height: var(--argent-size-control-sm);
+  padding: 0 var(--argent-space-3);
+  font-size: var(--argent-font-size-sm);
+}
+
+.argent-control[data-size='md'] {
+  min-height: var(--argent-size-control-md);
+  padding: 0 var(--argent-space-3);
+}
+
+.argent-control[data-size='lg'] {
+  min-height: var(--argent-size-control-lg);
+  padding: 0 var(--argent-space-4);
+  font-size: var(--argent-font-size-lg);
+}
+
+.argent-control[aria-invalid='true'] {
+  border-color: var(--argent-color-status-danger);
+}
+
+.argent-control:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+textarea.argent-control {
+  padding: var(--argent-space-2) var(--argent-space-3);
+  resize: vertical;
+}
+
+:is(
+  .argent-button,
+  .argent-control,
+  .argent-checkbox,
+  .argent-radio,
+  .argent-switch,
+  .argent-tabs__tab,
+  .argent-tabs__panel,
+  .argent-accordion__trigger,
+  .argent-close
+):focus-visible {
+  outline: var(--argent-border-thick) solid var(--argent-color-focus-ring);
+  outline-offset: 2px;
+}

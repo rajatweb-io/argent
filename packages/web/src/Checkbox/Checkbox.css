@@ -1,0 +1,60 @@
+.argent-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--argent-space-3);
+  color: var(--argent-color-text-primary);
+  font-family: var(--argent-font-family-sans);
+  font-size: var(--argent-font-size-md);
+  line-height: var(--argent-font-leading-normal);
+}
+
+.argent-choice:has(:disabled) label {
+  opacity: 0.5;
+}
+
+.argent-checkbox,
+.argent-radio {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: var(--argent-border-thin) solid var(--argent-color-border-control);
+  border-radius: var(--argent-radius-sm);
+  background: var(--argent-color-bg-surface);
+  color: var(--argent-color-accent-on);
+  cursor: pointer;
+}
+
+.argent-radio {
+  border-radius: var(--argent-radius-full);
+}
+
+.argent-checkbox > span,
+.argent-radio > span {
+  display: flex;
+}
+
+.argent-checkbox[data-state='checked'],
+.argent-radio[data-state='checked'] {
+  border-color: var(--argent-color-accent-solid);
+  background: var(--argent-color-accent-solid);
+}
+
+.argent-radio > span::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.argent-checkbox:disabled,
+.argent-radio:disabled,
+.argent-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

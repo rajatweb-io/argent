@@ -8,12 +8,29 @@
     "ios": "expo start --ios",
     "android": "expo start --android",
     "typecheck": "tsc -p tsconfig.json",
-    "bundle": "expo export --platform ios --platform android --output-dir dist"
+    "bundle": "expo export --platform ios --platform android --output-dir dist",
+    "storybook": "EXPO_PUBLIC_STORYBOOK=true expo start",
+    "bundle:storybook": "EXPO_PUBLIC_STORYBOOK=true expo export --platform ios --platform android --output-dir dist-storybook"
   },
   "dependencies": {
     "@rajatweb/argent-native": "^0.0.0",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-community/datetimepicker": "9.2.1",
+    "@react-native-community/slider": "5.2.1",
     "expo": "~58.1.0",
     "react": "19.3.0",
-    "react-native": "0.88.1"
+    "react-native": "0.88.1",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-worklets": "0.13.0"
+  },
+  "devDependencies": {
+    "@gorhom/bottom-sheet": "^5.2.14",
+    "@storybook/addon-ondevice-actions": "^10.7.3",
+    "@storybook/addon-ondevice-controls": "^10.7.3",
+    "@storybook/react-native": "^10.7.3",
+    "@storybook/react-native-ui-lite": "^10.7.3",
+    "storybook": "^10.6.9"
   }
 }

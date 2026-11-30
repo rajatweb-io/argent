@@ -1,0 +1,58 @@
+.argent-badge {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 2px var(--argent-space-2);
+  border-radius: var(--argent-radius-full);
+  background: var(--argent-color-accent-soft);
+  color: var(--argent-color-accent-text);
+  font-family: var(--argent-font-family-sans);
+  font-size: var(--argent-font-size-xs);
+  font-weight: var(--argent-font-weight-semibold);
+  line-height: var(--argent-font-leading-normal);
+}
+
+.argent-badge[data-variant='solid'] {
+  background: var(--argent-color-accent-solid);
+  color: var(--argent-color-accent-on);
+}
+
+.argent-badge[data-tone='success'] {
+  background: var(--argent-color-status-success-soft);
+  color: var(--argent-color-status-success);
+}
+
+.argent-badge[data-tone='success'][data-variant='solid'] {
+  background: var(--argent-color-status-success);
+  color: var(--argent-color-status-on);
+}
+
+.argent-badge[data-tone='warning'] {
+  background: var(--argent-color-status-warning-soft);
+  color: var(--argent-color-status-warning);
+}
+
+.argent-badge[data-tone='warning'][data-variant='solid'] {
+  background: var(--argent-color-status-warning);
+  color: var(--argent-color-status-on);
+}
+
+.argent-badge[data-tone='danger'] {
+  background: var(--argent-color-status-danger-soft);
+  color: var(--argent-color-status-danger);
+}
+
+.argent-badge[data-tone='danger'][data-variant='solid'] {
+  background: var(--argent-color-status-danger);
+  color: var(--argent-color-status-on);
+}
+
+.argent-badge[data-tone='info'] {
+  background: var(--argent-color-status-info-soft);
+  color: var(--argent-color-status-info);
+}
+
+.argent-badge[data-tone='info'][data-variant='solid'] {
+  background: var(--argent-color-status-info);
+  color: var(--argent-color-status-on);
+}

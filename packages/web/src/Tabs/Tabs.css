@@ -1,0 +1,43 @@
+.argent-tabs {
+  color: var(--argent-color-text-primary);
+  font-family: var(--argent-font-family-sans);
+}
+
+.argent-tabs__list {
+  display: flex;
+  gap: var(--argent-space-1);
+  overflow-x: auto;
+  border-bottom: var(--argent-border-thin) solid var(--argent-color-border-subtle);
+}
+
+.argent-tabs__tab {
+  flex: none;
+  min-height: var(--argent-size-touch-min);
+  padding: 0 var(--argent-space-4);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--argent-color-text-secondary);
+  font: inherit;
+  font-weight: var(--argent-font-weight-medium);
+  cursor: pointer;
+}
+
+.argent-tabs__tab[data-state='active'] {
+  border-bottom-color: var(--argent-color-accent-solid);
+  color: var(--argent-color-text-primary);
+}
+
+.argent-tabs__tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.argent-tabs__tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.argent-tabs__panel {
+  padding: var(--argent-space-4) 0;
+  line-height: var(--argent-font-leading-normal);
+}

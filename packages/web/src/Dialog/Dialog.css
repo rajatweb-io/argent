@@ -1,0 +1,74 @@
+.argent-overlay {
+  position: fixed;
+  z-index: var(--argent-z-overlay);
+  inset: 0;
+  background: var(--argent-color-overlay);
+}
+
+.argent-dialog {
+  position: fixed;
+  z-index: var(--argent-z-dialog);
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--argent-space-4);
+  width: min(32rem, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: var(--argent-space-6);
+  overflow: auto;
+  border-radius: var(--argent-radius-xl);
+  box-shadow: var(--argent-shadow-lg);
+  transform: translate(-50%, -50%);
+}
+
+.argent-dialog:focus {
+  outline: none;
+}
+
+.argent-dialog__title {
+  margin: 0;
+  padding-inline-end: var(--argent-space-10);
+  font-size: var(--argent-font-size-xl);
+  line-height: var(--argent-font-leading-snug);
+}
+
+.argent-dialog__description {
+  margin: 0;
+  color: var(--argent-color-text-secondary);
+  line-height: var(--argent-font-leading-normal);
+}
+
+.argent-dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--argent-space-3);
+}
+
+.argent-close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--argent-radius-full);
+  background: transparent;
+  color: var(--argent-color-text-secondary);
+  font-size: 1.375rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.argent-close:hover {
+  background: var(--argent-color-accent-soft);
+}
+
+.argent-dialog__close {
+  position: absolute;
+  top: var(--argent-space-4);
+  inset-inline-end: var(--argent-space-4);
+}

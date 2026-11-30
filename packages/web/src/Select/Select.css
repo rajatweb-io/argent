@@ -1,0 +1,57 @@
+.argent-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--argent-space-3);
+  text-align: start;
+  cursor: pointer;
+}
+
+.argent-chevron {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.argent-popup {
+  z-index: var(--argent-z-popover);
+  box-sizing: border-box;
+  border: var(--argent-border-thin) solid var(--argent-color-border-subtle);
+  border-radius: var(--argent-radius-lg);
+  background: var(--argent-color-bg-raised);
+  box-shadow: var(--argent-shadow-md);
+  color: var(--argent-color-text-primary);
+  font-family: var(--argent-font-family-sans);
+}
+
+.argent-select__content {
+  width: var(--radix-select-trigger-width);
+  max-height: var(--radix-select-content-available-height);
+  padding: var(--argent-space-1);
+}
+
+.argent-select__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--argent-size-control-md);
+  padding: 0 var(--argent-space-3);
+  border-radius: var(--argent-radius-md);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+
+.argent-select__item[data-highlighted] {
+  background: var(--argent-color-accent-solid);
+  color: var(--argent-color-accent-on);
+}
+
+.argent-select__item[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

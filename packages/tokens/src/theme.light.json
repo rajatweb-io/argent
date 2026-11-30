@@ -63,7 +63,7 @@
     },
     "status": {
       "success": {
-        "$value": "#1d7a4a"
+        "$value": "#17673e"
       },
       "warning": {
         "$value": "#8a5a00"
@@ -76,6 +76,38 @@
       },
       "on": {
         "$value": "#ffffff"
+      },
+      "successSoft": {
+        "$value": "{color.status.success}",
+        "$extensions": {
+          "io.rajatweb": {
+            "alpha": 0.1
+          }
+        }
+      },
+      "warningSoft": {
+        "$value": "{color.status.warning}",
+        "$extensions": {
+          "io.rajatweb": {
+            "alpha": 0.1
+          }
+        }
+      },
+      "dangerSoft": {
+        "$value": "{color.status.danger}",
+        "$extensions": {
+          "io.rajatweb": {
+            "alpha": 0.1
+          }
+        }
+      },
+      "infoSoft": {
+        "$value": "{color.status.info}",
+        "$extensions": {
+          "io.rajatweb": {
+            "alpha": 0.1
+          }
+        }
       }
     },
     "glass": {
