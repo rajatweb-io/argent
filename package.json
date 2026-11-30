@@ -26,12 +26,15 @@
     "typecheck": "tsc --noEmit && npm run typecheck -w packages/core -w packages/web -w packages/native -w apps/storybook -w apps/native-example",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run",
+    "test": "npm run test:unit && npm run test:native && npm run test:storybook",
     "test:watch": "vitest",
     "changeset": "changeset",
     "version-packages": "changeset version && npm install --package-lock-only",
     "release": "npm run build && changeset publish",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test:unit": "vitest run",
+    "test:native": "npm test -w packages/native",
+    "test:storybook": "npm test -w apps/storybook"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",

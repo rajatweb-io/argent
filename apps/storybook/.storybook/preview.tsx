@@ -1,7 +1,6 @@
 import '@rajatweb/argent/styles.css'
-import { setTheme } from '@rajatweb/argent'
+import { setTheme, type ThemePreference } from '@rajatweb/argent'
 import type { Preview } from '@storybook/react-vite'
-import { useEffect } from 'react'
 import './preview.css'
 
 const preview: Preview = {
@@ -18,12 +17,12 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { theme: 'dark' },
-  decorators: [
-    (Story, { globals }) => {
-      const theme = globals.theme as 'dark' | 'light' | 'system'
-      useEffect(() => setTheme(theme, { persist: false }), [theme])
-      return <Story />
+  initialGlobals: { theme: import.meta.env.STORYBOOK_THEME ?? 'dark' },
+  // A loader runs before the story renders, so nothing is measured mid-transition.
+  loaders: [
+    ({ globals }) => {
+      setTheme(globals.theme as ThemePreference, { persist: false })
+      return {}
     },
   ],
 }

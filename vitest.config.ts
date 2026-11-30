@@ -13,7 +13,7 @@ export default defineConfig({
         },
       },
       {
-        test: { name: 'native', include: ['packages/native/{src,test}/**/*.test.ts'] },
+        test: { name: 'native', include: ['packages/native/test/**/*.test.ts'] },
       },
     ],
   },

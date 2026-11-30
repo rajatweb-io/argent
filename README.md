@@ -57,8 +57,10 @@ npm install
 npm run build
 npm run storybook   # web, http://localhost:6006
 npm run example     # native, press i for the iOS simulator
-npm test
+npm test             # unit, native and Storybook tests
 ```
+
+The Storybook tests need a browser once: `npx playwright install chromium`. They run every story in both themes with an axe check.
 
 Storybook and the example app read component source directly, so edits appear without a rebuild. Rebuild after changing tokens: `npm run build:tokens`.
 
