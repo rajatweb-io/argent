@@ -1,15 +1,53 @@
 import js from '@eslint/js'
 import prettier from 'eslint-config-prettier'
+import reactHooks from 'eslint-plugin-react-hooks'
 import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig([
-  globalIgnores(['**/dist', 'coverage']),
+  globalIgnores(['**/dist', 'coverage', '**/.expo']),
   {
-    files: ['**/*.{ts,js}'],
+    files: ['**/*.{ts,tsx,js,cjs}'],
     extends: [js.configs.recommended, tseslint.configs.recommended],
     languageOptions: { globals: globals.node },
+  },
+  {
+    files: ['packages/{web,native}/**/*.{ts,tsx}', 'apps/**/*.{ts,tsx}'],
+    extends: [reactHooks.configs.flat.recommended],
+    languageOptions: { globals: globals.browser },
+  },
+  {
+    files: ['**/*.cjs'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
+  {
+    // The two platforms share code only through core.
+    files: ['packages/web/**', 'packages/core/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { patterns: ['react-native*', '@rajatweb/argent-native*'] },
+      ],
+    },
+  },
+  {
+    files: ['packages/native/**', 'packages/core/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { patterns: ['react-dom*', 'radix-ui*', '@rajatweb/argent', '@rajatweb/argent/*'] },
+      ],
+    },
+  },
+  {
+    files: ['packages/core/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { patterns: ['react*', 'radix-ui*', '@rajatweb/argent', '@rajatweb/argent-native*'] },
+      ],
+    },
   },
   prettier,
 ])

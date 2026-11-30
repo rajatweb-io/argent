@@ -1,0 +1,15 @@
+{
+  "name": "@rajatweb/argent-core",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@rajatweb/tokens": "^0.0.0"
+  }
+}

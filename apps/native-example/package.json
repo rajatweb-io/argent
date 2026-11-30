@@ -1,0 +1,19 @@
+{
+  "name": "argent-native-example",
+  "private": true,
+  "version": "0.0.0",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo start --ios",
+    "android": "expo start --android",
+    "typecheck": "tsc -p tsconfig.json",
+    "bundle": "expo export --platform ios --platform android --output-dir dist"
+  },
+  "dependencies": {
+    "@rajatweb/argent-native": "^0.0.0",
+    "expo": "~58.1.0",
+    "react": "19.3.0",
+    "react-native": "0.88.1"
+  }
+}

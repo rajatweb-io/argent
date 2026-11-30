@@ -6,7 +6,7 @@
   "author": "Rajat Kumar (https://rajatweb.io)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rajatweb-io/argent-tokens.git",
+    "url": "git+https://github.com/rajatweb-io/argent.git",
     "directory": "packages/tokens-cli"
   },
   "type": "module",

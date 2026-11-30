@@ -1,56 +1,53 @@
-# argent-tokens
+# Argent
 
-Design tokens for Argent, written once as JSON and compiled for web, React Native and Swift.
+An open-source design system for React and React Native: accessible components with a signature layer of glass and glow.
 
-| Package                | What it is                                                   |
-| ---------------------- | ------------------------------------------------------------ |
-| `@rajatweb/tokens`     | The Argent tokens: dark and light themes with silver accents |
-| `@rajatweb/tokens-cli` | The compiler, usable with any token files                    |
+| Package                   | For                            | Published |
+| ------------------------- | ------------------------------ | --------- |
+| `@rajatweb/argent`        | React on the web               | Yes       |
+| `@rajatweb/argent-native` | React Native                   | Yes       |
+| `@rajatweb/tokens`        | Design tokens, both platforms  | Yes       |
+| `@rajatweb/tokens-cli`    | Token compiler                 | Yes       |
+| `@rajatweb/argent-core`   | Shared prop types and defaults | No        |
 
-## Use the tokens
+Nothing is on npm yet; v0.1 is in progress.
 
-**Web.** Import the CSS once, then use the variables:
+## Web
 
-```ts
-import '@rajatweb/tokens/css'
-import { vars } from '@rajatweb/tokens'
+```tsx
+import '@rajatweb/argent/styles.css'
+import { GlowButton, ThemeToggle } from '@rajatweb/argent'
 
-const style = { color: vars.color.text.primary } // var(--argent-color-text-primary)
+<GlowButton size="lg" pulse onClick={start}>Start a project</GlowButton>
+<ThemeToggle />
 ```
 
-Dark is the default. With no `data-theme` attribute the page follows the system setting; set `data-theme="dark"` or `data-theme="light"` to choose. To rebrand, override variables on `:root` or on the element that has `data-theme`. Glows and soft fills are mixed from `--argent-color-accent-solid`, so they follow it:
+To apply a saved theme before first paint, inline `themeScript` in `<head>`.
 
-```css
-:root {
-  --argent-color-accent-solid: #f472b6;
-}
+## React Native
+
+Needs React Native 0.76 or later with the New Architecture.
+
+```tsx
+import { ArgentProvider, GlowButton } from '@rajatweb/argent-native'
+
+;<ArgentProvider theme="system">
+  <GlowButton size="lg" pulse onPress={start}>
+    Start a project
+  </GlowButton>
+</ArgentProvider>
 ```
 
-Also set `accent-hover`, `accent-active`, `accent-on` and `accent-text`, and check their contrast.
+## How it fits together
 
-**React Native.** Lengths are numbers, durations are milliseconds and shadows are `boxShadow` strings (React Native 0.76+, New Architecture):
-
-```ts
-import { base, themes } from '@rajatweb/tokens/native'
-
-const style = { padding: base.space[4], boxShadow: themes.dark.shadow.glow }
+```
+tokens (JSON) ──► tokens-cli ──► CSS variables ──► web
+                            └──► native theme ───► native
+core (prop types, defaults) ─────► both
 ```
 
-Font family is the bare name `DM Sans`; load it in the app first.
-
-**Swift.** Add `dist/ArgentTokens.swift` to your target:
-
-```swift
-Text("Ready").foregroundStyle(ArgentTokens.Theme.dark.colorTextPrimary)
-```
-
-## Compile your own
-
-```bash
-npx tokens-cli build --config tokens.config.json
-```
-
-Token files use the [DTCG](https://www.designtokens.org) `$value` / `$type` format; see `packages/tokens` for a working example. Colours must be `#rrggbb` or `#rrggbbaa`. To derive a translucent colour, reference it and add `"$extensions": { "io.rajatweb": { "alpha": 0.5 } }`. Every theme must define the same tokens, and the build fails if they differ.
+- **Shared:** tokens, prop names, defaults and the component manifest.
+- **Separate:** rendering. Web uses the DOM and CSS; native uses React Native primitives. Lint rules stop either from importing the other. Event props follow each platform (`onClick`, `onPress`).
 
 ## Develop
 
@@ -58,7 +55,20 @@ Token files use the [DTCG](https://www.designtokens.org) `$value` / `$type` form
 nvm use
 npm install
 npm run build
+npm run storybook   # web, http://localhost:6006
+npm run example     # native, press i for the iOS simulator
 npm test
 ```
 
-The tests check WCAG AA contrast for both themes: 4.5:1 for text, 3:1 for control borders, focus rings and accent fills.
+Storybook and the example app read component source directly, so edits appear without a rebuild. Rebuild after changing tokens: `npm run build:tokens`.
+
+### Add a component
+
+1. Put the shared props and defaults in `packages/core/src`.
+2. Add it to `packages/core/src/manifest.ts` with its platforms. Tests fail until each listed package exports it.
+3. Build it in `packages/web` (component, CSS, stories, test) and, if listed, in `packages/native`.
+4. Run `npm run changeset`.
+
+### Release
+
+`@rajatweb/argent`, `@rajatweb/argent-native` and `@rajatweb/tokens` always share one version. Run `npm run version-packages`, merge to `main`, then start the Release workflow by hand.

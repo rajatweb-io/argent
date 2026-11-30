@@ -1,0 +1,158 @@
+.argent-glow-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: var(--argent-border-thin) solid transparent;
+  border-radius: var(--argent-radius-full);
+  font-family: var(--argent-font-family-sans);
+  font-weight: var(--argent-font-weight-semibold);
+  line-height: var(--argent-font-leading-tight);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--argent-motion-duration-fast) var(--argent-motion-easing-standard),
+    transform var(--argent-motion-duration-fast) var(--argent-motion-easing-standard);
+}
+
+/* The glow is its own layer so it animates by opacity, which is cheap to paint. */
+.argent-glow-button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--argent-shadow-glow);
+  opacity: 0.6;
+  pointer-events: none;
+  transition: opacity var(--argent-motion-duration-base) var(--argent-motion-easing-standard);
+}
+
+.argent-glow-button[data-size='sm'] {
+  min-height: var(--argent-size-control-sm);
+  padding: 0 var(--argent-space-4);
+  gap: var(--argent-space-2);
+  font-size: var(--argent-font-size-sm);
+}
+
+.argent-glow-button[data-size='md'] {
+  min-height: var(--argent-size-control-md);
+  padding: 0 var(--argent-space-6);
+  gap: var(--argent-space-2);
+  font-size: var(--argent-font-size-md);
+}
+
+.argent-glow-button[data-size='lg'] {
+  min-height: var(--argent-size-control-lg);
+  padding: 0 var(--argent-space-8);
+  gap: var(--argent-space-3);
+  font-size: var(--argent-font-size-lg);
+}
+
+.argent-glow-button[data-full-width] {
+  width: 100%;
+}
+
+.argent-glow-button[data-variant='solid'] {
+  background: var(--argent-color-accent-solid);
+  color: var(--argent-color-accent-on);
+}
+
+.argent-glow-button[data-variant='outline'] {
+  border-color: var(--argent-color-accent-solid);
+  background: var(--argent-color-bg-surface);
+  color: var(--argent-color-accent-text);
+}
+
+@media (hover: hover) {
+  .argent-glow-button:not(:disabled, [aria-disabled='true']):hover::before {
+    opacity: 1;
+  }
+
+  .argent-glow-button[data-variant='solid']:not(:disabled, [aria-disabled='true']):hover {
+    background: var(--argent-color-accent-hover);
+  }
+
+  .argent-glow-button[data-variant='outline']:not(:disabled, [aria-disabled='true']):hover {
+    background: var(--argent-color-bg-raised);
+  }
+}
+
+.argent-glow-button:not(:disabled, [aria-disabled='true']):active {
+  transform: scale(0.98);
+}
+
+.argent-glow-button[data-variant='solid']:not(:disabled, [aria-disabled='true']):active {
+  background: var(--argent-color-accent-active);
+}
+
+.argent-glow-button:focus-visible {
+  outline: var(--argent-border-thick) solid var(--argent-color-focus-ring);
+  outline-offset: 3px;
+}
+
+.argent-glow-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.argent-glow-button[aria-disabled='true'] {
+  cursor: default;
+}
+
+.argent-glow-button:disabled::before,
+.argent-glow-button[aria-disabled='true']::before {
+  opacity: 0;
+}
+
+.argent-glow-button[data-pulse]::before {
+  animation: argent-glow-pulse 2.4s ease-in-out infinite;
+}
+
+.argent-glow-button__spinner {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  box-sizing: border-box;
+  border: 2px solid currentcolor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: argent-spin 0.8s linear infinite;
+}
+
+@keyframes argent-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes argent-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .argent-glow-button,
+  .argent-glow-button::before {
+    transition: none;
+  }
+
+  .argent-glow-button[data-pulse]::before {
+    animation: none;
+  }
+
+  .argent-glow-button:not(:disabled, [aria-disabled='true']):active {
+    transform: none;
+  }
+
+  .argent-glow-button__spinner {
+    animation-duration: 2.4s;
+  }
+}

@@ -1,0 +1,38 @@
+.argent-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--argent-size-touch-min);
+  height: var(--argent-size-touch-min);
+  padding: 0;
+  border: var(--argent-border-thin) solid var(--argent-color-border-control);
+  border-radius: var(--argent-radius-full);
+  background: var(--argent-color-glass-fill);
+  color: var(--argent-color-text-primary);
+  cursor: pointer;
+  transition: background-color var(--argent-motion-duration-fast)
+    var(--argent-motion-easing-standard);
+}
+
+@media (hover: hover) {
+  .argent-theme-toggle:not(:disabled):hover {
+    background: var(--argent-color-glass-fill-hover);
+  }
+}
+
+.argent-theme-toggle:focus-visible {
+  outline: var(--argent-border-thick) solid var(--argent-color-focus-ring);
+  outline-offset: 3px;
+}
+
+.argent-theme-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .argent-theme-toggle {
+    transition: none;
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "@rajatweb/argent-native",
+  "version": "0.0.0",
+  "description": "Argent components for React Native.",
+  "license": "MIT",
+  "author": "Rajat Kumar (https://rajatweb.io)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rajatweb-io/argent.git",
+    "directory": "packages/native"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "argent-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-native": ">=0.76"
+  },
+  "dependencies": {
+    "@rajatweb/tokens": "^0.0.0"
+  },
+  "devDependencies": {
+    "@rajatweb/argent-core": "0.0.0",
+    "react-native": "0.88.1"
+  }
+}

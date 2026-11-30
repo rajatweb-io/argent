@@ -1,0 +1,5 @@
+body,
+.docs-story {
+  background: var(--argent-color-bg-canvas) !important;
+  color: var(--argent-color-text-primary);
+}

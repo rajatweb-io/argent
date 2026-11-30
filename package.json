@@ -1,43 +1,70 @@
 {
-  "name": "argent-tokens-workspace",
+  "name": "argent-workspace",
   "private": true,
   "type": "module",
+  "license": "MIT",
   "workspaces": [
     "packages/tokens-cli",
-    "packages/tokens"
+    "packages/tokens",
+    "packages/core",
+    "packages/web",
+    "packages/native",
+    "apps/*"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13"
   },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@types/node": "^24.19.4",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
-    "globals": "^17.14.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
-    "prettier": "^3.10.1",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.74.0",
-    "vitest": "^5.1.2"
-  },
-  "license": "MIT",
   "scripts": {
-    "build": "npm run build -w packages/tokens-cli && npm run build -w packages/tokens",
+    "build": "npm run build:tokens && npm run build:web && npm run build:native",
+    "build:tokens": "npm run build -w packages/tokens-cli && npm run build -w packages/tokens",
+    "build:web": "npm run build -w packages/web",
+    "build:native": "npm run build -w packages/native",
+    "storybook": "npm run dev -w apps/storybook",
+    "build:storybook": "npm run build -w apps/storybook",
+    "example": "npm start -w apps/native-example",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && npm run typecheck -w packages/core -w packages/web -w packages/native -w apps/storybook -w apps/native-example",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "changeset": "changeset",
+    "version-packages": "changeset version && npm install --package-lock-only",
+    "release": "npm run build && changeset publish",
     "prepare": "husky"
   },
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0",
+    "@eslint/js": "^10.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.12.3",
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "~19.3.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "husky": "^9.1.7",
+    "jsdom": "^31.0.1",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "tsup": "^9.0.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
   "lint-staged": {
-    "*.{ts,js}": [
+    "*.{ts,tsx,js}": [
       "eslint --fix",
       "prettier --write"
     ],
-    "*.{json,md,yml}": "prettier --write"
+    "*.{json,md,yml,css}": "prettier --write"
   }
 }

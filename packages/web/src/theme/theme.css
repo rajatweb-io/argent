@@ -1,0 +1,6 @@
+/* Only while a ThemeToggle reveal runs, so other view transitions are untouched. */
+:root[data-argent-reveal]::view-transition-old(root),
+:root[data-argent-reveal]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

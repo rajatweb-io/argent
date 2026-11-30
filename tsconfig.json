@@ -5,7 +5,17 @@
     "allowImportingTsExtensions": true,
     "rewriteRelativeImportExtensions": false,
     "declaration": false,
-    "rootDir": "."
+    "rootDir": ".",
+    "customConditions": ["argent-source"],
+    "module": "esnext",
+    "moduleResolution": "bundler"
   },
-  "include": ["packages/*/src", "packages/*/test"]
+  "include": [
+    "packages/tokens-cli/src",
+    "packages/tokens-cli/test",
+    "packages/tokens/test",
+    "packages/native/test/exports.test.ts",
+    "vitest.config.ts",
+    "packages/web/test/package.test.ts"
+  ]
 }

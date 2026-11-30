@@ -1,0 +1,52 @@
+{
+  "name": "@rajatweb/argent",
+  "version": "0.0.0",
+  "description": "Argent: accessible React components with a signature layer of glass and glow.",
+  "license": "MIT",
+  "author": "Rajat Kumar (https://rajatweb.io)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rajatweb-io/argent.git",
+    "directory": "packages/web"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "argent-source": "./src/index.ts",
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles.css": {
+      "argent-source": "./src/styles.css",
+      "default": "./dist/styles.css"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@rajatweb/argent-core": "0.0.0",
+    "@rajatweb/tokens": "^0.0.0",
+    "@storybook/react-vite": "^10.6.9"
+  }
+}
