@@ -41,7 +41,7 @@ export function Tabs({ label, items, defaultValue, className, ...rest }: TabsPro
       defaultValue={defaultValue ?? items.find((item) => !item.disabled)?.value}
       className={cx('argent-tabs', className)}
     >
-      <Radix.List aria-label={label} ref={list} className="argent-tabs__list argent-metal-well">
+      <Radix.List aria-label={label} ref={list} className="argent-tabs__list">
         <span className="argent-tabs__slug" aria-hidden="true" />
         {items.map((item) => (
           <Radix.Trigger

@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { Pressable, ScrollView, View, type StyleProp, type ViewStyle } from 'react-native'
 import { Label } from '../Label'
 import { useControlMetal } from '../metal/context'
-import { controlSurface, metalShades, wellSurface } from '../metal/surface'
+import { controlSurface, metalShades } from '../metal/surface'
 import { useTheme } from '../theme'
 import { useControllable } from '../useControllable'
 
@@ -37,15 +37,7 @@ export function Tabs({
         accessibilityRole="tablist"
         accessibilityLabel={label}
         contentContainerStyle={{ flexGrow: 1, gap: 2, padding: 4 }}
-        style={[
-          {
-            borderRadius: 14,
-            borderWidth: base.border.thin,
-            borderColor: color.border.subtle,
-          },
-          wellSurface,
-          { backgroundColor: color.bg.surface },
-        ]}
+        style={{ borderRadius: 12, backgroundColor: `${color.text.primary}17` }}
       >
         {items.map((item) => {
           const selected = item.value === value
@@ -63,7 +55,7 @@ export function Tabs({
                   alignItems: 'center',
                   justifyContent: 'center',
                   paddingHorizontal: base.space[4],
-                  borderRadius: 10,
+                  borderRadius: 9,
                   opacity: item.disabled ? 0.5 : 1,
                 },
                 selected && controlSurface(metal),
@@ -72,7 +64,7 @@ export function Tabs({
               <Label
                 style={{
                   color: selected ? metalShades(metal).on : color.text.secondary,
-                  fontWeight: base.font.weight.semibold,
+                  fontWeight: base.font.weight.medium,
                 }}
               >
                 {item.label}

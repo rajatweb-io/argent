@@ -24,7 +24,7 @@ import { ArgentProvider } from '@rajatweb/argent'
 
 export function App() {
   return (
-    <ArgentProvider metal="sterling" finish="brushed">
+    <ArgentProvider metal="sterling">
       …
     </ArgentProvider>
   )
@@ -51,7 +51,7 @@ export function App() {
 
 export default function App() {
   return (
-    <ArgentProvider theme="system" metal="sterling" finish="brushed">
+    <ArgentProvider theme="system" metal="sterling">
       …
     </ArgentProvider>
   )

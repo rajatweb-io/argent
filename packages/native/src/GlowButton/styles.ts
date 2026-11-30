@@ -54,7 +54,7 @@ export function glowButtonStyles(input: GlowButtonStyleInput) {
       right: 0,
       bottom: 0,
       left: 0,
-      borderRadius: base.radius.full,
+      borderRadius: 12,
       boxShadow: `${goldEdge}, 0px 0px 22px 2px ${base.color.ring.glow}80`,
     },
     surface: {
@@ -63,7 +63,7 @@ export function glowButtonStyles(input: GlowButtonStyleInput) {
       flexDirection: 'row' as const,
       alignItems: 'center' as const,
       justifyContent: 'center' as const,
-      borderRadius: base.radius.full,
+      borderRadius: 12,
       borderWidth: base.border.thin,
       borderColor: base.color.ring.edge,
       backgroundColor: fill,
@@ -72,7 +72,7 @@ export function glowButtonStyles(input: GlowButtonStyleInput) {
     label: {
       color: solid ? metalShades(metal).on : accent.text,
       fontSize,
-      fontWeight: base.font.weight.semibold,
+      fontWeight: base.font.weight.medium,
     },
     /** Extends small buttons to the minimum touch target. */
     hitSlop: Math.max(0, Math.ceil((base.size.touch.min - minHeight) / 2)),

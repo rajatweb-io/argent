@@ -20,8 +20,8 @@
 .argent-popup {
   z-index: var(--argent-z-popover);
   box-sizing: border-box;
-  border-radius: var(--argent-radius-lg);
-  box-shadow: var(--argent-shadow-lg);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px -16px rgb(0 0 0 / 0.45);
   font-family: var(--argent-font-family-sans);
 }
 
@@ -44,12 +44,7 @@
 }
 
 .argent-select__item[data-highlighted] {
-  background: linear-gradient(
-    315deg,
-    var(--argent-c-lo),
-    var(--argent-c-mid) 55%,
-    var(--argent-c-hi)
-  );
+  background: var(--argent-c-mid);
   color: var(--argent-c-on);
 }
 

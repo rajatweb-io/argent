@@ -7,27 +7,27 @@ describe('layoutPlates', () => {
   it('uses two columns on a phone and fills gaps', () => {
     const { boxes, height } = layoutPlates({
       sizes: ['1x1', '2x1', '1x1'],
-      width: 210,
+      width: 190,
       groove: 10,
       rowHeight: 100,
     })
     expect(boxes).toEqual([
-      { x: 10, y: 10, width: 90, height: 100 },
-      { x: 10, y: 120, width: 190, height: 100 },
-      { x: 110, y: 10, width: 90, height: 100 },
+      { x: 0, y: 0, width: 90, height: 100 },
+      { x: 0, y: 110, width: 190, height: 100 },
+      { x: 100, y: 0, width: 90, height: 100 },
     ])
-    expect(height).toBe(230)
+    expect(height).toBe(210)
   })
 
   it('uses four columns on a tablet', () => {
     const { boxes } = layoutPlates({
       sizes: ['2x2', '2x1'],
-      width: 810,
+      width: 790,
       groove: 10,
       rowHeight: 100,
     })
     expect(boxes[0]).toMatchObject({ width: 390, height: 210 })
-    expect(boxes[1]).toMatchObject({ x: 410, y: 10 })
+    expect(boxes[1]).toMatchObject({ x: 400, y: 0 })
   })
 })
 
@@ -41,9 +41,9 @@ describe('plateSurface', () => {
   it('adds layers only when they are used', () => {
     const layers = (p: Parameters<typeof plateSurface>[0]) =>
       plateSurface(p).backgroundImage.match(/(linear|radial)-gradient/g)!.length
-    expect(layers(plate)).toBe(1)
-    expect(layers({ ...plate, finish: 'mirror', patina: 1 })).toBe(3)
-    expect(layers({ ...plate, metal: 'oxidised', patina: 1 })).toBe(1)
+    expect(layers(plate)).toBe(2)
+    expect(layers({ ...plate, finish: 'mirror', patina: 1 })).toBe(4)
+    expect(layers({ ...plate, metal: 'oxidised', patina: 1 })).toBe(2)
   })
 })
 

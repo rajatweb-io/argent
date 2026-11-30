@@ -13,31 +13,24 @@
   --argent-color-status-danger: #6a0c0c;
   --argent-color-status-info: #0a3a63;
   --argent-color-status-on: #fff;
-  --argent-well: rgb(255 255 255 / 0.26);
-  --argent-texture-layer: linear-gradient(transparent, transparent) padding-box;
-  --argent-patina-layer: linear-gradient(transparent, transparent) padding-box;
+  --argent-well: rgb(255 255 255 / 0.34);
+  --argent-on-ink: #fff;
+  --argent-texture-layer: linear-gradient(transparent, transparent);
+  --argent-patina-layer: linear-gradient(transparent, transparent);
 
-  border: 1.5px solid transparent;
+  --argent-shine: rgb(255 255 255 / 0.42);
+
+  border: 1px solid color-mix(in srgb, var(--argent-m-edge) 60%, transparent);
   color: var(--argent-m-on);
   background:
-    var(--argent-texture-layer),
-    var(--argent-patina-layer),
+    var(--argent-texture-layer), var(--argent-patina-layer),
     radial-gradient(
-        circle at var(--argent-gx, 0px) var(--argent-gy, 0px),
-        var(--argent-m-hi),
-        var(--argent-m-mid) 380px,
-        var(--argent-m-lo) 1000px
-      )
-      padding-box,
-    conic-gradient(
-        from var(--argent-angle, 315deg),
-        #fff,
-        var(--argent-m-mid) 24%,
-        var(--argent-m-edge) 50%,
-        var(--argent-m-mid) 76%,
-        #fff
-      )
-      border-box;
+      420px circle at var(--argent-gx, -400px) var(--argent-gy, -400px),
+      var(--argent-shine),
+      transparent 70%
+    ),
+    linear-gradient(165deg, var(--argent-m-hi), var(--argent-m-mid) 55%, var(--argent-m-lo));
+  background-origin: border-box;
 }
 
 .argent-surface[data-theme='dark'] {
@@ -46,37 +39,36 @@
   --argent-color-status-danger: #ffd6d6;
   --argent-color-status-info: #cdeaff;
   --argent-color-status-on: #0c0d12;
-  --argent-well: rgb(0 0 0 / 0.34);
+  --argent-well: rgb(255 255 255 / 0.06);
+  --argent-on-ink: #16181c;
+  --argent-shine: rgb(255 255 255 / 0.07);
 }
 
 .argent-surface:not([data-argent-metal='oxidised']) {
   --argent-patina-layer: radial-gradient(
-      120% 120% at 50% 42%,
-      transparent 45%,
-      rgb(30 24 18 / calc(var(--argent-patina, 0) * 0.12))
-    )
-    padding-box;
+    120% 120% at 50% 42%,
+    transparent 45%,
+    rgb(30 24 18 / calc(var(--argent-patina, 0) * 0.12))
+  );
 }
 
 .argent-surface[data-argent-finish='brushed'] {
   --argent-texture-layer: repeating-linear-gradient(
-      90deg,
-      rgb(0 0 0 / calc(var(--argent-texture, 0.5) * 0.08)) 0 1px,
-      rgb(255 255 255 / calc(var(--argent-texture, 0.5) * 0.12)) 1px 2px,
-      transparent 2px 4px
-    )
-    padding-box;
+    90deg,
+    rgb(0 0 0 / calc(var(--argent-texture, 0.5) * 0.08)) 0 1px,
+    rgb(255 255 255 / calc(var(--argent-texture, 0.5) * 0.12)) 1px 2px,
+    transparent 2px 4px
+  );
 }
 
 .argent-surface[data-argent-finish='mirror'] {
   --argent-texture-layer: repeating-radial-gradient(
-      circle at var(--argent-gx, 0px) var(--argent-gy, 0px),
-      transparent 0,
-      rgb(255 255 255 / calc(var(--argent-texture, 0.5) * 0.12)) 90px,
-      rgb(0 0 0 / calc(var(--argent-texture, 0.5) * 0.08)) 150px,
-      transparent 250px
-    )
-    padding-box;
+    circle at var(--argent-gx, 0px) var(--argent-gy, 0px),
+    transparent 0,
+    rgb(255 255 255 / calc(var(--argent-texture, 0.5) * 0.12)) 90px,
+    rgb(0 0 0 / calc(var(--argent-texture, 0.5) * 0.08)) 150px,
+    transparent 250px
+  );
 }
 
 /* The gold edge: you are here. Keyboard focus also gets a solid outline. */

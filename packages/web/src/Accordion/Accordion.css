@@ -1,16 +1,15 @@
 .argent-accordion {
-  display: grid;
-  gap: 6px;
+  color: var(--argent-color-text-primary);
   font-family: var(--argent-font-family-sans);
 }
 
 .argent-accordion__item {
-  overflow: clip;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.28);
+  border-bottom: 1px solid color-mix(in srgb, var(--argent-color-text-primary) 20%, transparent);
+  border-radius: 10px;
 }
 
 .argent-accordion__item:is(:hover, :focus-within) {
+  border-bottom-color: transparent;
   box-shadow:
     0 0 0 1.5px var(--argent-color-ring-edge),
     0 0 6px 1px color-mix(in srgb, var(--argent-color-ring-glow) 60%, transparent);

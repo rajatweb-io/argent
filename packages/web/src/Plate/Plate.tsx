@@ -39,7 +39,7 @@ export function Plate({
           '--argent-columns': columns,
           '--argent-rows': rows,
           '--argent-radius': `${settings.corners === 'square' ? Math.min(4, settings.cornerSize) : settings.cornerSize}px`,
-          '--argent-pad': `${18 + inset}px`,
+          '--argent-pad': `${22 + inset}px`,
           ...style,
         } as CSSProperties
       }

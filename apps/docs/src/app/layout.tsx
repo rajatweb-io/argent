@@ -3,11 +3,11 @@ import { SiteProvider } from '@/components/SiteProvider'
 import '@rajatweb/argent/styles.css'
 import { themeScript } from '@rajatweb/argent'
 import type { Metadata } from 'next'
-import { Archivo } from 'next/font/google'
+import { Geist } from 'next/font/google'
 import type { ReactNode } from 'react'
 import './globals.css'
 
-const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo' })
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ui.rajatweb.io'),
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={archivo.variable} data-theme="dark" suppressHydrationWarning>
+    <html lang="en" className={geist.variable} data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

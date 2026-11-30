@@ -18,7 +18,7 @@ export function Switch({ label, hint, id, className, ...rest }: SwitchProps) {
         id={fieldId}
         className="argent-switch argent-metal-well"
       >
-        <Radix.Thumb className="argent-switch__thumb argent-metal-control" />
+        <Radix.Thumb className="argent-switch__thumb" />
       </Radix.Root>
       <div>
         <label htmlFor={fieldId}>{label}</label>

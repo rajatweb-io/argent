@@ -183,32 +183,25 @@
 }
 
 .argent-metal-control {
-  border: 1.5px solid transparent;
-  background:
-    linear-gradient(315deg, var(--argent-c-lo), var(--argent-c-mid) 55%, var(--argent-c-hi))
-      padding-box,
-    conic-gradient(
-        from 315deg,
-        #fff,
-        var(--argent-c-mid) 24%,
-        var(--argent-c-edge) 50%,
-        var(--argent-c-mid) 76%,
-        #fff
-      )
-      border-box;
+  border: 1px solid color-mix(in srgb, var(--argent-c-edge) 45%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--argent-c-hi) 60%, var(--argent-c-mid)),
+    var(--argent-c-mid)
+  );
   color: var(--argent-c-on);
   box-shadow:
     var(--argent-gold, 0 0 #0000),
-    3px 4px 9px -3px rgb(0 0 0 / 0.55);
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 1px 2px rgb(0 0 0 / 0.14);
 }
 
-/* Milled into whatever it sits on. */
 .argent-metal-well {
-  background: var(--argent-well, var(--argent-color-bg-surface));
-  box-shadow:
-    var(--argent-gold, 0 0 #0000),
-    inset 2px 2px 5px rgb(0 0 0 / 0.4),
-    inset -1px -1px 0 rgb(255 255 255 / 0.25);
+  background: var(
+    --argent-well,
+    color-mix(in srgb, var(--argent-color-text-primary) 5%, transparent)
+  );
+  box-shadow: var(--argent-gold, 0 0 #0000);
 }
 
 @media (forced-colors: active) {

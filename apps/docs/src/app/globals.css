@@ -1,5 +1,5 @@
 body {
-  --argent-font-family-sans: var(--font-archivo), system-ui, sans-serif;
+  --argent-font-family-sans: var(--font-geist), system-ui, sans-serif;
 
   margin: 0;
   background: var(--argent-color-bg-canvas);
@@ -18,8 +18,8 @@ h1,
 h2,
 h3,
 .figure {
-  font-stretch: 114%;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.035em;
   line-height: 1.12;
 }
 
@@ -112,7 +112,6 @@ pre {
   gap: 8px;
   font-size: 20px;
   font-weight: 700;
-  font-stretch: 116%;
   text-decoration: none;
 }
 
@@ -175,7 +174,7 @@ a.argent-button {
 
 .argent-plate .figure {
   font-size: clamp(30px, 3.2vw, 46px);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .argent-plate .end {

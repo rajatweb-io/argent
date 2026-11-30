@@ -45,7 +45,7 @@ import { ArgentProvider, GlowButton } from '@rajatweb/argent-native'
 Argent is silver, so everything is made of it. Choose a metal and a finish once:
 
 ```tsx
-<ArgentProvider metal="sterling" finish="brushed" corners="round" maker="Ag">
+<ArgentProvider metal="sterling" finish="satin" corners="round" maker="Ag">
   <Salver label="Workout">
     <Plate label="Sets" size="2x2">
       …

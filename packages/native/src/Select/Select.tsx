@@ -55,7 +55,6 @@ export function Select({
           borderColor: control.borderColor,
           borderRadius: control.borderRadius,
           backgroundColor: control.backgroundColor,
-          boxShadow: control.boxShadow,
           opacity: control.opacity,
           flexDirection: 'row',
           alignItems: 'center',

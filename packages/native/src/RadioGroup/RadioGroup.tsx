@@ -14,7 +14,7 @@ function Dot({ checked }: { checked: boolean }) {
   return (
     <View style={[useIndicatorStyle(), { borderRadius: base.radius.full }]}>
       {checked && (
-        <View style={[{ width: 18, height: 18, borderRadius: 9 }, controlSurface(metal)]} />
+        <View style={[{ width: 14, height: 14, borderRadius: 7 }, controlSurface(metal)]} />
       )}
     </View>
   )

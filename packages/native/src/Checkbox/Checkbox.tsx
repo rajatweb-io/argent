@@ -23,14 +23,14 @@ export function Checkbox({
       checked={checked}
       onPress={() => setChecked(!checked)}
       indicator={
-        <View style={[box, { borderRadius: 8 }]}>
+        <View style={[box, { borderRadius: 7 }]}>
           {checked && (
             <View
               style={[
                 {
                   width: 22,
                   height: 22,
-                  borderRadius: 5,
+                  borderRadius: 6,
                   alignItems: 'center',
                   justifyContent: 'center',
                 },

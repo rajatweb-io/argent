@@ -18,7 +18,7 @@ function Workout() {
   const [sets, setSets] = useState(6)
   const done = sets >= 14
   return (
-    <Salver label="Workout" rowHeight={170} style={{ marginHorizontal: -12 }}>
+    <Salver label="Workout" rowHeight={170}>
       <Plate label="Upper body" size="2x2" status={done ? 'done' : 'idle'}>
         <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
           <Badge variant="solid">Week 4</Badge>

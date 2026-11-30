@@ -53,7 +53,7 @@ const preview: Preview = {
   },
   initialGlobals: {
     metal: 'sterling',
-    finish: 'brushed',
+    finish: 'satin',
     corners: 'round',
     surface: import.meta.env.STORYBOOK_SURFACE ?? 'page',
     theme: import.meta.env.STORYBOOK_THEME ?? 'dark',

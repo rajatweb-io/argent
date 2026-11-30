@@ -34,7 +34,7 @@ const STATUS = {
 export function surfaceStyle(metal: Metal, settings: MetalSettings, x = 0, y = 0) {
   return {
     borderWidth: 1,
-    borderColor: metalShades(metal).edge,
+    borderColor: `${metalShades(metal).edge}99`,
     ...plateSurface({
       metal,
       finish: settings.finish,
@@ -61,7 +61,7 @@ export function SurfaceProvider({ metal, children }: { metal: Metal; children?: 
         ...color,
         bg: {
           ...color.bg,
-          surface: name === 'dark' ? 'rgba(0, 0, 0, 0.34)' : 'rgba(255, 255, 255, 0.26)',
+          surface: name === 'dark' ? 'rgba(255, 255, 255, 0.06)' : 'rgba(255, 255, 255, 0.34)',
         },
         text: { ...color.text, primary: on, secondary: on, muted: on },
         accent: { ...color.accent, text: on, soft: `${on}24` },

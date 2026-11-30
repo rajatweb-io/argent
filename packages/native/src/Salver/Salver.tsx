@@ -40,7 +40,7 @@ function usePlateLayout(sizes: string, width: number, groove: number, rowHeight:
 
 /** A tray of plates cut from one sheet of metal. */
 export function Salver({ label, rowHeight = 200, children, style }: SalverProps) {
-  const { groove, cornerSize } = useMetal()
+  const { groove } = useMetal()
   const reducedMotion = useReducedMotion()
   const [width, setWidth] = useState(0)
   const [active, setActive] = useState<number | null>(null)
@@ -59,15 +59,7 @@ export function Salver({ label, rowHeight = 200, children, style }: SalverProps)
     <View
       accessibilityLabel={label}
       onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}
-      style={[
-        {
-          height,
-          borderRadius: cornerSize + 12,
-          backgroundColor: base.color.tray,
-          boxShadow: 'inset 0px 2px 8px #000000, 0px 1px 0px rgba(255, 255, 255, 0.2)',
-        },
-        style,
-      ]}
+      style={[{ height }, style]}
     >
       <Ring box={box} still={reducedMotion} />
       {width > 0 &&

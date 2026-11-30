@@ -21,9 +21,9 @@ export type SiteMetal = {
 
 export const defaults: SiteMetal = {
   metal: 'sterling',
-  finish: 'brushed',
+  finish: 'satin',
   pairing: 'mixed',
-  accent: 'rose',
+  accent: 'vermeil',
   corners: 'round',
   maker: 'Ag',
 }

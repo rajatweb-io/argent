@@ -1,6 +1,15 @@
 import { outlinePath, type Corners, type Metal } from '@rajatweb/argent-core'
 import { useId } from 'react'
-import Svg, { Defs, Line, Path, Pattern, RadialGradient, Rect, Stop } from 'react-native-svg'
+import Svg, {
+  Defs,
+  Line,
+  LinearGradient,
+  Path,
+  Pattern,
+  RadialGradient,
+  Rect,
+  Stop,
+} from 'react-native-svg'
 import { metalShades } from './surface'
 
 type PlateArtProps = {
@@ -37,18 +46,22 @@ export function PlateArt(props: PlateArtProps) {
       style={{ position: 'absolute', left: 0, top: 0 }}
     >
       <Defs>
+        <LinearGradient id={`face${id}`} x1="0" y1="0" x2="0.25" y2="1">
+          <Stop offset="0" stopColor={hi} />
+          <Stop offset="0.55" stopColor={mid} />
+          <Stop offset="1" stopColor={lo} />
+        </LinearGradient>
         <RadialGradient
-          id={`face${id}`}
+          id={`shine${id}`}
           gradientUnits="userSpaceOnUse"
           cx={20 - x}
           cy={8 - y}
-          r={1000}
+          r={420}
           fx={20 - x}
           fy={8 - y}
         >
-          <Stop offset="0" stopColor={hi} />
-          <Stop offset="0.38" stopColor={mid} />
-          <Stop offset="1" stopColor={lo} />
+          <Stop offset="0" stopColor="#ffffff" stopOpacity={metal === 'oxidised' ? 0.07 : 0.42} />
+          <Stop offset="0.7" stopColor="#ffffff" stopOpacity={0} />
         </RadialGradient>
         <Pattern id={`brush${id}`} patternUnits="userSpaceOnUse" width={4} height={4}>
           <Rect x={0} width={1} height={4} fill="#000000" fillOpacity={texture * 0.08} />
@@ -62,10 +75,11 @@ export function PlateArt(props: PlateArtProps) {
           )}
         </Pattern>
       </Defs>
-      {cut && <Path d={d} fill={`url(#face${id})`} stroke={edge} strokeWidth={1.5} />}
+      {cut && <Path d={d} fill={`url(#face${id})`} />}
+      {cut && <Path d={d} fill={`url(#shine${id})`} />}
       {brushed && <Path d={d} fill={`url(#brush${id})`} />}
       {tint && <Path d={d} fill={`url(#hatch${id})`} fillOpacity={0.35} />}
-      {cut && <Path d={d} fill="none" stroke={tint ?? '#ffffff61'} strokeWidth={tint ? 2 : 1.5} />}
+      {cut && <Path d={d} fill="none" stroke={tint ?? `${edge}99`} strokeWidth={tint ? 2 : 1} />}
     </Svg>
   )
 }

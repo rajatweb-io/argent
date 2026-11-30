@@ -10,4 +10,4 @@ dist-storybook
 out
 next-env.d.ts
 apps/docs/public/native
-src/generated
+apps/docs/src/generated

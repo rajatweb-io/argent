@@ -3,7 +3,7 @@
     "$type": "color",
     "bg": {
       "canvas": {
-        "$value": "#0c0d12"
+        "$value": "#0b0c0e"
       },
       "surface": {
         "$value": "#15171e"

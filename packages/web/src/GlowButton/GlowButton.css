@@ -5,9 +5,9 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  border-radius: var(--argent-radius-full);
+  border-radius: 12px;
   font-family: var(--argent-font-family-sans);
-  font-weight: var(--argent-font-weight-semibold);
+  font-weight: var(--argent-font-weight-medium);
   line-height: var(--argent-font-leading-tight);
   text-decoration: none;
   cursor: pointer;

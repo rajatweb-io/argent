@@ -1,15 +1,11 @@
 .argent-choice {
   display: flex;
-  align-items: flex-start;
-  gap: var(--argent-space-3);
+  align-items: center;
+  gap: 10px;
   color: var(--argent-color-text-primary);
   font-family: var(--argent-font-family-sans);
   font-size: var(--argent-font-size-md);
   line-height: var(--argent-font-leading-normal);
-}
-
-.argent-choice:has(.argent-switch) {
-  align-items: center;
 }
 
 .argent-choice:has(:disabled) label {
@@ -23,11 +19,11 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   padding: 0;
-  border: var(--argent-border-thin) solid var(--argent-color-border-control);
-  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--argent-color-text-primary) 54%, transparent);
+  border-radius: 7px;
   color: inherit;
   cursor: pointer;
 }
@@ -36,11 +32,6 @@
   border-radius: var(--argent-radius-full);
 }
 
-.argent-choice:has(.argent-checkbox, .argent-radio) label {
-  padding-top: 2px;
-}
-
-/* A struck insert in the checkbox, a bead in the radio. */
 .argent-checkbox > span,
 .argent-radio > span {
   display: grid;
@@ -48,12 +39,14 @@
   box-sizing: border-box;
   width: 22px;
   height: 22px;
-  border-radius: 5px;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: none;
 }
 
 .argent-radio > span {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
 }
 

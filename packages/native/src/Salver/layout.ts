@@ -13,7 +13,7 @@ type LayoutInput = {
 /** Phones get two columns and tablets four. Fills gaps in order, like a dense CSS grid. */
 export function layoutPlates({ sizes, width, groove, rowHeight }: LayoutInput) {
   const columns = width >= 700 ? 4 : 2
-  const cell = Math.max(0, (width - groove * (columns + 1)) / columns)
+  const cell = Math.max(0, (width - groove * (columns - 1)) / columns)
   const taken: boolean[][] = []
   const free = (row: number, column: number, rows: number, span: number) => {
     for (let r = row; r < row + rows; r++) {
@@ -34,13 +34,13 @@ export function layoutPlates({ sizes, width, groove, rowHeight }: LayoutInput) {
         }
         total = Math.max(total, row + rows)
         return {
-          x: groove + column * (cell + groove),
-          y: groove + row * (rowHeight + groove),
+          x: column * (cell + groove),
+          y: row * (rowHeight + groove),
           width: span * cell + (span - 1) * groove,
           height: rows * rowHeight + (rows - 1) * groove,
         }
       }
     }
   })
-  return { boxes, height: groove + total * (rowHeight + groove) }
+  return { boxes, height: Math.max(0, total * (rowHeight + groove) - groove) }
 }

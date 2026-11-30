@@ -17,17 +17,17 @@ export type Corners = 'round' | 'square' | 'chamfer' | 'scoop'
 export type MetalContract = {
   /** @default 'sterling' */
   metal?: BaseMetal
-  /** @default 'brushed' */
+  /** @default 'satin' */
   finish?: Finish
   /** How light and dark plates are mixed. @default 'mixed' */
   pairing?: Pairing
-  /** Plating for `tone="accent"`. @default 'rose' */
+  /** Plating for `tone="accent"`. @default 'vermeil' */
   accent?: Accent
   /** @default 'round' */
   corners?: Corners
-  /** Corner size in px. @default 22 */
+  /** Corner size in px. @default 18 */
   cornerSize?: number
-  /** Gap between plates in px. @default 14 */
+  /** Gap between plates in px. @default 12 */
   groove?: number
   /** Texture strength, 0 to 1. @default 0.5 */
   texture?: number
@@ -39,12 +39,12 @@ export type MetalContract = {
 
 export const metalDefaults = {
   metal: 'sterling',
-  finish: 'brushed',
+  finish: 'satin',
   pairing: 'mixed',
-  accent: 'rose',
+  accent: 'vermeil',
   corners: 'round',
-  cornerSize: 22,
-  groove: 14,
+  cornerSize: 18,
+  groove: 12,
   texture: 0.5,
   patina: 0,
   maker: 'Ag',

@@ -2,7 +2,6 @@ import { base } from '@rajatweb/tokens/native'
 import type { ReactNode } from 'react'
 import { Pressable, View, type PressableProps, type StyleProp, type ViewStyle } from 'react-native'
 import { Label } from '../Label'
-import { wellSurface } from '../metal/surface'
 import { useTheme } from '../theme'
 
 type ChoiceProps = {
@@ -60,17 +59,16 @@ export function Choice({
   )
 }
 
-/** The milled recess a checkbox or radio sits in. */
+/** The box a checkbox or radio sits in. */
 export function useIndicatorStyle() {
   const { color } = useTheme()
   return {
-    width: 28,
-    height: 28,
+    width: 24,
+    height: 24,
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
     borderWidth: base.border.thin,
     borderColor: color.border.control,
-    ...wellSurface,
     backgroundColor: color.bg.surface,
   }
 }

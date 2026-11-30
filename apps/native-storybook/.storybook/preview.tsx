@@ -36,7 +36,7 @@ const preview: Preview = {
     corners: item('Corners', ['round', 'square', 'chamfer', 'scoop']),
     theme: item('Theme', ['dark', 'light', 'system']),
   },
-  initialGlobals: { metal: 'sterling', finish: 'brushed', corners: 'round', theme: 'dark' },
+  initialGlobals: { metal: 'sterling', finish: 'satin', corners: 'round', theme: 'dark' },
   decorators: [
     (Story, { globals }) => (
       <ArgentProvider

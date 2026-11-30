@@ -2,7 +2,6 @@ import type { AccordionContract } from '@rajatweb/argent-core'
 import { Accordion as Radix } from 'radix-ui'
 import type { ReactNode } from 'react'
 import { cx } from '../cx'
-import { useSurface } from '../metal/useSurface'
 
 export type AccordionItem = {
   value: string
@@ -27,15 +26,13 @@ export function Accordion({
   headingLevel = 3,
   className,
 }: AccordionProps) {
-  const surface = useSurface('base')
   const Heading = `h${headingLevel}` as const
   const sections = items.map((item) => (
     <Radix.Item
       key={item.value}
       value={item.value}
       disabled={item.disabled}
-      {...surface}
-      className="argent-surface argent-accordion__item"
+      className="argent-accordion__item"
     >
       <Radix.Header asChild>
         <Heading className="argent-accordion__heading">

@@ -10,13 +10,20 @@
   min-width: 0;
   grid-column: span var(--argent-columns, 1);
   grid-row: span var(--argent-rows, 1);
-  padding: var(--argent-pad, 18px);
-  border-radius: var(--argent-radius, 22px);
+  padding: var(--argent-pad, 22px);
+  border-radius: var(--argent-radius, 18px);
   box-shadow:
-    inset 0 0 12px 0 var(--argent-status),
-    inset 0 10px 44px -6px var(--argent-status),
-    inset 0 -6px 34px -10px var(--argent-status);
+    inset 0 0 60px -20px var(--argent-status),
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 1px 2px rgb(0 0 0 / 0.1);
   transition: box-shadow 0.4s;
+}
+
+.argent-plate[data-theme='dark'] {
+  box-shadow:
+    inset 0 0 60px -20px var(--argent-status),
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 1px 2px rgb(0 0 0 / 0.2);
 }
 
 .argent-plate > :is(.argent-button:not([data-full-width]), .argent-badge, .argent-glow-button) {
@@ -25,9 +32,9 @@
 
 .argent-plate__edge {
   position: absolute;
-  inset: -1.5px;
-  width: calc(100% + 3px);
-  height: calc(100% + 3px);
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
   overflow: visible;
   pointer-events: none;
 }
@@ -39,7 +46,7 @@
 }
 
 .argent-plate[data-cut] .argent-plate__edge path {
-  stroke: rgb(255 255 255 / 0.38);
+  stroke: color-mix(in srgb, var(--argent-m-edge) 60%, transparent);
 }
 
 /* Heraldic hatching: upright lines for red, diagonal for green. Status never relies on colour. */

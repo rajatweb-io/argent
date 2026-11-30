@@ -52,10 +52,10 @@ export function Plate({ label, tone = 'base', status = 'idle', children, style }
           gap: base.space[2],
           borderRadius: corners === 'square' ? Math.min(4, cornerSize) : cornerSize,
           boxShadow: tint
-            ? `inset 0px 0px 12px ${tint}99, inset 0px 10px 40px -6px ${tint}99`
-            : 'inset 1px 1px 0px rgba(255, 255, 255, 0.4)',
+            ? `inset 0px 0px 60px -20px ${tint}`
+            : `inset 0px 1px 0px rgba(255, 255, 255, ${metal === 'oxidised' ? 0.06 : 0.5})`,
         },
-        { padding: 16 + inset },
+        { padding: 20 + inset },
         tint && { borderWidth: 2, borderColor: tint },
         cut && {
           borderWidth: 0,

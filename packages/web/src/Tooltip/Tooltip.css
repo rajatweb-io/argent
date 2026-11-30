@@ -2,7 +2,7 @@
   z-index: var(--argent-z-tooltip);
   max-width: 16rem;
   padding: var(--argent-space-2) var(--argent-space-3);
-  border-radius: var(--argent-radius-sm);
+  border-radius: 8px;
   box-shadow:
     0 0 0 1px var(--argent-color-ring-edge),
     0 4px 14px rgb(0 0 0 / 0.5);

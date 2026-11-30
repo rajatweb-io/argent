@@ -8,19 +8,8 @@ import { useTheme } from '../theme'
 
 export type HallmarkProps = { style?: StyleProp<ViewStyle> }
 
-const SHAPES: ViewStyle[] = [
-  { borderRadius: 13 },
-  {
-    borderTopLeftRadius: 4,
-    borderTopRightRadius: 4,
-    borderBottomLeftRadius: 13,
-    borderBottomRightRadius: 13,
-  },
-  { borderRadius: 4 },
-]
-
 function Mark({ children }: { children: string }) {
-  return <Label style={{ fontSize: 13, fontWeight: base.font.weight.bold }}>{children}</Label>
+  return <Label style={{ fontSize: 13, fontWeight: base.font.weight.medium }}>{children}</Label>
 }
 
 /**
@@ -55,18 +44,16 @@ export function Hallmark({ style }: HallmarkProps) {
       {marks.map((mark, index) => (
         <View
           key={index}
-          style={[
-            {
-              minWidth: 30,
-              height: 26,
-              paddingHorizontal: base.space[2],
-              alignItems: 'center',
-              justifyContent: 'center',
-              backgroundColor: 'rgba(0, 0, 0, 0.16)',
-              boxShadow: 'inset 1px 1px 2px rgba(0, 0, 0, 0.55)',
-            },
-            SHAPES[index],
-          ]}
+          style={{
+            minWidth: 30,
+            height: 24,
+            paddingHorizontal: base.space[2],
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderWidth: 1,
+            borderColor: `${on}66`,
+            borderRadius: 7,
+          }}
         >
           {mark}
         </View>

@@ -32,9 +32,10 @@ export default function Home() {
       <p className="wide note">The workout above is sample data.</p>
       <section className="wide reasons" aria-label="Why Argent">
         <div>
-          <h2>One sheet</h2>
+          <h2>One light</h2>
           <p>
-            Every plate takes its shine from its place in the tray, so it crosses the gaps unbroken.
+            One light follows your pointer across every plate, and one gold line shows where you
+            are.
           </p>
         </div>
         <div>

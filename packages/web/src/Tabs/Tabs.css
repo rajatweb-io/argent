@@ -9,8 +9,8 @@
   gap: 2px;
   padding: 4px;
   overflow-x: auto;
-  border: var(--argent-border-thin) solid var(--argent-color-border-subtle);
-  border-radius: 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--argent-color-text-primary) 9%, transparent);
 }
 
 .argent-tabs__tab {
@@ -18,17 +18,16 @@
   flex: 1 0 auto;
   min-height: var(--argent-size-touch-min);
   padding: 0 var(--argent-space-4);
-  border: 1.5px solid transparent;
-  border-radius: 10px;
+  border: 0;
+  border-radius: 9px;
   background: transparent;
   box-shadow: var(--argent-gold, 0 0 #0000);
   color: var(--argent-color-text-secondary);
   font: inherit;
-  font-weight: var(--argent-font-weight-semibold);
+  font-weight: var(--argent-font-weight-medium);
   cursor: pointer;
 }
 
-/* The slug in the groove. */
 .argent-tabs__slug {
   position: absolute;
   top: 4px;
@@ -36,21 +35,13 @@
   left: 0;
   box-sizing: border-box;
   width: var(--argent-slug-width, 0);
-  border: 1.5px solid transparent;
-  border-radius: 10px;
-  background:
-    linear-gradient(315deg, var(--argent-c-lo), var(--argent-c-mid) 55%, var(--argent-c-hi))
-      padding-box,
-    conic-gradient(
-        from 315deg,
-        #fff,
-        var(--argent-c-mid) 24%,
-        var(--argent-c-edge) 50%,
-        var(--argent-c-mid) 76%,
-        #fff
-      )
-      border-box;
-  box-shadow: 2px 3px 7px -2px rgb(0 0 0 / 0.5);
+  border-radius: 9px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--argent-c-hi) 60%, var(--argent-c-mid)),
+    var(--argent-c-mid)
+  );
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.22);
   transform: translateX(var(--argent-slug-x, 0));
   transition:
     transform 0.22s var(--argent-motion-easing-standard),

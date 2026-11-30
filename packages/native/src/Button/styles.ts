@@ -1,6 +1,6 @@
 import type { ButtonVariant, Metal, Size } from '@rajatweb/argent-core'
 import { base, type Theme } from '@rajatweb/tokens/native'
-import { controlSurface, enamel, goldEdge, metalShades } from '../metal/surface'
+import { controlSurface, danger, goldEdge, metalShades } from '../metal/surface'
 
 const PADDING = { sm: base.space[3], md: base.space[4], lg: base.space[6] }
 const FONT = { sm: base.font.size.sm, md: base.font.size.md, lg: base.font.size.lg }
@@ -31,7 +31,7 @@ export function buttonColors(
         border: 'transparent',
       }
     case 'danger':
-      return { fill: enamel.mid, text: enamel.on, border: 'transparent' }
+      return { fill: danger.mid, text: danger.on, border: 'transparent' }
     case 'outline':
       return { fill: clear, text: text.primary, border: border.control }
     case 'ghost':
@@ -58,11 +58,11 @@ export function buttonStyles(input: ButtonStyleInput) {
       borderColor: colors.border,
       backgroundColor: colors.fill,
       ...(variant === 'solid' || variant === 'danger'
-        ? controlSurface(variant === 'danger' ? 'enamel' : metal, pressed)
+        ? controlSurface(variant === 'danger' ? 'danger' : metal, pressed)
         : { boxShadow: pressed ? goldEdge : undefined }),
       opacity: disabled ? 0.5 : 1,
     },
-    label: { color: colors.text, fontSize: FONT[size], fontWeight: base.font.weight.semibold },
+    label: { color: colors.text, fontSize: FONT[size], fontWeight: base.font.weight.medium },
     /** Extends small buttons to the minimum touch target. */
     hitSlop: Math.max(0, Math.ceil((base.size.touch.min - height) / 2)),
   }

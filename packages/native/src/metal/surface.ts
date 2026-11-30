@@ -5,37 +5,29 @@ export function metalShades(metal: Metal) {
   return base.color.metal[metal]
 }
 
-/** A raised control, lit from the top left. */
-export function controlSurface(metal: Metal | 'enamel', pressed = false) {
-  const { hi, mid, lo, edge } = metal === 'enamel' ? enamel : metalShades(metal)
+/** A raised control. Pressing it shows the gold edge. */
+export function controlSurface(metal: Metal | 'danger', pressed = false) {
+  const { hi, mid, edge } = metal === 'danger' ? danger : metalShades(metal)
   return {
-    backgroundImage: pressed
-      ? `linear-gradient(135deg, ${lo}, ${mid} 45%, ${hi})`
-      : `linear-gradient(315deg, ${lo}, ${mid} 55%, ${hi})`,
+    backgroundImage: `linear-gradient(180deg, ${hi}, ${mid})`,
     backgroundColor: mid,
     borderWidth: 1,
-    borderColor: edge,
+    borderColor: `${edge}73`,
     boxShadow: pressed
-      ? `inset 2px 2px 5px rgba(0, 0, 0, 0.45), ${goldEdge}`
-      : 'inset 1px 1px 0px rgba(255, 255, 255, 0.45), 2px 3px 7px rgba(0, 0, 0, 0.4)',
+      ? goldEdge
+      : 'inset 0px 1px 0px rgba(255, 255, 255, 0.18), 0px 1px 2px rgba(0, 0, 0, 0.14)',
   }
 }
 
 /** The gold edge: you are here. */
 export const goldEdge = `0px 0px 0px 1.5px ${base.color.ring.edge}, 0px 0px 7px 2px ${base.color.ring.glow}99`
 
-/** Red enamel over the metal. */
-export const enamel = {
-  hi: '#d9453c',
-  mid: '#b3261e',
-  lo: '#8a140e',
-  edge: '#5a0a06',
+export const danger = {
+  hi: '#d4372c',
+  mid: '#cc3026',
+  lo: '#cc3026',
+  edge: '#cc3026',
   on: '#ffffff',
-}
-
-export const wellSurface = {
-  backgroundColor: 'rgba(0, 0, 0, 0.22)',
-  boxShadow: 'inset 2px 2px 5px rgba(0, 0, 0, 0.45), inset -1px -1px 0px rgba(255, 255, 255, 0.25)',
 }
 
 type PlateSurfaceInput = {
@@ -74,6 +66,11 @@ export function plateSurface({ metal, finish, texture, patina, x, y }: PlateSurf
       `radial-gradient(circle farthest-corner at 50% 42%, rgba(30, 24, 18, 0) 45%, rgba(30, 24, 18, ${alpha(patina * 0.12)}) 100%)`,
     )
   }
-  layers.push(`radial-gradient(circle 1000px at ${at}, ${hi} 0%, ${mid} 38%, ${lo} 100%)`)
+  // The shine rests at the salver's top left and runs on from plate to plate.
+  const shine = metal === 'oxidised' ? 0.07 : 0.42
+  layers.push(
+    `radial-gradient(circle 420px at ${at}, rgba(255, 255, 255, ${shine}) 0%, rgba(255, 255, 255, 0) 70%)`,
+    `linear-gradient(165deg, ${hi} 0%, ${mid} 55%, ${lo} 100%)`,
+  )
   return { backgroundImage: layers.join(', '), backgroundColor: mid }
 }
