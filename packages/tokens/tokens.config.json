@@ -1,0 +1,9 @@
+{
+  "prefix": "argent",
+  "swiftName": "ArgentTokens",
+  "base": ["src/base.json"],
+  "themes": { "dark": ["src/theme.dark.json"], "light": ["src/theme.light.json"] },
+  "defaultTheme": "dark",
+  "auto": { "scheme": "light", "theme": "light" },
+  "outDir": "dist"
+}

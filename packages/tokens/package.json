@@ -1,0 +1,43 @@
+{
+  "name": "@rajatweb/tokens",
+  "version": "0.0.0",
+  "description": "Argent design tokens for web, React Native and Swift.",
+  "license": "MIT",
+  "author": "Rajat Kumar (https://rajatweb.io)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rajatweb-io/argent-tokens.git",
+    "directory": "packages/tokens"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./native": {
+      "types": "./dist/native.d.ts",
+      "default": "./dist/native.js"
+    },
+    "./css": "./dist/tokens.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./swift": "./dist/ArgentTokens.swift"
+  },
+  "files": [
+    "dist",
+    "src",
+    "tokens.config.json"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node ../tokens-cli/bin/tokens-cli.js build"
+  },
+  "devDependencies": {
+    "@rajatweb/tokens-cli": "0.0.0"
+  }
+}

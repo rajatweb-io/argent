@@ -1,0 +1,221 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "canvas": {
+        "$value": "#f4f5f8"
+      },
+      "surface": {
+        "$value": "#ffffff"
+      },
+      "raised": {
+        "$value": "#ffffff"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "#14141c"
+      },
+      "secondary": {
+        "$value": "#3d4250"
+      },
+      "muted": {
+        "$value": "#5b6170"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "#dde0e7"
+      },
+      "control": {
+        "$value": "#7a8090"
+      }
+    },
+    "accent": {
+      "solid": {
+        "$value": "#565d6b"
+      },
+      "hover": {
+        "$value": "#464c59"
+      },
+      "active": {
+        "$value": "#383d48"
+      },
+      "on": {
+        "$value": "#ffffff"
+      },
+      "text": {
+        "$value": "#464c59"
+      },
+      "soft": {
+        "$value": "{color.accent.solid}",
+        "$extensions": {
+          "io.rajatweb": {
+            "alpha": 0.12
+          }
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "#464c59"
+      }
+    },
+    "status": {
+      "success": {
+        "$value": "#1d7a4a"
+      },
+      "warning": {
+        "$value": "#8a5a00"
+      },
+      "danger": {
+        "$value": "#c02626"
+      },
+      "info": {
+        "$value": "#1a6aa8"
+      },
+      "on": {
+        "$value": "#ffffff"
+      }
+    },
+    "glass": {
+      "base": {
+        "$value": "#ffffff"
+      },
+      "fill": {
+        "$value": "{color.glass.base}",
+        "$extensions": {
+          "io.rajatweb": {
+            "alpha": 0.5
+          }
+        }
+      },
+      "fillHover": {
+        "$value": "{color.glass.base}",
+        "$extensions": {
+          "io.rajatweb": {
+            "alpha": 0.65
+          }
+        }
+      },
+      "border": {
+        "$value": "{color.glass.base}",
+        "$extensions": {
+          "io.rajatweb": {
+            "alpha": 0.8
+          }
+        }
+      },
+      "highlight": {
+        "$value": "{color.glass.base}",
+        "$extensions": {
+          "io.rajatweb": {
+            "alpha": 0.9
+          }
+        }
+      }
+    },
+    "overlay": {
+      "$value": "#14141c73"
+    },
+    "glow": {
+      "soft": {
+        "$value": "{color.accent.solid}",
+        "$extensions": {
+          "io.rajatweb": {
+            "alpha": 0.16
+          }
+        }
+      },
+      "strong": {
+        "$value": "{color.accent.solid}",
+        "$extensions": {
+          "io.rajatweb": {
+            "alpha": 0.34
+          }
+        }
+      }
+    },
+    "shadow": {
+      "ambient": {
+        "$value": "#14141c14"
+      },
+      "key": {
+        "$value": "#14141c1f"
+      }
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "sm": {
+      "$value": [
+        {
+          "color": "{color.shadow.ambient}",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "2px",
+          "spread": "0px"
+        }
+      ]
+    },
+    "md": {
+      "$value": [
+        {
+          "color": "{color.shadow.key}",
+          "offsetX": "0px",
+          "offsetY": "8px",
+          "blur": "24px",
+          "spread": "-4px"
+        }
+      ]
+    },
+    "lg": {
+      "$value": [
+        {
+          "color": "{color.shadow.key}",
+          "offsetX": "0px",
+          "offsetY": "16px",
+          "blur": "48px",
+          "spread": "-8px"
+        }
+      ]
+    },
+    "glass": {
+      "$value": [
+        {
+          "color": "{color.glass.highlight}",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "0px",
+          "spread": "0px",
+          "inset": true
+        },
+        {
+          "color": "{color.shadow.ambient}",
+          "offsetX": "0px",
+          "offsetY": "8px",
+          "blur": "32px",
+          "spread": "0px"
+        }
+      ]
+    },
+    "glow": {
+      "$value": [
+        {
+          "color": "{color.glow.strong}",
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "24px",
+          "spread": "0px"
+        },
+        {
+          "color": "{color.glow.soft}",
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "64px",
+          "spread": "0px"
+        }
+      ]
+    }
+  }
+}

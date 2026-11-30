@@ -1,0 +1,11 @@
+{
+  "extends": "./packages/tokens-cli/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": false,
+    "declaration": false,
+    "rootDir": "."
+  },
+  "include": ["packages/*/src", "packages/*/test"]
+}
