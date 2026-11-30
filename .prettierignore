@@ -6,3 +6,8 @@ package-lock.json
 .changeset/*.md
 storybook.requires.ts
 dist-storybook
+.next
+out
+next-env.d.ts
+apps/docs/public/native
+src/generated

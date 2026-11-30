@@ -1,0 +1,18 @@
+{
+  "name": "argent-docs",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "prepare-content": "node ../../scripts/generate-props.mjs && node ../../scripts/copy-native-previews.mjs",
+    "dev": "npm run prepare-content && next dev -p 3010",
+    "build": "npm run prepare-content && next build",
+    "typecheck": "node ../../scripts/generate-props.mjs && tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@rajatweb/argent": "^0.0.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}

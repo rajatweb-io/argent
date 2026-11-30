@@ -78,7 +78,7 @@
   stroke: #5fe39b;
 }
 
-@container (max-width: 1000px) {
+@container (max-width: 820px) {
   .argent-plate {
     grid-column: span min(var(--argent-columns, 1) * 2, 4);
   }

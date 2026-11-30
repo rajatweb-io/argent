@@ -103,6 +103,7 @@ npm run build
 npm run storybook   # web, http://localhost:6006; choose metal, finish, corners and surface in the toolbar
 npm run storybook:native   # native on a device, press i for the iOS simulator
 npm run storybook:native-web   # native in a browser, http://localhost:6007
+npm run docs        # the website, http://localhost:3010 (run build:storybook once for its native demos)
 npm run example     # native demo app
 npm test             # unit, native and Storybook tests
 ```

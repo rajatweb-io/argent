@@ -7,6 +7,10 @@ import tseslint from 'typescript-eslint'
 
 export default defineConfig([
   globalIgnores([
+    '**/.next',
+    '**/out',
+    '**/next-env.d.ts',
+    'apps/docs/public/native',
     '**/storybook.requires.ts',
     '**/dist-storybook',
     '**/dist',
@@ -14,7 +18,7 @@ export default defineConfig([
     '**/.expo',
   ]),
   {
-    files: ['**/*.{ts,tsx,js,cjs}'],
+    files: ['**/*.{ts,tsx,js,cjs,mjs}'],
     extends: [js.configs.recommended, tseslint.configs.recommended],
     languageOptions: { globals: globals.node },
   },
