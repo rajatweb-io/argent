@@ -55,9 +55,9 @@
 .argent-surface[data-argent-finish='brushed'] {
   --argent-texture-layer: repeating-linear-gradient(
     90deg,
-    rgb(0 0 0 / calc(var(--argent-texture, 0.5) * 0.08)) 0 1px,
-    rgb(255 255 255 / calc(var(--argent-texture, 0.5) * 0.12)) 1px 2px,
-    transparent 2px 4px
+    rgb(0 0 0 / calc(var(--argent-texture, 0.5) * 0.03)) 0 1px,
+    rgb(255 255 255 / calc(var(--argent-texture, 0.5) * 0.05)) 1px 2px,
+    transparent 2px 3px
   );
 }
 

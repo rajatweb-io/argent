@@ -36,7 +36,8 @@ export const choices = {
   corners: ['round', 'square', 'chamfer', 'scoop'],
 } as const
 
-const KEY = 'argent-site-metal'
+// A new name drops choices saved by older versions, which stored the old defaults too.
+const KEY = 'argent-site-choices'
 
 type Site = {
   settings: SiteMetal
@@ -83,7 +84,11 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     const next = { ...settings, ...change }
     setSettings(next)
     try {
-      localStorage.setItem(KEY, JSON.stringify(next))
+      // Only what differs from the defaults, so better defaults reach returning visitors.
+      const chosen = Object.entries(next).filter(
+        ([key, value]) => value !== defaults[key as keyof SiteMetal],
+      )
+      localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(chosen)))
     } catch {
       // Storage is unavailable: the choice lasts for this visit.
     }

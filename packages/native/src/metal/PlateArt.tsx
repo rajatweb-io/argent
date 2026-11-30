@@ -64,8 +64,8 @@ export function PlateArt(props: PlateArtProps) {
           <Stop offset="0.7" stopColor="#ffffff" stopOpacity={0} />
         </RadialGradient>
         <Pattern id={`brush${id}`} patternUnits="userSpaceOnUse" width={4} height={4}>
-          <Rect x={0} width={1} height={4} fill="#000000" fillOpacity={texture * 0.08} />
-          <Rect x={1} width={1} height={4} fill="#ffffff" fillOpacity={texture * 0.12} />
+          <Rect x={0} width={1} height={4} fill="#000000" fillOpacity={texture * 0.03} />
+          <Rect x={1} width={1} height={4} fill="#ffffff" fillOpacity={texture * 0.05} />
         </Pattern>
         <Pattern id={`hatch${id}`} patternUnits="userSpaceOnUse" width={8} height={8}>
           {status === 'done' ? (
