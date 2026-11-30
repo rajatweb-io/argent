@@ -11,7 +11,8 @@ it('ships a stylesheet that needs nothing else', () => {
   }
   expect(css).not.toContain('@import')
   expect(css).toContain('--argent-color-accent-solid:')
-  const used = new Set(css.match(/var\((--argent-[\w-]+)/g)?.map((m) => m.slice(4)))
+  // Variables that components set at runtime must have a fallback.
+  const used = new Set(css.match(/var\((--argent-[\w-]+)\)/g)?.map((m) => m.slice(4, -1)))
   for (const name of used) expect(css).toContain(`${name}:`)
 })
 

@@ -20,24 +20,37 @@
   align-items: center;
   gap: var(--argent-space-3);
   padding: var(--argent-space-3) var(--argent-space-4);
-  border-inline-start: 4px solid var(--argent-color-accent-solid);
   pointer-events: auto;
 }
 
+/* The status in the engraver's pattern as well as in colour. */
+.argent-toast::before {
+  content: '';
+  align-self: stretch;
+  flex: none;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--argent-hatch, none), var(--argent-tone, var(--argent-m-on));
+}
+
 .argent-toast[data-tone='success'] {
-  border-inline-start-color: var(--argent-color-status-success);
+  --argent-tone: #1f7a4a;
+  --argent-hatch: repeating-linear-gradient(45deg, #fff9 0 1px, transparent 1px 5px);
 }
 
 .argent-toast[data-tone='warning'] {
-  border-inline-start-color: var(--argent-color-status-warning);
+  --argent-tone: #8a6400;
+  --argent-hatch: radial-gradient(circle, #fff9 1px, transparent 1.4px) 0 0 / 5px 5px;
 }
 
 .argent-toast[data-tone='danger'] {
-  border-inline-start-color: var(--argent-color-status-danger);
+  --argent-tone: #b3261e;
+  --argent-hatch: repeating-linear-gradient(90deg, #fff9 0 1px, transparent 1px 5px);
 }
 
 .argent-toast[data-tone='info'] {
-  border-inline-start-color: var(--argent-color-status-info);
+  --argent-tone: #0f5fb8;
+  --argent-hatch: repeating-linear-gradient(0deg, #fff9 0 1px, transparent 1px 5px);
 }
 
 .argent-toast__text {

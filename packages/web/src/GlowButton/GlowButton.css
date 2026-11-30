@@ -5,10 +5,9 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  border: var(--argent-border-thin) solid transparent;
-  border-radius: var(--argent-radius-full);
+  border-radius: 12px;
   font-family: var(--argent-font-family-sans);
-  font-weight: var(--argent-font-weight-semibold);
+  font-weight: var(--argent-font-weight-medium);
   line-height: var(--argent-font-leading-tight);
   text-decoration: none;
   cursor: pointer;
@@ -24,7 +23,9 @@
   z-index: -1;
   inset: 0;
   border-radius: inherit;
-  box-shadow: var(--argent-shadow-glow);
+  box-shadow:
+    0 0 0 1.5px var(--argent-color-ring-edge),
+    0 0 18px 2px color-mix(in srgb, var(--argent-color-ring-glow) 70%, transparent);
   opacity: 0.6;
   pointer-events: none;
   transition: opacity var(--argent-motion-duration-base) var(--argent-motion-easing-standard);
@@ -56,13 +57,13 @@
 }
 
 .argent-glow-button[data-variant='solid'] {
-  background: var(--argent-color-accent-solid);
-  color: var(--argent-color-accent-on);
+  color: var(--argent-c-on);
 }
 
 .argent-glow-button[data-variant='outline'] {
-  border-color: var(--argent-color-accent-solid);
+  border: 1.5px solid var(--argent-color-ring-edge);
   background: var(--argent-color-bg-surface);
+  box-shadow: none;
   color: var(--argent-color-accent-text);
 }
 
@@ -72,7 +73,7 @@
   }
 
   .argent-glow-button[data-variant='solid']:not(:disabled, [aria-disabled='true']):hover {
-    background: var(--argent-color-accent-hover);
+    filter: brightness(1.06);
   }
 
   .argent-glow-button[data-variant='outline']:not(:disabled, [aria-disabled='true']):hover {
@@ -85,7 +86,7 @@
 }
 
 .argent-glow-button[data-variant='solid']:not(:disabled, [aria-disabled='true']):active {
-  background: var(--argent-color-accent-active);
+  filter: brightness(0.94);
 }
 
 .argent-glow-button:focus-visible {

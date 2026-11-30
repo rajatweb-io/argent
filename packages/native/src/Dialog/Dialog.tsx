@@ -3,6 +3,7 @@ import { base } from '@rajatweb/tokens/native'
 import type { ReactNode } from 'react'
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, View } from 'react-native'
 import { Label } from '../Label'
+import { Surface } from '../metal/MetalSurface'
 import { useTheme } from '../theme'
 import { withHandler, type TriggerElement } from '../trigger'
 import { useControllable } from '../useControllable'
@@ -26,7 +27,7 @@ export function Dialog({
   defaultOpen = false,
   onOpenChange,
 }: DialogProps) {
-  const { color, shadow } = useTheme()
+  const { color } = useTheme()
   const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange)
   const close = () => setOpen(false)
 
@@ -43,7 +44,8 @@ export function Dialog({
             onPress={close}
             style={{ position: 'absolute', inset: 0, backgroundColor: color.overlay }}
           />
-          <View
+          <Surface
+            tone="base"
             accessibilityViewIsModal
             role="dialog"
             onAccessibilityEscape={close}
@@ -54,11 +56,7 @@ export function Dialog({
               maxHeight: '85%',
               padding: base.space[6],
               gap: base.space[4],
-              borderWidth: base.border.thin,
-              borderColor: color.border.subtle,
               borderRadius: base.radius.xl,
-              backgroundColor: color.bg.raised,
-              boxShadow: shadow.lg,
             }}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: base.space[3] }}>
@@ -79,14 +77,10 @@ export function Dialog({
                 onPress={close}
                 style={{ width: 32, height: 32, alignItems: 'center', justifyContent: 'center' }}
               >
-                <Label style={{ fontSize: 22, lineHeight: 26, color: color.text.secondary }}>
-                  ×
-                </Label>
+                <Label style={{ fontSize: 22, lineHeight: 26 }}>×</Label>
               </Pressable>
             </View>
-            {description ? (
-              <Label style={{ color: color.text.secondary }}>{description}</Label>
-            ) : null}
+            {description ? <Label>{description}</Label> : null}
             {children ? (
               <ScrollView style={{ flexGrow: 0 }} keyboardShouldPersistTaps="handled">
                 {children}
@@ -104,7 +98,7 @@ export function Dialog({
                 {footer}
               </View>
             ) : null}
-          </View>
+          </Surface>
         </KeyboardAvoidingView>
       </Modal>
     </>

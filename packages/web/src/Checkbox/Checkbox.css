@@ -1,7 +1,7 @@
 .argent-choice {
   display: flex;
-  align-items: flex-start;
-  gap: var(--argent-space-3);
+  align-items: center;
+  gap: 10px;
   color: var(--argent-color-text-primary);
   font-family: var(--argent-font-family-sans);
   font-size: var(--argent-font-size-md);
@@ -22,10 +22,9 @@
   width: 24px;
   height: 24px;
   padding: 0;
-  border: var(--argent-border-thin) solid var(--argent-color-border-control);
-  border-radius: var(--argent-radius-sm);
-  background: var(--argent-color-bg-surface);
-  color: var(--argent-color-accent-on);
+  border: 1px solid color-mix(in srgb, var(--argent-color-text-primary) 54%, transparent);
+  border-radius: 7px;
+  color: inherit;
   cursor: pointer;
 }
 
@@ -35,21 +34,20 @@
 
 .argent-checkbox > span,
 .argent-radio > span {
-  display: flex;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: none;
 }
 
-.argent-checkbox[data-state='checked'],
-.argent-radio[data-state='checked'] {
-  border-color: var(--argent-color-accent-solid);
-  background: var(--argent-color-accent-solid);
-}
-
-.argent-radio > span::after {
-  content: '';
-  width: 10px;
-  height: 10px;
+.argent-radio > span {
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: currentcolor;
 }
 
 .argent-checkbox:disabled,

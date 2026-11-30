@@ -34,7 +34,7 @@ export function Textarea({
         id={fieldId}
         required={required}
         rows={rows}
-        className="argent-control"
+        className="argent-control argent-metal-well"
         onChange={(event) => {
           onChange?.(event)
           onValueChange?.(event.target.value)

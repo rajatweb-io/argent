@@ -1,0 +1,214 @@
+/* A metal is five shades. Surfaces read --argent-m-*, controls read --argent-c-*. */
+[data-argent-metal='fine'] {
+  --argent-m-hi: var(--argent-color-metal-fine-hi);
+  --argent-m-mid: var(--argent-color-metal-fine-mid);
+  --argent-m-lo: var(--argent-color-metal-fine-lo);
+  --argent-m-edge: var(--argent-color-metal-fine-edge);
+  --argent-m-on: var(--argent-color-metal-fine-on);
+}
+
+[data-argent-metal='britannia'] {
+  --argent-m-hi: var(--argent-color-metal-britannia-hi);
+  --argent-m-mid: var(--argent-color-metal-britannia-mid);
+  --argent-m-lo: var(--argent-color-metal-britannia-lo);
+  --argent-m-edge: var(--argent-color-metal-britannia-edge);
+  --argent-m-on: var(--argent-color-metal-britannia-on);
+}
+
+[data-argent-metal='sterling'] {
+  --argent-m-hi: var(--argent-color-metal-sterling-hi);
+  --argent-m-mid: var(--argent-color-metal-sterling-mid);
+  --argent-m-lo: var(--argent-color-metal-sterling-lo);
+  --argent-m-edge: var(--argent-color-metal-sterling-edge);
+  --argent-m-on: var(--argent-color-metal-sterling-on);
+}
+
+[data-argent-metal='coin'] {
+  --argent-m-hi: var(--argent-color-metal-coin-hi);
+  --argent-m-mid: var(--argent-color-metal-coin-mid);
+  --argent-m-lo: var(--argent-color-metal-coin-lo);
+  --argent-m-edge: var(--argent-color-metal-coin-edge);
+  --argent-m-on: var(--argent-color-metal-coin-on);
+}
+
+[data-argent-metal='gold'] {
+  --argent-m-hi: var(--argent-color-metal-gold-hi);
+  --argent-m-mid: var(--argent-color-metal-gold-mid);
+  --argent-m-lo: var(--argent-color-metal-gold-lo);
+  --argent-m-edge: var(--argent-color-metal-gold-edge);
+  --argent-m-on: var(--argent-color-metal-gold-on);
+}
+
+[data-argent-metal='oxidised'] {
+  --argent-m-hi: var(--argent-color-metal-oxidised-hi);
+  --argent-m-mid: var(--argent-color-metal-oxidised-mid);
+  --argent-m-lo: var(--argent-color-metal-oxidised-lo);
+  --argent-m-edge: var(--argent-color-metal-oxidised-edge);
+  --argent-m-on: var(--argent-color-metal-oxidised-on);
+}
+
+[data-argent-metal='vermeil'] {
+  --argent-m-hi: var(--argent-color-metal-vermeil-hi);
+  --argent-m-mid: var(--argent-color-metal-vermeil-mid);
+  --argent-m-lo: var(--argent-color-metal-vermeil-lo);
+  --argent-m-edge: var(--argent-color-metal-vermeil-edge);
+  --argent-m-on: var(--argent-color-metal-vermeil-on);
+}
+
+[data-argent-metal='rose'] {
+  --argent-m-hi: var(--argent-color-metal-rose-hi);
+  --argent-m-mid: var(--argent-color-metal-rose-mid);
+  --argent-m-lo: var(--argent-color-metal-rose-lo);
+  --argent-m-edge: var(--argent-color-metal-rose-edge);
+  --argent-m-on: var(--argent-color-metal-rose-on);
+}
+
+[data-argent-control='fine'] {
+  --argent-c-hi: var(--argent-color-metal-fine-hi);
+  --argent-c-mid: var(--argent-color-metal-fine-mid);
+  --argent-c-lo: var(--argent-color-metal-fine-lo);
+  --argent-c-edge: var(--argent-color-metal-fine-edge);
+  --argent-c-on: var(--argent-color-metal-fine-on);
+}
+
+[data-argent-control='britannia'] {
+  --argent-c-hi: var(--argent-color-metal-britannia-hi);
+  --argent-c-mid: var(--argent-color-metal-britannia-mid);
+  --argent-c-lo: var(--argent-color-metal-britannia-lo);
+  --argent-c-edge: var(--argent-color-metal-britannia-edge);
+  --argent-c-on: var(--argent-color-metal-britannia-on);
+}
+
+[data-argent-control='sterling'] {
+  --argent-c-hi: var(--argent-color-metal-sterling-hi);
+  --argent-c-mid: var(--argent-color-metal-sterling-mid);
+  --argent-c-lo: var(--argent-color-metal-sterling-lo);
+  --argent-c-edge: var(--argent-color-metal-sterling-edge);
+  --argent-c-on: var(--argent-color-metal-sterling-on);
+}
+
+[data-argent-control='coin'] {
+  --argent-c-hi: var(--argent-color-metal-coin-hi);
+  --argent-c-mid: var(--argent-color-metal-coin-mid);
+  --argent-c-lo: var(--argent-color-metal-coin-lo);
+  --argent-c-edge: var(--argent-color-metal-coin-edge);
+  --argent-c-on: var(--argent-color-metal-coin-on);
+}
+
+[data-argent-control='gold'] {
+  --argent-c-hi: var(--argent-color-metal-gold-hi);
+  --argent-c-mid: var(--argent-color-metal-gold-mid);
+  --argent-c-lo: var(--argent-color-metal-gold-lo);
+  --argent-c-edge: var(--argent-color-metal-gold-edge);
+  --argent-c-on: var(--argent-color-metal-gold-on);
+}
+
+[data-argent-control='oxidised'] {
+  --argent-c-hi: var(--argent-color-metal-oxidised-hi);
+  --argent-c-mid: var(--argent-color-metal-oxidised-mid);
+  --argent-c-lo: var(--argent-color-metal-oxidised-lo);
+  --argent-c-edge: var(--argent-color-metal-oxidised-edge);
+  --argent-c-on: var(--argent-color-metal-oxidised-on);
+}
+
+[data-argent-base='fine'] {
+  --argent-b-hi: var(--argent-color-metal-fine-hi);
+  --argent-b-mid: var(--argent-color-metal-fine-mid);
+  --argent-b-lo: var(--argent-color-metal-fine-lo);
+  --argent-b-edge: var(--argent-color-metal-fine-edge);
+  --argent-b-on: var(--argent-color-metal-fine-on);
+}
+
+[data-argent-base='britannia'] {
+  --argent-b-hi: var(--argent-color-metal-britannia-hi);
+  --argent-b-mid: var(--argent-color-metal-britannia-mid);
+  --argent-b-lo: var(--argent-color-metal-britannia-lo);
+  --argent-b-edge: var(--argent-color-metal-britannia-edge);
+  --argent-b-on: var(--argent-color-metal-britannia-on);
+}
+
+[data-argent-base='sterling'] {
+  --argent-b-hi: var(--argent-color-metal-sterling-hi);
+  --argent-b-mid: var(--argent-color-metal-sterling-mid);
+  --argent-b-lo: var(--argent-color-metal-sterling-lo);
+  --argent-b-edge: var(--argent-color-metal-sterling-edge);
+  --argent-b-on: var(--argent-color-metal-sterling-on);
+}
+
+[data-argent-base='coin'] {
+  --argent-b-hi: var(--argent-color-metal-coin-hi);
+  --argent-b-mid: var(--argent-color-metal-coin-mid);
+  --argent-b-lo: var(--argent-color-metal-coin-lo);
+  --argent-b-edge: var(--argent-color-metal-coin-edge);
+  --argent-b-on: var(--argent-color-metal-coin-on);
+}
+
+[data-argent-base='gold'] {
+  --argent-b-hi: var(--argent-color-metal-gold-hi);
+  --argent-b-mid: var(--argent-color-metal-gold-mid);
+  --argent-b-lo: var(--argent-color-metal-gold-lo);
+  --argent-b-edge: var(--argent-color-metal-gold-edge);
+  --argent-b-on: var(--argent-color-metal-gold-on);
+}
+
+/* Away from a plate, controls are the app's metal on dark and oxidised on light. */
+:root,
+[data-theme='dark'],
+.argent-root {
+  --argent-c-hi: var(--argent-b-hi, var(--argent-color-metal-sterling-hi));
+  --argent-c-mid: var(--argent-b-mid, var(--argent-color-metal-sterling-mid));
+  --argent-c-lo: var(--argent-b-lo, var(--argent-color-metal-sterling-lo));
+  --argent-c-edge: var(--argent-b-edge, var(--argent-color-metal-sterling-edge));
+  --argent-c-on: var(--argent-b-on, var(--argent-color-metal-sterling-on));
+}
+
+[data-theme='light'],
+[data-theme='light'] .argent-root {
+  --argent-c-hi: var(--argent-color-metal-oxidised-hi);
+  --argent-c-mid: var(--argent-color-metal-oxidised-mid);
+  --argent-c-lo: var(--argent-color-metal-oxidised-lo);
+  --argent-c-edge: var(--argent-color-metal-oxidised-edge);
+  --argent-c-on: var(--argent-color-metal-oxidised-on);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:where(:not([data-theme])),
+  :root:where(:not([data-theme])) .argent-root {
+    --argent-c-hi: var(--argent-color-metal-oxidised-hi);
+    --argent-c-mid: var(--argent-color-metal-oxidised-mid);
+    --argent-c-lo: var(--argent-color-metal-oxidised-lo);
+    --argent-c-edge: var(--argent-color-metal-oxidised-edge);
+    --argent-c-on: var(--argent-color-metal-oxidised-on);
+  }
+}
+
+.argent-metal-control {
+  border: 1px solid color-mix(in srgb, var(--argent-c-edge) 45%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--argent-c-hi) 60%, var(--argent-c-mid)),
+    var(--argent-c-mid)
+  );
+  color: var(--argent-c-on);
+  box-shadow:
+    var(--argent-gold, 0 0 #0000),
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 1px 2px rgb(0 0 0 / 0.14);
+}
+
+.argent-metal-well {
+  background: var(
+    --argent-well,
+    color-mix(in srgb, var(--argent-color-text-primary) 5%, transparent)
+  );
+  box-shadow: var(--argent-gold, 0 0 #0000);
+}
+
+@media (forced-colors: active) {
+  .argent-metal-control,
+  .argent-metal-well {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+}

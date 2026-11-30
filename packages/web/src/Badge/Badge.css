@@ -2,19 +2,26 @@
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
-  padding: 2px var(--argent-space-2);
-  border-radius: var(--argent-radius-full);
+  padding: 2px 9px;
+  border-radius: 7px;
   background: var(--argent-color-accent-soft);
   color: var(--argent-color-accent-text);
   font-family: var(--argent-font-family-sans);
   font-size: var(--argent-font-size-xs);
-  font-weight: var(--argent-font-weight-semibold);
+  font-weight: var(--argent-font-weight-medium);
   line-height: var(--argent-font-leading-normal);
 }
 
 .argent-badge[data-variant='solid'] {
+  border: 0;
   background: var(--argent-color-accent-solid);
   color: var(--argent-color-accent-on);
+}
+
+.argent-badge[data-variant='solid'].argent-metal-control {
+  background: var(--argent-c-mid);
+  box-shadow: none;
+  color: var(--argent-c-on);
 }
 
 .argent-badge[data-tone='success'] {

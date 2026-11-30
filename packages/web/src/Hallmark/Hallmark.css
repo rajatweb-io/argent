@@ -1,0 +1,24 @@
+.argent-hallmark {
+  display: inline-flex;
+  gap: 6px;
+  font-family: var(--argent-font-family-sans);
+  font-size: 13px;
+  font-weight: var(--argent-font-weight-medium);
+}
+
+.argent-hallmark > span {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 30px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, currentcolor 40%, transparent);
+  border-radius: 7px;
+}
+
+.argent-hallmark svg {
+  width: 14px;
+  height: 14px;
+  fill: currentcolor;
+}

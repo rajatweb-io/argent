@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
 import { AccessibilityInfo, Pressable, View } from 'react-native'
 import { Button } from '../Button/Button'
 import { Label } from '../Label'
-import { useTheme } from '../theme'
+import { Surface } from '../metal/MetalSurface'
 
 type ToastItem = ToastOptions & { id: number }
 
@@ -18,10 +18,18 @@ export function useToast(): (options: ToastOptions) => void {
   return show
 }
 
+const GLOW = {
+  success: 'rgba(95, 227, 155, 0.45)',
+  warning: 'rgba(255, 215, 106, 0.45)',
+  danger: 'rgba(255, 82, 71, 0.5)',
+  info: 'rgba(108, 196, 255, 0.45)',
+}
+
+const MARK = { success: '#5fe39b', warning: '#ffd76a', danger: '#ff6f65', info: '#6cc4ff' }
+
 type CardProps = { toast: ToastItem; onClose: (id: number) => void; closeLabel: string }
 
 function ToastCard({ toast, onClose, closeLabel }: CardProps) {
-  const { color, shadow } = useTheme()
   const { id, title, description, tone = 'neutral', duration = TOAST_DURATION, action } = toast
 
   useEffect(() => {
@@ -32,29 +40,31 @@ function ToastCard({ toast, onClose, closeLabel }: CardProps) {
   }, [id, title, description, duration, onClose])
 
   return (
-    <View
-      style={{
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: base.space[3],
-        paddingVertical: base.space[3],
-        paddingHorizontal: base.space[4],
-        borderWidth: base.border.thin,
-        borderLeftWidth: 4,
-        borderColor: color.border.subtle,
-        borderLeftColor: tone === 'neutral' ? color.accent.solid : color.status[tone],
-        borderRadius: base.radius.lg,
-        backgroundColor: color.bg.raised,
-        boxShadow: shadow.md,
-      }}
+    <Surface
+      tone="contrast"
+      style={[
+        {
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: base.space[3],
+          paddingVertical: base.space[3],
+          paddingHorizontal: base.space[4],
+          borderRadius: base.radius.lg,
+        },
+        tone !== 'neutral' && { boxShadow: `inset 0px 0px 18px ${GLOW[tone]}` },
+      ]}
     >
+      <View
+        style={{
+          alignSelf: 'stretch',
+          width: 8,
+          borderRadius: 4,
+          backgroundColor: tone === 'neutral' ? '#c4c9d1' : MARK[tone],
+        }}
+      />
       <View style={{ flex: 1 }}>
         <Label style={{ fontWeight: base.font.weight.semibold }}>{title}</Label>
-        {description ? (
-          <Label style={{ fontSize: base.font.size.sm, color: color.text.secondary }}>
-            {description}
-          </Label>
-        ) : null}
+        {description ? <Label style={{ fontSize: base.font.size.sm }}>{description}</Label> : null}
       </View>
       {action ? (
         <Button
@@ -76,9 +86,9 @@ function ToastCard({ toast, onClose, closeLabel }: CardProps) {
         onPress={() => onClose(id)}
         style={{ width: 32, height: 32, alignItems: 'center', justifyContent: 'center' }}
       >
-        <Label style={{ fontSize: 22, lineHeight: 26, color: color.text.secondary }}>×</Label>
+        <Label style={{ fontSize: 22, lineHeight: 26 }}>×</Label>
       </Pressable>
-    </View>
+    </Surface>
   )
 }
 

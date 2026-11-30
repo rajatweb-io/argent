@@ -34,9 +34,8 @@
 .argent-control {
   box-sizing: border-box;
   width: 100%;
-  border: var(--argent-border-thin) solid var(--argent-color-border-control);
-  border-radius: var(--argent-radius-md);
-  background: var(--argent-color-bg-surface);
+  border: 1px solid color-mix(in srgb, var(--argent-color-text-primary) 52%, transparent);
+  border-radius: 10px;
   color: var(--argent-color-text-primary);
   font-family: inherit;
   font-size: var(--argent-font-size-md);

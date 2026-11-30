@@ -59,7 +59,8 @@ export function Choice({
   )
 }
 
-export function useIndicatorStyle(checked: boolean) {
+/** The box a checkbox or radio sits in. */
+export function useIndicatorStyle() {
   const { color } = useTheme()
   return {
     width: 24,
@@ -67,7 +68,7 @@ export function useIndicatorStyle(checked: boolean) {
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
     borderWidth: base.border.thin,
-    borderColor: checked ? color.accent.solid : color.border.control,
-    backgroundColor: checked ? color.accent.solid : color.bg.surface,
+    borderColor: color.border.control,
+    backgroundColor: color.bg.surface,
   }
 }

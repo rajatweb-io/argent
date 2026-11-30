@@ -4,7 +4,6 @@ import { useEffect, type ReactNode } from 'react'
 import { View } from 'react-native'
 import { Anchored, useAnchor } from '../Anchored'
 import { Label } from '../Label'
-import { useTheme } from '../theme'
 import { withHandler, type TriggerElement } from '../trigger'
 import { useControllable } from '../useControllable'
 
@@ -28,7 +27,6 @@ export function Popover({
   defaultOpen = false,
   onOpenChange,
 }: PopoverProps) {
-  const { color, shadow } = useTheme()
   const { ref, anchor, measure } = useAnchor()
   const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange)
 
@@ -50,13 +48,10 @@ export function Popover({
         anchor={anchor}
         prefer={side}
         label={label}
+        tone="base"
         style={{
           padding: base.space[4],
-          borderWidth: base.border.thin,
-          borderColor: color.border.subtle,
           borderRadius: base.radius.lg,
-          backgroundColor: color.bg.raised,
-          boxShadow: shadow.md,
         }}
       >
         {typeof children === 'string' ? <Label>{children}</Label> : children}

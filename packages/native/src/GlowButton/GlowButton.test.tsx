@@ -1,7 +1,7 @@
-import { themes } from '@rajatweb/tokens/native'
+import { base } from '@rajatweb/tokens/native'
 import { fireEvent, render, screen } from '@testing-library/react-native'
 import { AccessibilityInfo } from 'react-native'
-import { ArgentProvider } from '../theme'
+import { ArgentProvider } from '../ArgentProvider'
 import { GlowButton, type GlowButtonProps } from './GlowButton'
 
 const show = (props: Partial<GlowButtonProps> = {}) =>
@@ -29,7 +29,7 @@ describe('GlowButton', () => {
   it('uses the provider theme and font', async () => {
     await show()
     expect(screen.getByText('Start')).toHaveStyle({
-      color: themes.light.color.accent.on,
+      color: base.color.metal.oxidised.on,
       fontFamily: 'DM Sans',
     })
   })

@@ -12,7 +12,12 @@ export function Switch({ label, hint, id, className, ...rest }: SwitchProps) {
   const fieldId = id ?? generatedId
   return (
     <div className={cx('argent-choice', className)}>
-      <Radix.Root {...rest} {...describedBy(fieldId, hint)} id={fieldId} className="argent-switch">
+      <Radix.Root
+        {...rest}
+        {...describedBy(fieldId, hint)}
+        id={fieldId}
+        className="argent-switch argent-metal-well"
+      >
         <Radix.Thumb className="argent-switch__thumb" />
       </Radix.Root>
       <div>

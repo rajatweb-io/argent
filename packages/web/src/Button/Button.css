@@ -5,9 +5,10 @@
   gap: var(--argent-space-2);
   box-sizing: border-box;
   border: var(--argent-border-thin) solid transparent;
-  border-radius: var(--argent-radius-md);
+  border-radius: 10px;
   font-family: var(--argent-font-family-sans);
-  font-weight: var(--argent-font-weight-semibold);
+  font-weight: var(--argent-font-weight-medium);
+  letter-spacing: -0.01em;
   line-height: var(--argent-font-leading-tight);
   cursor: pointer;
 }
@@ -52,29 +53,33 @@
 }
 
 .argent-button[data-variant='solid'] {
-  background: var(--argent-color-accent-solid);
-  color: var(--argent-color-accent-on);
+  color: var(--argent-c-on);
 }
 
 .argent-button[data-variant='outline'] {
-  border-color: var(--argent-color-border-control);
+  border: 1px solid color-mix(in srgb, var(--argent-color-text-primary) 28%, transparent);
   background: transparent;
+  box-shadow: var(--argent-gold, 0 0 #0000);
   color: var(--argent-color-text-primary);
 }
 
 .argent-button[data-variant='ghost'] {
   background: transparent;
+  box-shadow: var(--argent-gold, 0 0 #0000);
   color: var(--argent-color-accent-text);
 }
 
 .argent-button[data-variant='danger'] {
-  background: var(--argent-color-status-danger);
-  color: var(--argent-color-status-on);
+  --argent-c-hi: #d4372c;
+  --argent-c-mid: #cc3026;
+  --argent-c-lo: #cc3026;
+  --argent-c-edge: #cc3026;
+  --argent-c-on: #fff;
 }
 
 @media (hover: hover) {
   .argent-button[data-variant='solid']:not(:disabled, [aria-disabled='true']):hover {
-    background: var(--argent-color-accent-hover);
+    filter: brightness(1.06);
   }
 
   .argent-button:is([data-variant='outline'], [data-variant='ghost']):not(
@@ -89,8 +94,12 @@
   }
 }
 
-.argent-button[data-variant='solid']:not(:disabled, [aria-disabled='true']):active {
-  background: var(--argent-color-accent-active);
+.argent-button:is([data-variant='solid'], [data-variant='danger']):not(
+    :disabled,
+    [aria-disabled='true']
+  ):active {
+  transform: scale(0.98);
+  box-shadow: var(--argent-gold, 0 0 #0000);
 }
 
 .argent-button:disabled {

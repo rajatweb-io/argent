@@ -4,7 +4,15 @@
 }
 
 .argent-accordion__item {
-  border-bottom: var(--argent-border-thin) solid var(--argent-color-border-subtle);
+  border-bottom: 1px solid color-mix(in srgb, var(--argent-color-text-primary) 20%, transparent);
+}
+
+.argent-accordion__item:is(:hover, :focus-within) {
+  border-radius: 10px;
+  border-bottom-color: transparent;
+  box-shadow:
+    0 0 0 1.5px var(--argent-color-ring-edge),
+    0 0 6px 1px color-mix(in srgb, var(--argent-color-ring-glow) 60%, transparent);
 }
 
 .argent-accordion__heading {
@@ -19,7 +27,7 @@
   gap: var(--argent-space-4);
   width: 100%;
   min-height: var(--argent-size-control-lg);
-  padding: var(--argent-space-2) var(--argent-space-1);
+  padding: var(--argent-space-2) var(--argent-space-4);
   border: 0;
   background: transparent;
   color: inherit;
@@ -40,7 +48,12 @@
 }
 
 .argent-accordion__body {
-  padding: 0 var(--argent-space-1) var(--argent-space-4);
+  padding: 0 var(--argent-space-4) var(--argent-space-4);
   color: var(--argent-color-text-secondary);
   line-height: var(--argent-font-leading-normal);
+}
+
+.argent-accordion__trigger:focus-visible {
+  outline-offset: -4px;
+  border-radius: 12px;
 }

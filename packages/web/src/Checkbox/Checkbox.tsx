@@ -16,10 +16,10 @@ export function Checkbox({ label, hint, id, className, onCheckedChange, ...rest 
         {...rest}
         {...describedBy(fieldId, hint)}
         id={fieldId}
-        className="argent-checkbox"
+        className="argent-checkbox argent-metal-well"
         onCheckedChange={(checked) => onCheckedChange?.(checked === true)}
       >
-        <Radix.Indicator>
+        <Radix.Indicator className="argent-metal-control">
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none">
             <path
               d="m3.5 8.5 3 3 6-7"

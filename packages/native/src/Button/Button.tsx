@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react'
 import { ActivityIndicator, Pressable } from 'react-native'
 import type { PressableProps, StyleProp, ViewStyle } from 'react-native'
 import { Label } from '../Label'
+import { useControlMetal } from '../metal/context'
 import { useTheme } from '../theme'
 import { buttonStyles } from './styles'
 
@@ -29,6 +30,7 @@ export function ButtonBase({
   ...rest
 }: BaseProps) {
   const theme = useTheme()
+  const metal = useControlMetal()
   const [pressed, setPressed] = useState(false)
   const inactive = disabled || loading
   const styles = buttonStyles({
@@ -39,6 +41,7 @@ export function ButtonBase({
     disabled,
     fullWidth,
     iconOnly,
+    metal,
   })
   const isText = typeof children === 'string' || typeof children === 'number'
 

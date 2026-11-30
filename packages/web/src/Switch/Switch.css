@@ -1,32 +1,60 @@
 .argent-switch {
+  position: relative;
   flex: none;
   box-sizing: border-box;
   width: 44px;
   height: 26px;
   padding: 2px;
-  border: var(--argent-border-thin) solid var(--argent-color-border-control);
+  border: 1px solid color-mix(in srgb, var(--argent-color-text-primary) 52%, transparent);
   border-radius: var(--argent-radius-full);
-  background: var(--argent-color-bg-surface);
   cursor: pointer;
 }
 
+/* The bar marks "on" without relying on colour. */
+.argent-switch::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  width: 2px;
+  height: 10px;
+  border-radius: 2px;
+  background: transparent;
+}
+
 .argent-switch[data-state='checked'] {
-  border-color: var(--argent-color-accent-solid);
-  background: var(--argent-color-accent-solid);
+  border-color: transparent;
+  background: var(--argent-color-text-primary);
+}
+
+.argent-switch[data-state='checked']::before {
+  background: var(--argent-on-ink, var(--argent-color-bg-canvas));
 }
 
 .argent-switch__thumb {
   display: block;
+  box-sizing: border-box;
   width: 20px;
   height: 20px;
+  border: 0;
   border-radius: 50%;
-  background: var(--argent-color-border-control);
+  background: color-mix(in srgb, var(--argent-color-text-primary) 62%, transparent);
+  box-shadow: none;
   transition: transform var(--argent-motion-duration-fast) var(--argent-motion-easing-standard);
 }
 
 .argent-switch__thumb[data-state='checked'] {
-  background: var(--argent-color-accent-on);
+  background: var(--argent-color-metal-gold-mid);
   transform: translateX(18px);
+}
+
+/* Deeper gold reads better on a light page. */
+[data-theme='light'] .argent-switch__thumb[data-state='checked'] {
+  background: #c39a2b;
+}
+
+[data-theme='light'] .argent-plate[data-theme='dark'] .argent-switch__thumb[data-state='checked'] {
+  background: var(--argent-color-metal-gold-mid);
 }
 
 @media (prefers-reduced-motion: reduce) {

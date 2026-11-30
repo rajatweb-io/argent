@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { View } from 'react-native'
 import { Anchored, useAnchor } from '../Anchored'
 import { Label } from '../Label'
-import { useTheme } from '../theme'
+import { goldEdge } from '../metal/surface'
 import { withHandler, type TriggerElement } from '../trigger'
 
 export type TooltipProps = TooltipContract & {
@@ -18,7 +18,6 @@ export type TooltipProps = TooltipContract & {
 
 /** Opens on a long press, as touch screens have no hover. Screen readers hear it as a hint. */
 export function Tooltip({ content, children, side = 'top', closeLabel = 'Close' }: TooltipProps) {
-  const { color } = useTheme()
   const { ref, anchor, measure } = useAnchor()
   const [open, setOpen] = useState(false)
   return (
@@ -40,14 +39,15 @@ export function Tooltip({ content, children, side = 'top', closeLabel = 'Close' 
         closeLabel={closeLabel}
         anchor={anchor}
         prefer={side}
+        tone="contrast"
         style={{
           paddingHorizontal: base.space[3],
           paddingVertical: base.space[2],
           borderRadius: base.radius.sm,
-          backgroundColor: color.text.primary,
+          boxShadow: goldEdge,
         }}
       >
-        <Label style={{ fontSize: base.font.size.sm, color: color.bg.canvas }}>{content}</Label>
+        <Label style={{ fontSize: base.font.size.sm }}>{content}</Label>
       </Anchored>
     </>
   )

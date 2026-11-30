@@ -34,7 +34,7 @@ export function GlowButton({
       disabled={disabled}
       aria-disabled={loading || rest['aria-disabled'] || undefined}
       aria-busy={loading || undefined}
-      className={cx('argent-glow-button', className)}
+      className={cx('argent-glow-button argent-metal-control', className)}
       data-variant={variant}
       data-size={size}
       data-pulse={(pulse && !disabled && !loading) || undefined}

@@ -3,7 +3,9 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   test: {
     projects: [
-      { test: { name: 'tokens', include: ['packages/tokens*/test/**/*.test.ts'] } },
+      {
+        test: { name: 'tokens', include: ['packages/{tokens,tokens-cli,core}/test/**/*.test.ts'] },
+      },
       {
         test: {
           name: 'web',

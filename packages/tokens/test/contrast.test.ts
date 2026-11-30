@@ -4,7 +4,7 @@ import { loadTokens, readConfig } from '../../tokens-cli/src/index.ts'
 import { parseHex } from '../../tokens-cli/src/values.ts'
 
 const configFile = fileURLToPath(new URL('../tokens.config.json', import.meta.url))
-const { themes } = await loadTokens(
+const { base, themes } = await loadTokens(
   await readConfig(configFile),
   fileURLToPath(new URL('..', import.meta.url)),
 )
@@ -76,6 +76,24 @@ describe.each(Object.keys(themes))('%s theme contrast', (theme) => {
     '%s on %s over %s is at least 4.5:1',
     (fg, fill, bg) => {
       expect(contrast(color(fg), over(color(fill), color(bg)))).toBeGreaterThanOrEqual(4.5)
+    },
+  )
+})
+
+describe('metal contrast', () => {
+  const value = (path: string) =>
+    String(base.find((t) => t.path.join('.') === `color.metal.${path}`)!.value)
+  const metals = [...new Set(base.filter((t) => t.path[1] === 'metal').map((t) => t.path[2]!))]
+  // At most 12% white, or 8% black texture plus 12% black patina, as the components draw them.
+  const worst = ['#ffffff1f', '#00000030', '#00000000']
+
+  it.each(metals.flatMap((metal) => ['hi', 'mid', 'lo'].map((shade) => [metal, shade] as const)))(
+    'text on %s %s stays readable under any texture',
+    (metal, shade) => {
+      for (const layer of worst) {
+        const fill = over(layer, value(`${metal}.${shade}`))
+        expect(contrast(value(`${metal}.on`), fill)).toBeGreaterThanOrEqual(4.5)
+      }
     },
   )
 })

@@ -33,7 +33,7 @@ export function Input({
         {...describedBy(fieldId, hint, error)}
         id={fieldId}
         required={required}
-        className="argent-control"
+        className="argent-control argent-metal-well"
         data-size={size}
         onChange={(event) => {
           onChange?.(event)

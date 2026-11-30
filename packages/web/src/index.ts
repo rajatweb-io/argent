@@ -13,11 +13,24 @@ export { Tabs, type TabsProps, type TabItem } from './Tabs/Tabs'
 export { Textarea, type TextareaProps } from './Textarea/Textarea'
 export { Tooltip, type TooltipProps } from './Tooltip/Tooltip'
 export { ToastProvider, useToast, type ToastProviderProps } from './Toast/Toast'
+export { ArgentProvider, useMetal, type ArgentProviderProps } from './metal/ArgentProvider'
+export { Salver, type SalverProps } from './Salver/Salver'
+export { Plate, type PlateProps } from './Plate/Plate'
+export { TimerRing, type TimerRingProps } from './TimerRing/TimerRing'
+export { Hallmark, type HallmarkProps } from './Hallmark/Hallmark'
 export { GlowButton, type GlowButtonProps } from './GlowButton/GlowButton'
 export { ThemeToggle, type ThemeToggleProps } from './ThemeToggle/ThemeToggle'
 export { setTheme, themeScript, useTheme, type SetThemeOptions } from './theme/theme'
 export type {
+  Accent,
+  BaseMetal,
   ButtonVariant,
+  Corners,
+  Finish,
+  Pairing,
+  PlateSize,
+  PlateStatus,
+  PlateTone,
   Option,
   ToastOptions,
   Tone,

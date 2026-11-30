@@ -44,10 +44,7 @@ export function Accordion({
         return (
           <View
             key={item.value}
-            style={{
-              borderBottomWidth: base.border.thin,
-              borderBottomColor: color.border.subtle,
-            }}
+            style={{ borderBottomWidth: 1, borderBottomColor: color.border.subtle }}
           >
             <Pressable
               accessibilityRole="button"
@@ -68,15 +65,11 @@ export function Accordion({
               <Label style={{ flexShrink: 1, fontWeight: base.font.weight.medium }}>
                 {item.title}
               </Label>
-              <Chevron color={color.text.secondary} up={expanded} />
+              <Chevron color={color.text.primary} up={expanded} />
             </Pressable>
             {expanded && (
               <View style={{ paddingHorizontal: base.space[1], paddingBottom: base.space[4] }}>
-                {typeof item.content === 'string' ? (
-                  <Label style={{ color: color.text.secondary }}>{item.content}</Label>
-                ) : (
-                  item.content
-                )}
+                {typeof item.content === 'string' ? <Label>{item.content}</Label> : item.content}
               </View>
             )}
           </View>

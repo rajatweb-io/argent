@@ -34,6 +34,8 @@ jobs:
       - run: npm run build:storybook
       - run: npx playwright install --with-deps chromium
       - run: npm run test:storybook
+      - run: npm run build:web
+      - run: npm run build:docs
 
   native:
     runs-on: ubuntu-latest

@@ -20,10 +20,10 @@
     "build:web": "npm run build -w packages/web",
     "build:native": "npm run build -w packages/native",
     "storybook": "npm run dev -w apps/storybook",
-    "build:storybook": "npm run build -w apps/storybook",
+    "build:storybook": "npm run build -w apps/storybook && npm run build -w apps/native-storybook && node scripts/join-storybooks.mjs",
     "example": "npm start -w apps/native-example",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit && npm run typecheck -w packages/core -w packages/web -w packages/native -w apps/storybook -w apps/native-example",
+    "typecheck": "tsc --noEmit && npm run typecheck -w packages/core -w packages/web -w packages/native -w apps/storybook -w apps/native-example -w apps/native-storybook -w apps/docs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "npm run test:unit && npm run test:native && npm run test:storybook",
@@ -35,7 +35,10 @@
     "test:unit": "vitest run",
     "test:native": "npm test -w packages/native",
     "test:storybook": "npm test -w apps/storybook",
-    "storybook:native": "npm run storybook -w apps/native-example"
+    "storybook:native": "npm run storybook -w apps/native-example",
+    "storybook:native-web": "npm run dev -w apps/native-storybook",
+    "docs": "npm run dev -w apps/docs",
+    "build:docs": "npm run build -w apps/docs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
@@ -62,7 +65,8 @@
   },
   "overrides": {
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "react-native-svg": "15.16.0"
   },
   "lint-staged": {
     "*.{ts,tsx,js}": [
