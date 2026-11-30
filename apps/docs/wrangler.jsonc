@@ -1,6 +1,7 @@
-// Cloudflare Workers static assets. The address is added once it has been chosen.
+// Cloudflare Workers static assets: the Argent website.
 {
   "name": "argent-docs",
   "compatibility_date": "2026-11-29",
   "assets": { "directory": "./out", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "ui.rajatweb.io", "custom_domain": true }],
 }

@@ -36,7 +36,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <footer className="footer">
             <p>
               Argent UI is open source under the MIT licence. Made by{' '}
-              <a href="https://rajatweb.io">Rajat</a>.
+              <a href="https://rajatweb.io">Rajat</a>. Try every component in{' '}
+              <a href="https://storybook.rajatweb.io">Storybook</a>.
             </p>
           </footer>
         </SiteProvider>
