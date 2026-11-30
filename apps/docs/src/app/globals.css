@@ -428,3 +428,41 @@ td code {
     gap: 2px;
   }
 }
+
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 64px;
+  padding-block: 44px 56px;
+}
+
+.showcase h2 {
+  margin: 0 0 14px;
+  color: var(--argent-color-text-muted);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.showcase .row + .row,
+.showcase .argent-tabs + .row {
+  margin-top: 14px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+
+@media (max-width: 860px) {
+  .showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

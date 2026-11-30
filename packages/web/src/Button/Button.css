@@ -57,7 +57,7 @@
 }
 
 .argent-button[data-variant='outline'] {
-  border: 1px solid color-mix(in srgb, var(--argent-color-text-primary) 46%, transparent);
+  border: 1px solid color-mix(in srgb, var(--argent-color-text-primary) 28%, transparent);
   background: transparent;
   box-shadow: var(--argent-gold, 0 0 #0000);
   color: var(--argent-color-text-primary);

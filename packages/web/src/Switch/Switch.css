@@ -48,6 +48,15 @@
   transform: translateX(18px);
 }
 
+/* Deeper gold reads better on a light page. */
+[data-theme='light'] .argent-switch__thumb[data-state='checked'] {
+  background: #c39a2b;
+}
+
+[data-theme='light'] .argent-plate[data-theme='dark'] .argent-switch__thumb[data-state='checked'] {
+  background: var(--argent-color-metal-gold-mid);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .argent-switch__thumb {
     transition: none;

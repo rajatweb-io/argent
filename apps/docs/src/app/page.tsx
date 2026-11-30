@@ -1,4 +1,5 @@
 import { Dashboard } from '@/components/Dashboard'
+import { Showcase } from '@/components/Showcase'
 import { Studio } from '@/components/Studio'
 import Link from 'next/link'
 
@@ -30,6 +31,9 @@ export default function Home() {
         <Studio />
       </div>
       <p className="wide note">The workout above is sample data.</p>
+      <div className="wide">
+        <Showcase />
+      </div>
       <section className="wide reasons" aria-label="Why Argent">
         <div>
           <h2>One light</h2>
