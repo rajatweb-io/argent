@@ -1,8 +1,10 @@
 import { FINENESS } from '@rajatweb/argent-core'
 import { base } from '@rajatweb/tokens/native'
+import Svg, { Circle, Path } from 'react-native-svg'
 import { View, type StyleProp, type ViewStyle } from 'react-native'
 import { Label } from '../Label'
 import { useMetal } from '../metal/context'
+import { useTheme } from '../theme'
 
 export type HallmarkProps = { style?: StyleProp<ViewStyle> }
 
@@ -17,6 +19,10 @@ const SHAPES: ViewStyle[] = [
   { borderRadius: 4 },
 ]
 
+function Mark({ children }: { children: string }) {
+  return <Label style={{ fontSize: 13, fontWeight: base.font.weight.bold }}>{children}</Label>
+}
+
 /**
  * Maker's initials, the alchemists' sign for the metal and its fineness, all from
  * the ArgentProvider. Decorative: it is not an assay mark.
@@ -24,8 +30,21 @@ const SHAPES: ViewStyle[] = [
 export function Hallmark({ style }: HallmarkProps) {
   const { maker, metal } = useMetal()
   const gold = metal === 'gold'
-  // The text signs for moon and sun, forced out of emoji style.
-  const marks = [maker, gold ? '☉︎' : '☽︎', String(FINENESS[metal])]
+  const on = useTheme().color.text.primary
+  const marks = [
+    <Mark key="maker">{maker}</Mark>,
+    <Svg key="sign" width={14} height={14} viewBox="0 0 16 16">
+      {gold ? (
+        <>
+          <Circle cx={8} cy={8} r={6} fill="none" stroke={on} strokeWidth={1.8} />
+          <Circle cx={8} cy={8} r={1.8} fill={on} />
+        </>
+      ) : (
+        <Path d="M11 1.2a7 7 0 1 0 0 13.6A5.6 5.6 0 0 1 11 1.2z" fill={on} />
+      )}
+    </Svg>,
+    <Mark key="fineness">{String(FINENESS[metal])}</Mark>,
+  ]
   return (
     <View
       accessible
@@ -49,7 +68,7 @@ export function Hallmark({ style }: HallmarkProps) {
             SHAPES[index],
           ]}
         >
-          <Label style={{ fontSize: 13, fontWeight: base.font.weight.bold }}>{mark}</Label>
+          {mark}
         </View>
       ))}
     </View>

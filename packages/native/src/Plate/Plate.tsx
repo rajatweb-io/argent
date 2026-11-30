@@ -1,9 +1,11 @@
 import { plateMetal, type PlateContract } from '@rajatweb/argent-core'
 import { base } from '@rajatweb/tokens/native'
-import { useContext, type ReactNode } from 'react'
+import { useContext, useState, type ReactNode } from 'react'
 import { View, type StyleProp, type ViewStyle } from 'react-native'
 import { useMetal } from '../metal/context'
 import { SurfaceProvider, surfaceStyle } from '../metal/MetalSurface'
+import { PlateArt } from '../metal/PlateArt'
+import { PlateSizeContext } from './size'
 import { PlateSlotContext } from './slot'
 
 export type PlateProps = PlateContract & {
@@ -17,37 +19,71 @@ const EDGE = { error: '#ff5247', done: '#5fe39b' }
 export function Plate({ label, tone = 'base', status = 'idle', children, style }: PlateProps) {
   const settings = useMetal()
   const slot = useContext(PlateSlotContext)
+  const [size, setSize] = useState<{ width: number; height: number } | null>(null)
+  const { corners, cornerSize, finish, texture } = settings
   const metal = plateMetal(tone, settings)
   const tint = status === 'idle' ? null : EDGE[status]
+  const cut = corners === 'chamfer' || corners === 'scoop'
+  const brushed = finish === 'brushed'
+  const inset = corners === 'scoop' ? cornerSize * 0.5 : cut ? cornerSize * 0.2 : 0
+  const x = slot?.box.x ?? 0
+  const y = slot?.box.y ?? 0
+
   return (
     <View
       accessibilityLabel={label}
       onTouchStart={slot?.onActive}
       onFocus={slot?.onActive}
+      onLayout={({ nativeEvent: { layout } }) =>
+        setSize({ width: layout.width, height: layout.height })
+      }
       style={[
         slot && {
           position: 'absolute',
-          left: slot.box.x,
-          top: slot.box.y,
+          left: x,
+          top: y,
           width: slot.box.width,
           height: slot.box.height,
         },
-        surfaceStyle(metal, settings, slot?.box.x, slot?.box.y),
+        // Drawn lines replace the sheen that plain views use for brushing.
+        surfaceStyle(metal, brushed ? { ...settings, finish: 'satin' } : settings, x, y),
         {
           overflow: 'hidden',
-          padding: 16,
           gap: base.space[2],
-          borderRadius:
-            settings.corners === 'square' ? Math.min(4, settings.cornerSize) : settings.cornerSize,
+          borderRadius: corners === 'square' ? Math.min(4, cornerSize) : cornerSize,
           boxShadow: tint
             ? `inset 0px 0px 12px ${tint}99, inset 0px 10px 40px -6px ${tint}99`
             : 'inset 1px 1px 0px rgba(255, 255, 255, 0.4)',
         },
+        { padding: 16 + inset },
         tint && { borderWidth: 2, borderColor: tint },
+        cut && {
+          borderWidth: 0,
+          borderRadius: 0,
+          backgroundColor: 'transparent',
+          backgroundImage: 'none',
+          boxShadow: 'none',
+        },
         style,
       ]}
     >
-      <SurfaceProvider metal={metal}>{children}</SurfaceProvider>
+      {size && (cut || brushed || tint) && (
+        <PlateArt
+          width={size.width}
+          height={size.height}
+          metal={metal}
+          corners={corners}
+          cornerSize={cornerSize}
+          brushed={brushed}
+          texture={texture}
+          x={x}
+          y={y}
+          status={status}
+        />
+      )}
+      <PlateSizeContext.Provider value={size}>
+        <SurfaceProvider metal={metal}>{children}</SurfaceProvider>
+      </PlateSizeContext.Provider>
     </View>
   )
 }

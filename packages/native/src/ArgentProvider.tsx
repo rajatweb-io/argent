@@ -4,7 +4,7 @@ import { MetalContext } from './metal/context'
 import { ThemeProvider } from './theme'
 
 export type ArgentProviderProps = MetalContract & {
-  /** @default 'system' */
+  /** Follows the provider above, or the device when there is none. */
   theme?: ThemePreference
   /** Family name of a font the app has already loaded, for example `DM Sans`. */
   fontFamily?: string

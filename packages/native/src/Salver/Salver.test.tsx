@@ -1,7 +1,15 @@
 import { base } from '@rajatweb/tokens/native'
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
 import { AccessibilityInfo } from 'react-native'
-import { ArgentProvider, Button, Hallmark, Plate, Salver, type ArgentProviderProps } from '../index'
+import {
+  ArgentProvider,
+  Button,
+  Hallmark,
+  Plate,
+  Salver,
+  TimerRing,
+  type ArgentProviderProps,
+} from '../index'
 import { Label } from '../Label'
 
 beforeEach(() => {
@@ -59,4 +67,28 @@ it('uses the app metal for controls on a dark page', async () => {
     </ArgentProvider>,
   )
   expect(screen.getByRole('button')).toHaveStyle({ backgroundColor: base.color.metal.gold.mid })
+})
+
+it.each(['scoop', 'chamfer'] as const)('draws %s plates and ring', async (corners) => {
+  await show({ corners })
+  await fireEvent(screen.getByLabelText('Contrast'), 'layout', {
+    nativeEvent: { layout: { width: 180, height: 200 } },
+  })
+  expect(screen.getByLabelText('Contrast')).toHaveStyle({ backgroundColor: 'transparent' })
+  await act(async () => fireEvent(screen.getByLabelText('Contrast'), 'touchStart'))
+  expect(screen.getByTestId('argent-ring')).toBeOnTheScreen()
+})
+
+it('TimerRing announces what is left', async () => {
+  await render(
+    <ArgentProvider>
+      <Plate label="Rest">
+        <TimerRing label="Rest" value={0.4} valueText="8 seconds left" />
+      </Plate>
+    </ArgentProvider>,
+  )
+  expect(screen.getByRole('progressbar', { name: 'Rest' })).toHaveAccessibilityValue({
+    now: 40,
+    text: '8 seconds left',
+  })
 })

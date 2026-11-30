@@ -42,9 +42,7 @@ export function Accordion({
   }
 
   return (
-    <View
-      style={[{ gap: 6, padding: 6, borderRadius: 18, backgroundColor: base.color.tray }, style]}
-    >
+    <View style={[{ gap: 6 }, style]}>
       {items.map((item) => {
         const expanded = value.includes(item.value)
         return (

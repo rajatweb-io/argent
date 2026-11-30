@@ -25,6 +25,7 @@ export const components = {
   Hallmark: ['web', 'native'],
   Plate: ['web', 'native'],
   Salver: ['web', 'native'],
+  TimerRing: ['web', 'native'],
   ThemeToggle: ['web'],
 } as const satisfies Record<string, readonly ArgentPlatform[]>
 

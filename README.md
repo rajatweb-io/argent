@@ -10,7 +10,7 @@ An open-source design system for React and React Native: accessible components w
 | `@rajatweb/tokens-cli`    | Token compiler                 | Yes       |
 | `@rajatweb/argent-core`   | Shared prop types and defaults | No        |
 
-Nothing is on npm yet; v0.1 is in progress.
+Nothing is on npm yet; v0.1 is in progress. Try it: [web](https://storybook.rajatweb.io) and [React Native](https://storybook.rajatweb.io/native/).
 
 ## Web
 
@@ -71,13 +71,13 @@ Argent is silver, so everything is made of it. Choose a metal and a finish once:
 
 Also `cornerSize`, `groove`, `texture`, `patina` and `maker`. Everything on a plate takes colours that suit its metal, and controls take the opposite metal. Put each status in words too: `status` only draws it.
 
-On React Native, `chamfer` and `scoop` draw as `round`, `brushed` is a soft sheen, and the shine stays still. The hallmark is decorative, not an assay mark.
+On React Native the shine stays still. Install `react-native-svg` alongside Argent. The hallmark is decorative, not an assay mark.
 
 ## Components
 
 Every component below is on web and React Native, except ThemeToggle, which is web only.
 
-- **Metal:** Salver, Plate, Hallmark, ArgentProvider
+- **Metal:** Salver, Plate, TimerRing, Hallmark, ArgentProvider
 - **Core:** Accordion, Badge, Button, Checkbox, Dialog, IconButton, Input, Popover, RadioGroup, Select, Switch, Tabs, Textarea, Toast, Tooltip
 - **Signature:** GlowButton, ThemeToggle
 
@@ -101,7 +101,8 @@ nvm use
 npm install
 npm run build
 npm run storybook   # web, http://localhost:6006; choose metal, finish, corners and surface in the toolbar
-npm run storybook:native   # native, press i for the iOS simulator
+npm run storybook:native   # native on a device, press i for the iOS simulator
+npm run storybook:native-web   # native in a browser, http://localhost:6007
 npm run example     # native demo app
 npm test             # unit, native and Storybook tests
 ```

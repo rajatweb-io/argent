@@ -1,4 +1,4 @@
-import type { PlateSize, SalverContract } from '@rajatweb/argent-core'
+import { outlinePath, type PlateSize, type SalverContract } from '@rajatweb/argent-core'
 import { base } from '@rajatweb/tokens/native'
 import {
   Children,
@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from 'react'
 import { Animated, Easing, View, type StyleProp, type ViewStyle } from 'react-native'
+import Svg, { Path } from 'react-native-svg'
 import { useMetal } from '../metal/context'
 import type { PlateProps } from '../Plate/Plate'
 import { PlateSlotContext } from '../Plate/slot'
@@ -84,7 +85,7 @@ export function Salver({ label, rowHeight = 200, children, style }: SalverProps)
 
 /** Sits behind the plates and slides to the one last touched or focused. */
 function Ring({ box, still }: { box?: PlateBox; still: boolean }) {
-  const { cornerSize } = useMetal()
+  const { corners, cornerSize } = useMetal()
   const [progress] = useState(() => new Animated.Value(1))
   const last = useRef<PlateBox | undefined>(undefined)
   const [trip, setTrip] = useState<{ from: PlateBox; to: PlateBox } | null>(null)
@@ -110,6 +111,23 @@ function Ring({ box, still }: { box?: PlateBox; still: boolean }) {
   }, [box, progress, still])
 
   if (!trip) return null
+  if (corners === 'chamfer' || corners === 'scoop') {
+    // A cut shape cannot be stretched, so the ring appears in place instead of sliding.
+    const { x, y, width, height } = trip.to
+    const d = outlinePath(4, 4, width + 2, height + 2, cornerSize, corners)
+    return (
+      <Svg
+        pointerEvents="none"
+        testID="argent-ring"
+        width={width + 10}
+        height={height + 10}
+        style={{ position: 'absolute', left: x - 5, top: y - 5 }}
+      >
+        <Path d={d} fill="none" stroke={base.color.ring.glow} strokeOpacity={0.4} strokeWidth={7} />
+        <Path d={d} fill="none" stroke={base.color.ring.edge} strokeWidth={2} />
+      </Svg>
+    )
+  }
   const between = (pick: (b: PlateBox) => number, grow: number) =>
     progress.interpolate({
       inputRange: [0, 1],

@@ -12,7 +12,6 @@ export type Pairing = 'mixed' | 'bright' | 'dark'
 
 export type Accent = 'rose' | 'vermeil' | 'none'
 
-/** React Native draws `chamfer` and `scoop` as `round`. */
 export type Corners = 'round' | 'square' | 'chamfer' | 'scoop'
 
 export type MetalContract = {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { perimeter } from '../src/TimerRing/perimeter'
 import { layoutPlates } from '../src/Salver/layout'
 import { plateSurface } from '../src/metal/surface'
 
@@ -43,5 +44,14 @@ describe('plateSurface', () => {
     expect(layers(plate)).toBe(1)
     expect(layers({ ...plate, finish: 'mirror', patina: 1 })).toBe(3)
     expect(layers({ ...plate, metal: 'oxidised', patina: 1 })).toBe(1)
+  })
+})
+
+describe('perimeter', () => {
+  it('matches the outline for each corner shape', () => {
+    expect(perimeter(100, 50, 0, 'round')).toBe(300)
+    expect(perimeter(100, 50, 10, 'round')).toBeCloseTo(300 - 80 + 20 * Math.PI)
+    expect(perimeter(100, 50, 10, 'chamfer')).toBeCloseTo(300 - 80 + 40 * Math.SQRT2)
+    expect(perimeter(0, 0, 10, 'scoop')).toBe(0)
   })
 })
