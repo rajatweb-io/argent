@@ -2,6 +2,7 @@ import type { DialogContract } from '@rajatweb/argent-core'
 import { Dialog as Radix } from 'radix-ui'
 import { useRef, type ReactElement, type ReactNode } from 'react'
 import { cx } from '../cx'
+import { useSurface } from '../metal/useSurface'
 
 export type DialogProps = DialogContract & {
   /** Element that opens the dialog. Leave out when you control `open`. */
@@ -22,6 +23,7 @@ export function Dialog({
   className,
   ...state
 }: DialogProps) {
+  const surface = useSurface('base')
   const opener = useRef<HTMLElement | null>(null)
   return (
     <Radix.Root {...state}>
@@ -30,7 +32,8 @@ export function Dialog({
         <Radix.Overlay className="argent-overlay" />
         <Radix.Content
           {...(description ? {} : { 'aria-describedby': undefined })}
-          className={cx('argent-popup argent-dialog', className)}
+          {...surface}
+          className={cx('argent-surface argent-popup argent-dialog', className)}
           onOpenAutoFocus={() => {
             opener.current = document.activeElement as HTMLElement | null
           }}

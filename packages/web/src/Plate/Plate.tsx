@@ -1,13 +1,8 @@
-import {
-  controlMetal,
-  plateMetal,
-  plateSpan,
-  plateTheme,
-  type PlateContract,
-} from '@rajatweb/argent-core'
+import { plateSpan, type PlateContract } from '@rajatweb/argent-core'
 import type { ComponentProps, CSSProperties } from 'react'
 import { cx } from '../cx'
 import { useMetal } from '../metal/ArgentProvider'
+import { useSurface } from '../metal/useSurface'
 
 export type PlateProps = PlateContract & Omit<ComponentProps<'section'>, 'aria-label'>
 
@@ -23,7 +18,7 @@ export function Plate({
   ...rest
 }: PlateProps) {
   const settings = useMetal()
-  const metal = plateMetal(tone, settings)
+  const surface = useSurface(tone)
   const { columns, rows } = plateSpan(size)
   const cut = settings.corners === 'chamfer' || settings.corners === 'scoop'
   const inset =
@@ -31,17 +26,16 @@ export function Plate({
   return (
     <section
       {...rest}
+      {...surface}
       aria-label={label}
-      className={cx('argent-plate', className)}
+      className={cx('argent-surface argent-plate', className)}
       data-argent-plate=""
-      data-argent-metal={metal}
-      data-argent-control={controlMetal(metal, settings.metal)}
-      data-theme={plateTheme(metal)}
       data-status={status}
       data-columns={columns}
       data-cut={cut || undefined}
       style={
         {
+          ...surface.style,
           '--argent-columns': columns,
           '--argent-rows': rows,
           '--argent-radius': `${settings.corners === 'square' ? Math.min(4, settings.cornerSize) : settings.cornerSize}px`,

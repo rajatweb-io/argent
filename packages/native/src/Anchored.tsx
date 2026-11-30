@@ -1,7 +1,9 @@
 import { base } from '@rajatweb/tokens/native'
 import { useRef, useState, type ComponentRef, type ReactNode } from 'react'
 import { Modal, Pressable, useWindowDimensions, View } from 'react-native'
+import type { PlateTone } from '@rajatweb/argent-core'
 import type { StyleProp, ViewStyle } from 'react-native'
+import { Surface } from './metal/MetalSurface'
 import { place, type Anchor, type Box } from './place'
 
 /** Measures a trigger so a popup can be placed next to it. */
@@ -22,6 +24,7 @@ type AnchoredProps = {
   anchor: Anchor
   prefer: 'top' | 'bottom'
   label?: string
+  tone: PlateTone
   children: ReactNode
   style: StyleProp<ViewStyle>
 }
@@ -33,6 +36,7 @@ export function Anchored({
   anchor,
   prefer,
   label,
+  tone,
   children,
   style,
 }: AnchoredProps) {
@@ -47,7 +51,8 @@ export function Anchored({
         onPress={onClose}
         style={{ position: 'absolute', inset: 0 }}
       />
-      <View
+      <Surface
+        tone={tone}
         accessibilityLabel={label}
         onAccessibilityEscape={onClose}
         onLayout={({ nativeEvent: { layout } }) =>
@@ -64,7 +69,7 @@ export function Anchored({
         ]}
       >
         {children}
-      </View>
+      </Surface>
     </Modal>
   )
 }

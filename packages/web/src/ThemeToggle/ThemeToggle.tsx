@@ -39,7 +39,7 @@ export function ThemeToggle({
       {...rest}
       type={type}
       aria-label={label(next)}
-      className={cx('argent-theme-toggle', className)}
+      className={cx('argent-theme-toggle argent-metal-control', className)}
       data-theme-current={theme}
       onClick={handleClick}
     >

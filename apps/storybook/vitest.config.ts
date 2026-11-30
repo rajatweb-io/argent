@@ -5,14 +5,25 @@ import { defineConfig } from 'vitest/config'
 
 const configDir = fileURLToPath(new URL('.storybook', import.meta.url))
 
-// Every story runs in a real browser, in both themes, with an axe check each time.
+// Every story runs in a real browser with an axe check: on the page in both themes, then on
+// each kind of plate.
+const runs = [
+  { name: 'dark', theme: 'dark', surface: 'page' },
+  { name: 'light', theme: 'light', surface: 'page' },
+  { name: 'plate', theme: 'dark', surface: 'plate' },
+  { name: 'oxidised', theme: 'light', surface: 'oxidised plate' },
+]
+
 export default defineConfig({
   test: {
-    projects: ['dark', 'light'].map((theme) => ({
+    projects: runs.map(({ name, theme, surface }) => ({
       plugins: [storybookTest({ configDir })],
-      define: { 'import.meta.env.STORYBOOK_THEME': JSON.stringify(theme) },
+      define: {
+        'import.meta.env.STORYBOOK_THEME': JSON.stringify(theme),
+        'import.meta.env.STORYBOOK_SURFACE': JSON.stringify(surface),
+      },
       test: {
-        name: theme,
+        name,
         browser: {
           enabled: true,
           headless: true,

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, fn, userEvent } from 'storybook/test'
+import { expect, fn, userEvent, waitFor } from 'storybook/test'
 import { Tabs } from './Tabs'
 
 const meta = {
@@ -25,6 +25,11 @@ export const Default: Story = {
     await userEvent.keyboard('{ArrowRight}')
     await expect(args.onValueChange).toHaveBeenLastCalledWith('activity')
     await expect(canvas.getByRole('tabpanel')).toHaveTextContent('Recent activity.')
+    const slug = canvas.getByRole('tablist')
+    const active = canvas.getByRole('tab', { name: 'Activity' })
+    await waitFor(() =>
+      expect(slug.style.getPropertyValue('--argent-slug-x')).toBe(`${active.offsetLeft}px`),
+    )
     await expect(canvas.getByRole('tab', { name: 'Billing' })).toBeDisabled()
   },
 }

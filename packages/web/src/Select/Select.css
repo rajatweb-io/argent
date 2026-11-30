@@ -20,11 +20,8 @@
 .argent-popup {
   z-index: var(--argent-z-popover);
   box-sizing: border-box;
-  border: var(--argent-border-thin) solid var(--argent-color-border-subtle);
   border-radius: var(--argent-radius-lg);
-  background: var(--argent-color-bg-raised);
-  box-shadow: var(--argent-shadow-md);
-  color: var(--argent-color-text-primary);
+  box-shadow: var(--argent-shadow-lg);
   font-family: var(--argent-font-family-sans);
 }
 
@@ -47,8 +44,13 @@
 }
 
 .argent-select__item[data-highlighted] {
-  background: var(--argent-color-accent-solid);
-  color: var(--argent-color-accent-on);
+  background: linear-gradient(
+    315deg,
+    var(--argent-c-lo),
+    var(--argent-c-mid) 55%,
+    var(--argent-c-hi)
+  );
+  color: var(--argent-c-on);
 }
 
 .argent-select__item[data-disabled] {

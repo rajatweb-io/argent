@@ -4,28 +4,73 @@
 }
 
 .argent-tabs__list {
+  position: relative;
   display: flex;
-  gap: var(--argent-space-1);
+  gap: 2px;
+  padding: 4px;
   overflow-x: auto;
-  border-bottom: var(--argent-border-thin) solid var(--argent-color-border-subtle);
+  border: var(--argent-border-thin) solid var(--argent-color-border-subtle);
+  border-radius: 14px;
 }
 
 .argent-tabs__tab {
-  flex: none;
+  position: relative;
+  flex: 1 0 auto;
   min-height: var(--argent-size-touch-min);
   padding: 0 var(--argent-space-4);
-  border: 0;
-  border-bottom: 2px solid transparent;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
   background: transparent;
+  box-shadow: var(--argent-gold, 0 0 #0000);
   color: var(--argent-color-text-secondary);
   font: inherit;
-  font-weight: var(--argent-font-weight-medium);
+  font-weight: var(--argent-font-weight-semibold);
   cursor: pointer;
 }
 
+/* The slug in the groove. */
+.argent-tabs__slug {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  box-sizing: border-box;
+  width: var(--argent-slug-width, 0);
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  background:
+    linear-gradient(315deg, var(--argent-c-lo), var(--argent-c-mid) 55%, var(--argent-c-hi))
+      padding-box,
+    conic-gradient(
+        from 315deg,
+        #fff,
+        var(--argent-c-mid) 24%,
+        var(--argent-c-edge) 50%,
+        var(--argent-c-mid) 76%,
+        #fff
+      )
+      border-box;
+  box-shadow: 2px 3px 7px -2px rgb(0 0 0 / 0.5);
+  transform: translateX(var(--argent-slug-x, 0));
+  transition:
+    transform 0.22s var(--argent-motion-easing-standard),
+    width 0.22s var(--argent-motion-easing-standard);
+}
+
 .argent-tabs__tab[data-state='active'] {
-  border-bottom-color: var(--argent-color-accent-solid);
-  color: var(--argent-color-text-primary);
+  background: var(--argent-c-mid);
+  color: var(--argent-c-on);
+}
+
+/* Until the slug is measured the tab draws its own fill. */
+.argent-tabs__list[data-slug] .argent-tabs__tab[data-state='active'] {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .argent-tabs__slug {
+    transition: none;
+  }
 }
 
 .argent-tabs__tab:focus-visible {

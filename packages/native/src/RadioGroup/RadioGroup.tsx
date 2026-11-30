@@ -3,19 +3,18 @@ import { base } from '@rajatweb/tokens/native'
 import { View, type StyleProp, type ViewStyle } from 'react-native'
 import { Choice, useIndicatorStyle } from '../Field/Choice'
 import { Field, fieldAccessibility } from '../Field/Field'
-import { useTheme } from '../theme'
+import { useControlMetal } from '../metal/context'
+import { controlSurface } from '../metal/surface'
 import { useControllable } from '../useControllable'
 
 export type RadioGroupProps = RadioGroupContract & { style?: StyleProp<ViewStyle> }
 
 function Dot({ checked }: { checked: boolean }) {
-  const { color } = useTheme()
+  const metal = useControlMetal()
   return (
-    <View style={[useIndicatorStyle(checked), { borderRadius: base.radius.full }]}>
+    <View style={[useIndicatorStyle(), { borderRadius: base.radius.full }]}>
       {checked && (
-        <View
-          style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color.accent.on }}
-        />
+        <View style={[{ width: 18, height: 18, borderRadius: 9 }, controlSurface(metal)]} />
       )}
     </View>
   )

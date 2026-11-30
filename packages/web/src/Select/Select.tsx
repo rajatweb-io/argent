@@ -1,6 +1,7 @@
 import type { SelectContract } from '@rajatweb/argent-core'
 import { Select as Radix } from 'radix-ui'
 import { useId } from 'react'
+import { useSurface } from '../metal/useSurface'
 import { describedBy, Field } from '../Field/Field'
 
 export type SelectProps = SelectContract & {
@@ -23,6 +24,7 @@ export function Select({
   ...rest
 }: SelectProps) {
   const generatedId = useId()
+  const surface = useSurface('base')
   const fieldId = id ?? generatedId
   return (
     <Field
@@ -37,7 +39,7 @@ export function Select({
         <Radix.Trigger
           {...describedBy(fieldId, hint, error)}
           id={fieldId}
-          className="argent-control argent-select"
+          className="argent-control argent-metal-well argent-select"
           data-size={size}
         >
           <Radix.Value placeholder={placeholder} />
@@ -47,7 +49,8 @@ export function Select({
         </Radix.Trigger>
         <Radix.Portal>
           <Radix.Content
-            className="argent-popup argent-select__content"
+            {...surface}
+            className="argent-surface argent-popup argent-select__content"
             position="popper"
             sideOffset={4}
           >

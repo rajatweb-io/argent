@@ -1,5 +1,6 @@
 import { TOAST_DURATION, type ToastOptions } from '@rajatweb/argent-core'
 import { Toast as Radix } from 'radix-ui'
+import { useSurface } from '../metal/useSurface'
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react'
 
 type ToastItem = ToastOptions & { id: number; open: boolean }
@@ -28,6 +29,7 @@ export function ToastProvider({
 }: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastItem[]>([])
   const nextId = useRef(0)
+  const surface = useSurface('contrast')
 
   const show = useCallback((options: ToastOptions) => {
     const id = nextId.current++
@@ -49,7 +51,8 @@ export function ToastProvider({
             onOpenChange={(next) => !next && close(id)}
             duration={duration === 0 ? Infinity : (duration ?? TOAST_DURATION)}
             type={tone === 'danger' ? 'foreground' : 'background'}
-            className="argent-popup argent-toast"
+            {...surface}
+            className="argent-surface argent-popup argent-toast"
             data-tone={tone}
           >
             <div className="argent-toast__text">

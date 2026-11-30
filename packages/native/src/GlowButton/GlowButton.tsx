@@ -2,6 +2,7 @@ import { glowButtonDefaults, type GlowButtonContract } from '@rajatweb/argent-co
 import { useEffect, useState, type ReactNode } from 'react'
 import { ActivityIndicator, Animated, Easing, Pressable, Text, View } from 'react-native'
 import type { PressableProps, StyleProp, ViewStyle } from 'react-native'
+import { useControlMetal } from '../metal/context'
 import { useTheme } from '../theme'
 import { useReducedMotion } from '../useReducedMotion'
 import { glowButtonStyles } from './styles'
@@ -29,6 +30,7 @@ export function GlowButton({
   ...rest
 }: GlowButtonProps) {
   const theme = useTheme()
+  const metal = useControlMetal()
   const reducedMotion = useReducedMotion()
   const [pressed, setPressed] = useState(false)
   const [glow] = useState(() => new Animated.Value(REST))
@@ -59,6 +61,7 @@ export function GlowButton({
     pressed: pressed && !inactive,
     disabled,
     fullWidth,
+    metal,
   })
   const isText = typeof children === 'string' || typeof children === 'number'
 

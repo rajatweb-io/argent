@@ -36,7 +36,6 @@
   width: 100%;
   border: var(--argent-border-thin) solid var(--argent-color-border-control);
   border-radius: var(--argent-radius-md);
-  background: var(--argent-color-bg-surface);
   color: var(--argent-color-text-primary);
   font-family: inherit;
   font-size: var(--argent-font-size-md);

@@ -33,7 +33,11 @@ export function Button({
       disabled={disabled}
       aria-disabled={loading || rest['aria-disabled'] || undefined}
       aria-busy={loading || undefined}
-      className={cx('argent-button', variant === 'solid' && 'argent-metal-control', className)}
+      className={cx(
+        'argent-button',
+        (variant === 'solid' || variant === 'danger') && 'argent-metal-control',
+        className,
+      )}
       data-variant={variant}
       data-size={size}
       data-full-width={fullWidth || undefined}

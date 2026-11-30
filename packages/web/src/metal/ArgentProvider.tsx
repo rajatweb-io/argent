@@ -57,7 +57,6 @@ export function ArgentProvider({
         {...rest}
         className={cx('argent-root', className)}
         data-argent-base={settings.metal}
-        data-finish={settings.finish}
         style={
           {
             '--argent-texture': settings.texture,

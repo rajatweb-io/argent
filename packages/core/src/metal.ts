@@ -18,7 +18,7 @@ export type Corners = 'round' | 'square' | 'chamfer' | 'scoop'
 export type MetalContract = {
   /** @default 'sterling' */
   metal?: BaseMetal
-  /** @default 'satin' */
+  /** @default 'brushed' */
   finish?: Finish
   /** How light and dark plates are mixed. @default 'mixed' */
   pairing?: Pairing
@@ -40,7 +40,7 @@ export type MetalContract = {
 
 export const metalDefaults = {
   metal: 'sterling',
-  finish: 'satin',
+  finish: 'brushed',
   pairing: 'mixed',
   accent: 'rose',
   corners: 'round',

@@ -3,6 +3,7 @@ import { base } from '@rajatweb/tokens/native'
 import type { ReactNode } from 'react'
 import { View, type StyleProp, type ViewStyle } from 'react-native'
 import { Label } from '../Label'
+import { wellSurface } from '../metal/surface'
 import { useTheme } from '../theme'
 
 type FieldProps = Pick<FieldContract, 'label' | 'hint' | 'error' | 'required'> & {
@@ -60,6 +61,7 @@ export function useControlStyle(size: 'sm' | 'md' | 'lg', error?: string, disabl
     borderColor: error ? color.status.danger : color.border.control,
     borderRadius: base.radius.md,
     backgroundColor: color.bg.surface,
+    boxShadow: wellSurface.boxShadow,
     color: color.text.primary,
     fontFamily,
     fontSize: base.font.size[size],

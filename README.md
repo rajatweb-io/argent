@@ -45,7 +45,7 @@ import { ArgentProvider, GlowButton } from '@rajatweb/argent-native'
 Argent is silver, so everything is made of it. Choose a metal and a finish once:
 
 ```tsx
-<ArgentProvider metal="sterling" finish="satin" corners="round" maker="Ag">
+<ArgentProvider metal="sterling" finish="brushed" corners="round" maker="Ag">
   <Salver label="Workout">
     <Plate label="Sets" size="2x2">
       …
@@ -100,13 +100,13 @@ core (prop types, defaults) ─────► both
 nvm use
 npm install
 npm run build
-npm run storybook   # web, http://localhost:6006
+npm run storybook   # web, http://localhost:6006; choose metal, finish, corners and surface in the toolbar
 npm run storybook:native   # native, press i for the iOS simulator
 npm run example     # native demo app
 npm test             # unit, native and Storybook tests
 ```
 
-The Storybook tests need a browser once: `npx playwright install chromium`. They run every story in both themes with an axe check.
+The Storybook tests need a browser once: `npx playwright install chromium`. They run every story with an axe check: on the page in both themes, then on a silver and an oxidised plate.
 
 Storybook and the example app read component source directly, so edits appear without a rebuild. Rebuild after changing tokens: `npm run build:tokens`.
 

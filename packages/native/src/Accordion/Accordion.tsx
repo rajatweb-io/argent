@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { Pressable, View, type StyleProp, type ViewStyle } from 'react-native'
 import { Chevron } from '../Chevron'
 import { Label } from '../Label'
+import { Surface } from '../metal/MetalSurface'
 import { useTheme } from '../theme'
 import { useControllable } from '../useControllable'
 
@@ -19,6 +20,10 @@ export type AccordionProps = AccordionContract & {
   style?: StyleProp<ViewStyle>
 }
 
+function ThemedChevron({ up }: { up: boolean }) {
+  return <Chevron color={useTheme().color.text.primary} up={up} />
+}
+
 const NONE: string[] = []
 
 export function Accordion({
@@ -29,7 +34,6 @@ export function Accordion({
   onValueChange,
   style,
 }: AccordionProps) {
-  const { color } = useTheme()
   const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange)
 
   function toggle(item: string) {
@@ -38,17 +42,13 @@ export function Accordion({
   }
 
   return (
-    <View style={style}>
+    <View
+      style={[{ gap: 6, padding: 6, borderRadius: 18, backgroundColor: base.color.tray }, style]}
+    >
       {items.map((item) => {
         const expanded = value.includes(item.value)
         return (
-          <View
-            key={item.value}
-            style={{
-              borderBottomWidth: base.border.thin,
-              borderBottomColor: color.border.subtle,
-            }}
-          >
+          <Surface key={item.value} tone="base" style={{ overflow: 'hidden', borderRadius: 12 }}>
             <Pressable
               accessibilityRole="button"
               accessibilityState={{ expanded, disabled: Boolean(item.disabled) }}
@@ -57,7 +57,7 @@ export function Accordion({
               style={{
                 minHeight: base.size.control.lg,
                 paddingVertical: base.space[2],
-                paddingHorizontal: base.space[1],
+                paddingHorizontal: base.space[4],
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -68,18 +68,14 @@ export function Accordion({
               <Label style={{ flexShrink: 1, fontWeight: base.font.weight.medium }}>
                 {item.title}
               </Label>
-              <Chevron color={color.text.secondary} up={expanded} />
+              <ThemedChevron up={expanded} />
             </Pressable>
             {expanded && (
-              <View style={{ paddingHorizontal: base.space[1], paddingBottom: base.space[4] }}>
-                {typeof item.content === 'string' ? (
-                  <Label style={{ color: color.text.secondary }}>{item.content}</Label>
-                ) : (
-                  item.content
-                )}
+              <View style={{ paddingHorizontal: base.space[4], paddingBottom: base.space[4] }}>
+                {typeof item.content === 'string' ? <Label>{item.content}</Label> : item.content}
               </View>
             )}
-          </View>
+          </Surface>
         )
       })}
     </View>

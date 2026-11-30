@@ -39,9 +39,9 @@ export function RadioGroup({
               id={`${fieldId}-${index}`}
               value={option.value}
               disabled={option.disabled}
-              className="argent-radio"
+              className="argent-radio argent-metal-well"
             >
-              <Radix.Indicator />
+              <Radix.Indicator className="argent-metal-control" />
             </Radix.Item>
             <label htmlFor={`${fieldId}-${index}`}>{option.label}</label>
           </div>

@@ -56,19 +56,25 @@
 }
 
 .argent-button[data-variant='outline'] {
-  border-color: var(--argent-color-border-control);
+  border: 1.5px solid var(--argent-color-border-control);
   background: transparent;
+  box-shadow: var(--argent-gold, 0 0 #0000);
   color: var(--argent-color-text-primary);
 }
 
 .argent-button[data-variant='ghost'] {
   background: transparent;
+  box-shadow: var(--argent-gold, 0 0 #0000);
   color: var(--argent-color-accent-text);
 }
 
+/* Red enamel over the metal. */
 .argent-button[data-variant='danger'] {
-  background: var(--argent-color-status-danger);
-  color: var(--argent-color-status-on);
+  --argent-c-hi: #d9453c;
+  --argent-c-mid: #b3261e;
+  --argent-c-lo: #8a140e;
+  --argent-c-edge: #5a0a06;
+  --argent-c-on: #fff;
 }
 
 @media (hover: hover) {
@@ -88,7 +94,10 @@
   }
 }
 
-.argent-button[data-variant='solid']:not(:disabled, [aria-disabled='true']):active {
+.argent-button:is([data-variant='solid'], [data-variant='danger']):not(
+    :disabled,
+    [aria-disabled='true']
+  ):active {
   transform: translate(1px, 1px);
   box-shadow: inset 3px 3px 6px rgb(0 0 0 / 0.45);
 }

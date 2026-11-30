@@ -197,13 +197,17 @@
       )
       border-box;
   color: var(--argent-c-on);
-  box-shadow: 3px 4px 9px -3px rgb(0 0 0 / 0.55);
+  box-shadow:
+    var(--argent-gold, 0 0 #0000),
+    3px 4px 9px -3px rgb(0 0 0 / 0.55);
 }
 
+/* Milled into whatever it sits on. */
 .argent-metal-well {
-  background: rgb(0 0 0 / 0.22);
+  background: var(--argent-well, var(--argent-color-bg-surface));
   box-shadow:
-    inset 2px 2px 5px rgb(0 0 0 / 0.45),
+    var(--argent-gold, 0 0 #0000),
+    inset 2px 2px 5px rgb(0 0 0 / 0.4),
     inset -1px -1px 0 rgb(255 255 255 / 0.25);
 }
 

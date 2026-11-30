@@ -5,6 +5,7 @@ import { Modal, Pressable, ScrollView, View, type StyleProp, type ViewStyle } fr
 import { Chevron } from '../Chevron'
 import { Field, fieldAccessibility, useControlStyle } from '../Field/Field'
 import { Label } from '../Label'
+import { Surface } from '../metal/MetalSurface'
 import { useTheme } from '../theme'
 import { useControllable } from '../useControllable'
 
@@ -30,7 +31,7 @@ export function Select({
   closeLabel = 'Close',
   style,
 }: SelectProps) {
-  const { color, shadow } = useTheme()
+  const { color } = useTheme()
   const control = useControlStyle(size, error, disabled)
   const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange)
   const [open, setOpen] = useState(false)
@@ -54,6 +55,7 @@ export function Select({
           borderColor: control.borderColor,
           borderRadius: control.borderRadius,
           backgroundColor: control.backgroundColor,
+          boxShadow: control.boxShadow,
           opacity: control.opacity,
           flexDirection: 'row',
           alignItems: 'center',
@@ -81,7 +83,8 @@ export function Select({
             onPress={close}
             style={{ position: 'absolute', inset: 0, backgroundColor: color.overlay }}
           />
-          <View
+          <Surface
+            tone="base"
             style={{
               maxHeight: '70%',
               paddingTop: base.space[5],
@@ -89,8 +92,6 @@ export function Select({
               paddingBottom: base.space[10],
               borderTopLeftRadius: base.radius.xl,
               borderTopRightRadius: base.radius.xl,
-              backgroundColor: color.bg.raised,
-              boxShadow: shadow.lg,
             }}
           >
             <Label
@@ -134,7 +135,7 @@ export function Select({
                 </Pressable>
               ))}
             </ScrollView>
-          </View>
+          </Surface>
         </View>
       </Modal>
     </Field>

@@ -6,10 +6,7 @@
   width: var(--argent-size-touch-min);
   height: var(--argent-size-touch-min);
   padding: 0;
-  border: var(--argent-border-thin) solid var(--argent-color-border-control);
   border-radius: var(--argent-radius-full);
-  background: var(--argent-color-glass-fill);
-  color: var(--argent-color-text-primary);
   cursor: pointer;
   transition: background-color var(--argent-motion-duration-fast)
     var(--argent-motion-easing-standard);
@@ -17,7 +14,7 @@
 
 @media (hover: hover) {
   .argent-theme-toggle:not(:disabled):hover {
-    background: var(--argent-color-glass-fill-hover);
+    filter: brightness(1.06);
   }
 }
 

@@ -1,6 +1,8 @@
 import '@rajatweb/argent/styles.css'
 import {
   ArgentProvider,
+  Plate,
+  Salver,
   setTheme,
   type BaseMetal,
   type Corners,
@@ -27,6 +29,10 @@ const preview: Preview = {
       description: 'Finish',
       toolbar: { title: 'Finish', items: ['satin', 'brushed', 'mirror'], dynamicTitle: true },
     },
+    surface: {
+      description: 'What core components sit on',
+      toolbar: { title: 'Surface', items: ['plate', 'oxidised plate', 'page'], dynamicTitle: true },
+    },
     corners: {
       description: 'Corners',
       toolbar: {
@@ -47,12 +53,13 @@ const preview: Preview = {
   },
   initialGlobals: {
     metal: 'sterling',
-    finish: 'satin',
+    finish: 'brushed',
     corners: 'round',
+    surface: import.meta.env.STORYBOOK_SURFACE ?? 'plate',
     theme: import.meta.env.STORYBOOK_THEME ?? 'dark',
   },
   decorators: [
-    (Story, { globals, parameters }) =>
+    (Story, { globals, parameters, title }) =>
       parameters.metalProvider === false ? (
         <Story />
       ) : (
@@ -61,7 +68,23 @@ const preview: Preview = {
           finish={globals.finish as Finish}
           corners={globals.corners as Corners}
         >
-          <Story />
+          {title.startsWith('Core/') && globals.surface !== 'page' ? (
+            <Salver
+              label="Preview"
+              rowHeight={120}
+              style={{ width: 'min(620px, calc(100vw - 48px))' }}
+            >
+              <Plate
+                label="Surface"
+                tone={globals.surface === 'plate' ? 'base' : 'contrast'}
+                style={{ gridColumn: '1 / -1', padding: 32 }}
+              >
+                <Story />
+              </Plate>
+            </Salver>
+          ) : (
+            <Story />
+          )}
         </ArgentProvider>
       ),
   ],
