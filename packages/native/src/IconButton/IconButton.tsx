@@ -2,6 +2,7 @@ import type { IconButtonContract } from '@rajatweb/argent-core'
 import type { ReactNode } from 'react'
 import { ButtonBase, type ButtonProps } from '../Button/Button'
 import { buttonColors } from '../Button/styles'
+import { useControlMetal } from '../metal/context'
 import { useTheme } from '../theme'
 
 export type IconButtonProps = IconButtonContract &
@@ -12,10 +13,11 @@ export type IconButtonProps = IconButtonContract &
 
 export function IconButton({ label, children, variant = 'solid', ...rest }: IconButtonProps) {
   const { color } = useTheme()
+  const metal = useControlMetal()
   return (
     <ButtonBase {...rest} variant={variant} iconOnly accessibilityLabel={label}>
       {typeof children === 'function'
-        ? children(buttonColors(color, variant, false).text)
+        ? children(buttonColors(color, variant, false, metal).text)
         : children}
     </ButtonBase>
   )

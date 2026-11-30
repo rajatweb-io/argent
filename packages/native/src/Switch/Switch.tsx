@@ -3,13 +3,15 @@ import { base } from '@rajatweb/tokens/native'
 import { useEffect, useState } from 'react'
 import { Animated, type StyleProp, View, type ViewStyle } from 'react-native'
 import { Choice } from '../Field/Choice'
+import { useControlMetal } from '../metal/context'
+import { controlSurface, wellSurface } from '../metal/surface'
 import { useTheme } from '../theme'
 import { useControllable } from '../useControllable'
 import { useReducedMotion } from '../useReducedMotion'
 
 export type SwitchProps = SwitchContract & { style?: StyleProp<ViewStyle>; testID?: string }
 
-const TRAVEL = 18
+const TRAVEL = 24
 
 export function Switch({
   checked: checkedProp,
@@ -18,6 +20,7 @@ export function Switch({
   ...rest
 }: SwitchProps) {
   const { color } = useTheme()
+  const metal = useControlMetal()
   const reducedMotion = useReducedMotion()
   const [checked, setChecked] = useControllable(checkedProp, defaultChecked, onCheckedChange)
   const [position] = useState(() => new Animated.Value(checked ? TRAVEL : 0))
@@ -45,24 +48,38 @@ export function Switch({
       onPress={() => setChecked(!checked)}
       indicator={
         <View
-          style={{
-            width: 44,
-            height: 26,
-            padding: 2,
-            borderWidth: base.border.thin,
-            borderRadius: base.radius.full,
-            borderColor: checked ? color.accent.solid : color.border.control,
-            backgroundColor: checked ? color.accent.solid : color.bg.surface,
-          }}
+          style={[
+            {
+              width: 56,
+              height: 32,
+              padding: 2,
+              borderWidth: base.border.thin,
+              borderRadius: base.radius.full,
+              borderColor: color.border.control,
+            },
+            wellSurface,
+            checked && { backgroundColor: '#55698c' },
+          ]}
         >
+          {/* Marks "on" without relying on colour. */}
+          {checked && (
+            <View
+              style={{
+                position: 'absolute',
+                top: 9,
+                left: 12,
+                width: 3,
+                height: 12,
+                borderRadius: 2,
+                backgroundColor: '#ffffff',
+              }}
+            />
+          )}
           <Animated.View
-            style={{
-              width: 20,
-              height: 20,
-              borderRadius: 10,
-              backgroundColor: checked ? color.accent.on : color.border.control,
-              transform: [{ translateX: position }],
-            }}
+            style={[
+              { width: 26, height: 26, borderRadius: 13, transform: [{ translateX: position }] },
+              controlSurface(metal),
+            ]}
           />
         </View>
       }

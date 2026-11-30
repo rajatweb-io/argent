@@ -1,0 +1,37 @@
+.argent-hallmark {
+  display: inline-flex;
+  gap: 6px;
+  font-family: var(--argent-font-family-sans);
+  font-size: 13px;
+  font-weight: var(--argent-font-weight-bold);
+}
+
+.argent-hallmark > span {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 30px;
+  height: 26px;
+  padding: 0 8px;
+  background: rgb(0 0 0 / 0.16);
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 0.55);
+}
+
+.argent-hallmark > span:nth-child(1) {
+  border-radius: 13px;
+}
+
+.argent-hallmark > span:nth-child(2) {
+  border-radius: 4px 4px 13px 13px;
+}
+
+.argent-hallmark > span:nth-child(3) {
+  padding: 0 14px;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+}
+
+.argent-hallmark svg {
+  width: 14px;
+  height: 14px;
+  fill: currentcolor;
+}

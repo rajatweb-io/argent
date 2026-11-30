@@ -40,10 +40,44 @@ import { ArgentProvider, GlowButton } from '@rajatweb/argent-native'
 </ArgentProvider>
 ```
 
+## Metal
+
+Argent is silver, so everything is made of it. Choose a metal and a finish once:
+
+```tsx
+<ArgentProvider metal="sterling" finish="satin" corners="round" maker="Ag">
+  <Salver label="Workout">
+    <Plate label="Sets" size="2x2">
+      …
+    </Plate>
+    <Plate label="Heart rate" size="2x1" tone="contrast" status="error">
+      …
+    </Plate>
+    <Plate label="Streak" tone="accent">
+      …
+    </Plate>
+  </Salver>
+  <Hallmark />
+</ArgentProvider>
+```
+
+| Prop      | Values                                      |
+| --------- | ------------------------------------------- |
+| `metal`   | `fine` `britannia` `sterling` `coin` `gold` |
+| `finish`  | `satin` `brushed` `mirror`                  |
+| `pairing` | `mixed` `bright` `dark`                     |
+| `accent`  | `rose` `vermeil` `none`                     |
+| `corners` | `round` `square` `chamfer` `scoop`          |
+
+Also `cornerSize`, `groove`, `texture`, `patina` and `maker`. Everything on a plate takes colours that suit its metal, and controls take the opposite metal. Put each status in words too: `status` only draws it.
+
+On React Native, `chamfer` and `scoop` draw as `round`, `brushed` is a soft sheen, and the shine stays still. The hallmark is decorative, not an assay mark.
+
 ## Components
 
 Every component below is on web and React Native, except ThemeToggle, which is web only.
 
+- **Metal:** Salver, Plate, Hallmark, ArgentProvider
 - **Core:** Accordion, Badge, Button, Checkbox, Dialog, IconButton, Input, Popover, RadioGroup, Select, Switch, Tabs, Textarea, Toast, Tooltip
 - **Signature:** GlowButton, ThemeToggle
 

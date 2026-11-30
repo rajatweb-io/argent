@@ -8,7 +8,11 @@ export function Badge({ tone = 'neutral', variant = 'soft', className, ...rest }
   return (
     <span
       {...rest}
-      className={cx('argent-badge', className)}
+      className={cx(
+        'argent-badge',
+        tone === 'neutral' && variant === 'solid' && 'argent-metal-control',
+        className,
+      )}
       data-tone={tone}
       data-variant={variant}
     />

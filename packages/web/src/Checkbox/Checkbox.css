@@ -8,6 +8,10 @@
   line-height: var(--argent-font-leading-normal);
 }
 
+.argent-choice:has(.argent-switch) {
+  align-items: center;
+}
+
 .argent-choice:has(:disabled) label {
   opacity: 0.5;
 }

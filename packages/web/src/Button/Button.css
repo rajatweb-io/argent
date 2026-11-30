@@ -52,8 +52,7 @@
 }
 
 .argent-button[data-variant='solid'] {
-  background: var(--argent-color-accent-solid);
-  color: var(--argent-color-accent-on);
+  color: var(--argent-c-on);
 }
 
 .argent-button[data-variant='outline'] {
@@ -74,7 +73,7 @@
 
 @media (hover: hover) {
   .argent-button[data-variant='solid']:not(:disabled, [aria-disabled='true']):hover {
-    background: var(--argent-color-accent-hover);
+    filter: brightness(1.06);
   }
 
   .argent-button:is([data-variant='outline'], [data-variant='ghost']):not(
@@ -90,7 +89,8 @@
 }
 
 .argent-button[data-variant='solid']:not(:disabled, [aria-disabled='true']):active {
-  background: var(--argent-color-accent-active);
+  transform: translate(1px, 1px);
+  box-shadow: inset 3px 3px 6px rgb(0 0 0 / 0.45);
 }
 
 .argent-button:disabled {

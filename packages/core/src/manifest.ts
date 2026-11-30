@@ -21,6 +21,10 @@ export const components = {
   ToastProvider: ['web', 'native'],
   Tooltip: ['web', 'native'],
   GlowButton: ['web', 'native'],
+  ArgentProvider: ['web', 'native'],
+  Hallmark: ['web', 'native'],
+  Plate: ['web', 'native'],
+  Salver: ['web', 'native'],
   ThemeToggle: ['web'],
 } as const satisfies Record<string, readonly ArgentPlatform[]>
 

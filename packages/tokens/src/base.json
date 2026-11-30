@@ -205,5 +205,157 @@
     "tooltip": {
       "$value": 1040
     }
+  },
+  "color": {
+    "$type": "color",
+    "metal": {
+      "fine": {
+        "hi": {
+          "$value": "#fbfcfe"
+        },
+        "mid": {
+          "$value": "#d3d7de"
+        },
+        "lo": {
+          "$value": "#abb1bb"
+        },
+        "edge": {
+          "$value": "#656b77"
+        },
+        "on": {
+          "$value": "#14161b"
+        }
+      },
+      "britannia": {
+        "hi": {
+          "$value": "#f8f9fb"
+        },
+        "mid": {
+          "$value": "#cbd0d7"
+        },
+        "lo": {
+          "$value": "#a3a9b3"
+        },
+        "edge": {
+          "$value": "#656b77"
+        },
+        "on": {
+          "$value": "#14161b"
+        }
+      },
+      "sterling": {
+        "hi": {
+          "$value": "#f4f6f9"
+        },
+        "mid": {
+          "$value": "#c4c9d1"
+        },
+        "lo": {
+          "$value": "#9ca3ae"
+        },
+        "edge": {
+          "$value": "#656b77"
+        },
+        "on": {
+          "$value": "#14161b"
+        }
+      },
+      "coin": {
+        "hi": {
+          "$value": "#f6f2ea"
+        },
+        "mid": {
+          "$value": "#c8c3b8"
+        },
+        "lo": {
+          "$value": "#a8a296"
+        },
+        "edge": {
+          "$value": "#6b6558"
+        },
+        "on": {
+          "$value": "#14161b"
+        }
+      },
+      "gold": {
+        "hi": {
+          "$value": "#fbe7a6"
+        },
+        "mid": {
+          "$value": "#e3c163"
+        },
+        "lo": {
+          "$value": "#bf973a"
+        },
+        "edge": {
+          "$value": "#755813"
+        },
+        "on": {
+          "$value": "#1a1302"
+        }
+      },
+      "oxidised": {
+        "hi": {
+          "$value": "#5a5f69"
+        },
+        "mid": {
+          "$value": "#3b3f48"
+        },
+        "lo": {
+          "$value": "#25282f"
+        },
+        "edge": {
+          "$value": "#101216"
+        },
+        "on": {
+          "$value": "#ffffff"
+        }
+      },
+      "vermeil": {
+        "hi": {
+          "$value": "#f8e6b0"
+        },
+        "mid": {
+          "$value": "#dfbf6b"
+        },
+        "lo": {
+          "$value": "#bb963e"
+        },
+        "edge": {
+          "$value": "#735715"
+        },
+        "on": {
+          "$value": "#1a1302"
+        }
+      },
+      "rose": {
+        "hi": {
+          "$value": "#f6cfb4"
+        },
+        "mid": {
+          "$value": "#de9f77"
+        },
+        "lo": {
+          "$value": "#d08f66"
+        },
+        "edge": {
+          "$value": "#6e3f20"
+        },
+        "on": {
+          "$value": "#170903"
+        }
+      }
+    },
+    "ring": {
+      "edge": {
+        "$value": "#ffd76a"
+      },
+      "glow": {
+        "$value": "#ffae2b"
+      }
+    },
+    "tray": {
+      "$value": "#08090b"
+    }
   }
 }

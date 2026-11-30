@@ -14,9 +14,22 @@ export { Textarea, type TextareaProps } from './Textarea/Textarea'
 export { Tooltip, type TooltipProps } from './Tooltip/Tooltip'
 export { ToastProvider, useToast, type ToastProviderProps } from './Toast/Toast'
 export { GlowButton, type GlowButtonProps } from './GlowButton/GlowButton'
-export { ArgentProvider, useTheme, type ArgentProviderProps, type ArgentTheme } from './theme'
+export { ArgentProvider, type ArgentProviderProps } from './ArgentProvider'
+export { Salver, type SalverProps } from './Salver/Salver'
+export { Plate, type PlateProps } from './Plate/Plate'
+export { Hallmark, type HallmarkProps } from './Hallmark/Hallmark'
+export { useMetal } from './metal/context'
+export { useTheme, type ArgentTheme } from './theme'
 export type {
+  Accent,
+  BaseMetal,
   ButtonVariant,
+  Corners,
+  Finish,
+  Pairing,
+  PlateSize,
+  PlateStatus,
+  PlateTone,
   Option,
   ToastOptions,
   Tone,

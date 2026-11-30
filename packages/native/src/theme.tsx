@@ -9,9 +9,9 @@ export type ArgentTheme = Theme & {
   fontFamily?: string
 }
 
-const ThemeContext = createContext<ArgentTheme>({ ...themes.dark, name: 'dark' })
+export const ThemeContext = createContext<ArgentTheme>({ ...themes.dark, name: 'dark' })
 
-export type ArgentProviderProps = {
+type ThemeProviderProps = {
   /** @default 'system' */
   theme?: ThemePreference
   /** Family name of a font the app has already loaded, for example `DM Sans`. */
@@ -19,7 +19,7 @@ export type ArgentProviderProps = {
   children: ReactNode
 }
 
-export function ArgentProvider({ theme = 'system', fontFamily, children }: ArgentProviderProps) {
+export function ThemeProvider({ theme = 'system', fontFamily, children }: ThemeProviderProps) {
   const system: ThemeName = useColorScheme() === 'light' ? 'light' : 'dark'
   const name = resolveTheme(theme, system)
   const value = useMemo(() => ({ ...themes[name], name, fontFamily }), [name, fontFamily])

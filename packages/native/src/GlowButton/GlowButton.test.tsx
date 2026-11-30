@@ -1,7 +1,7 @@
 import { themes } from '@rajatweb/tokens/native'
 import { fireEvent, render, screen } from '@testing-library/react-native'
 import { AccessibilityInfo } from 'react-native'
-import { ArgentProvider } from '../theme'
+import { ArgentProvider } from '../ArgentProvider'
 import { GlowButton, type GlowButtonProps } from './GlowButton'
 
 const show = (props: Partial<GlowButtonProps> = {}) =>

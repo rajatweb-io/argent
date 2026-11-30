@@ -1,32 +1,46 @@
 .argent-switch {
+  position: relative;
   flex: none;
   box-sizing: border-box;
-  width: 44px;
-  height: 26px;
+  width: 56px;
+  height: 32px;
   padding: 2px;
   border: var(--argent-border-thin) solid var(--argent-color-border-control);
   border-radius: var(--argent-radius-full);
-  background: var(--argent-color-bg-surface);
   cursor: pointer;
 }
 
+/* The bar marks "on" without relying on colour. */
+.argent-switch::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 12px;
+  width: 3px;
+  height: 12px;
+  border-radius: 2px;
+  background: transparent;
+}
+
 .argent-switch[data-state='checked'] {
-  border-color: var(--argent-color-accent-solid);
-  background: var(--argent-color-accent-solid);
+  background: #55698c;
+}
+
+.argent-switch[data-state='checked']::before {
+  background: #fff;
 }
 
 .argent-switch__thumb {
   display: block;
-  width: 20px;
-  height: 20px;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  background: var(--argent-color-border-control);
   transition: transform var(--argent-motion-duration-fast) var(--argent-motion-easing-standard);
 }
 
 .argent-switch__thumb[data-state='checked'] {
-  background: var(--argent-color-accent-on);
-  transform: translateX(18px);
+  transform: translateX(24px);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,183 @@
+.argent-plate {
+  /* Theme colours are tuned for page backgrounds, so darken or lighten them for metal. */
+  --argent-color-text-primary: var(--argent-m-on);
+  --argent-color-text-secondary: var(--argent-m-on);
+  --argent-color-text-muted: var(--argent-m-on);
+  --argent-color-accent-text: var(--argent-m-on);
+  --argent-color-accent-soft: color-mix(in srgb, var(--argent-m-on) 14%, transparent);
+  --argent-color-border-control: color-mix(in srgb, var(--argent-m-on) 72%, transparent);
+  --argent-color-border-subtle: color-mix(in srgb, var(--argent-m-on) 30%, transparent);
+  --argent-color-focus-ring: var(--argent-m-on);
+  --argent-color-bg-surface: rgb(255 255 255 / 0.26);
+  --argent-color-status-success: #0b4426;
+  --argent-color-status-warning: #4a3000;
+  --argent-color-status-danger: #6a0c0c;
+  --argent-color-status-info: #0a3a63;
+  --argent-status: transparent;
+  --argent-texture-layer: linear-gradient(transparent, transparent) padding-box;
+  --argent-patina-layer: linear-gradient(transparent, transparent) padding-box;
+
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--argent-space-2);
+  min-width: 0;
+  grid-column: span var(--argent-columns, 1);
+  grid-row: span var(--argent-rows, 1);
+  padding: var(--argent-pad, 18px);
+  border: 1.5px solid transparent;
+  border-radius: var(--argent-radius, 22px);
+  color: var(--argent-m-on);
+  background:
+    var(--argent-texture-layer),
+    var(--argent-patina-layer),
+    radial-gradient(
+        circle at var(--argent-gx, 0px) var(--argent-gy, 0px),
+        var(--argent-m-hi),
+        var(--argent-m-mid) 380px,
+        var(--argent-m-lo) 1000px
+      )
+      padding-box,
+    conic-gradient(
+        from var(--argent-angle, 315deg),
+        #fff,
+        var(--argent-m-mid) 24%,
+        var(--argent-m-edge) 50%,
+        var(--argent-m-mid) 76%,
+        #fff
+      )
+      border-box;
+  box-shadow:
+    inset 0 0 12px 0 var(--argent-status),
+    inset 0 10px 44px -6px var(--argent-status),
+    inset 0 -6px 34px -10px var(--argent-status);
+  transition: box-shadow 0.4s;
+}
+
+.argent-plate[data-theme='dark'] {
+  --argent-color-bg-surface: rgb(0 0 0 / 0.34);
+  --argent-color-status-success: #b6f5d3;
+  --argent-color-status-warning: #ffe9a8;
+  --argent-color-status-danger: #ffd6d6;
+  --argent-color-status-info: #cdeaff;
+}
+
+.argent-plate:not([data-argent-metal='oxidised']) {
+  --argent-patina-layer: radial-gradient(
+      120% 120% at 50% 42%,
+      transparent 45%,
+      rgb(30 24 18 / calc(var(--argent-patina, 0) * 0.12))
+    )
+    padding-box;
+}
+
+.argent-plate .argent-control {
+  box-shadow: inset 2px 2px 5px rgb(0 0 0 / 0.35);
+}
+
+[data-finish='brushed'] .argent-plate {
+  --argent-texture-layer: repeating-linear-gradient(
+      90deg,
+      rgb(0 0 0 / calc(var(--argent-texture, 0.5) * 0.08)) 0 1px,
+      rgb(255 255 255 / calc(var(--argent-texture, 0.5) * 0.12)) 1px 2px,
+      transparent 2px 4px
+    )
+    padding-box;
+}
+
+[data-finish='mirror'] .argent-plate {
+  --argent-texture-layer: repeating-radial-gradient(
+      circle at var(--argent-gx, 0px) var(--argent-gy, 0px),
+      transparent 0,
+      rgb(255 255 255 / calc(var(--argent-texture, 0.5) * 0.12)) 90px,
+      rgb(0 0 0 / calc(var(--argent-texture, 0.5) * 0.08)) 150px,
+      transparent 250px
+    )
+    padding-box;
+}
+
+.argent-plate__edge {
+  position: absolute;
+  inset: -1.5px;
+  width: calc(100% + 3px);
+  height: calc(100% + 3px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.argent-plate__edge path {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2;
+}
+
+.argent-plate[data-cut] .argent-plate__edge path {
+  stroke: rgb(255 255 255 / 0.38);
+}
+
+/* Heraldic hatching: upright lines for red, diagonal for green. Status never relies on colour. */
+.argent-plate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--argent-hatch, none);
+  mask: radial-gradient(90% 100% at 50% 55%, transparent 40%, #000);
+  transition: opacity 0.4s;
+}
+
+.argent-plate[data-status='error'] {
+  --argent-status: rgb(255 82 71 / 0.6);
+  --argent-hatch: repeating-linear-gradient(90deg, #ff5247 0 1px, transparent 1px 8px);
+}
+
+.argent-plate[data-status='done'] {
+  --argent-status: rgb(95 227 155 / 0.6);
+  --argent-hatch: repeating-linear-gradient(45deg, #2fae6b 0 1px, transparent 1px 8px);
+}
+
+.argent-plate:is([data-status='error'], [data-status='done'])::after {
+  opacity: 0.6;
+}
+
+.argent-plate[data-status='error'] .argent-plate__edge path {
+  stroke: #ff5247;
+}
+
+.argent-plate[data-status='done'] .argent-plate__edge path {
+  stroke: #5fe39b;
+}
+
+@container (max-width: 1000px) {
+  .argent-plate {
+    grid-column: span min(var(--argent-columns, 1) * 2, 4);
+  }
+
+  .argent-plate[data-columns='2'] {
+    grid-column: 1 / -1;
+  }
+
+  .argent-plate[data-columns='1'] {
+    grid-column: span 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .argent-plate,
+  .argent-plate::after {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .argent-plate {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}
