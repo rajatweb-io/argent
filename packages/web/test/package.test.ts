@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 
 it('ships a stylesheet that needs nothing else', () => {
@@ -13,4 +13,13 @@ it('ships a stylesheet that needs nothing else', () => {
   expect(css).toContain('--argent-color-accent-solid:')
   const used = new Set(css.match(/var\((--argent-[\w-]+)/g)?.map((m) => m.slice(4)))
   for (const name of used) expect(css).toContain(`${name}:`)
+})
+
+it.each(['web', 'native'])('does not leak private packages into the %s build', (name) => {
+  const dist = `packages/${name}/dist`
+  if (!existsSync(dist)) return
+  for (const file of readdirSync(dist).filter((f) => /\.(c?js|d\.c?ts)$/.test(f))) {
+    const source = readFileSync(`${dist}/${file}`, 'utf8')
+    expect(source).not.toMatch(/from ['"](@rajatweb\/argent-core|\.)|require\(['"]@rajatweb/)
+  }
 })
