@@ -13,6 +13,7 @@
     "bundle:storybook": "EXPO_PUBLIC_STORYBOOK=true expo export --platform ios --platform android --output-dir dist-storybook"
   },
   "dependencies": {
+    "@rajatweb/argent-fitness": "^0.0.0",
     "@rajatweb/argent-native": "^0.0.0",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-community/datetimepicker": "9.2.1",

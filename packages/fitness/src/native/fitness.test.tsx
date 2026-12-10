@@ -1,0 +1,146 @@
+import { ArgentProvider } from '@rajatweb/argent-native'
+import { act, fireEvent, render, screen } from '@testing-library/react-native'
+import type { ReactElement } from 'react'
+import { AccessibilityInfo } from 'react-native'
+import { NumberStepper, SetLogger } from './index'
+
+// render and fireEvent are async here: React 19 commits through act.
+const show = (ui: ReactElement) => render(<ArgentProvider theme="dark">{ui}</ArgentProvider>)
+const button = (name: string) => screen.getByRole('button', { name })
+const press = (name: string) => fireEvent.press(button(name))
+
+beforeEach(() => {
+  jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true)
+})
+afterEach(() => {
+  jest.restoreAllMocks()
+  jest.useRealTimers()
+})
+
+describe('NumberStepper', () => {
+  it('steps exactly and stops at the bounds', async () => {
+    const onValueChange = jest.fn()
+    await show(
+      <NumberStepper
+        label="Weight"
+        defaultValue={20}
+        step={2.5}
+        min={20}
+        max={25}
+        unit="kg"
+        onValueChange={onValueChange}
+      />,
+    )
+    await press('Increase Weight')
+    await press('Increase Weight')
+    expect(onValueChange).toHaveBeenLastCalledWith(25)
+    expect(button('Weight: 25 kg')).toBeTruthy()
+    expect(button('Increase Weight')).toBeDisabled()
+    await press('Decrease Weight')
+    expect(button('Weight: 22.5 kg')).toBeTruthy()
+  })
+
+  it('repeats while held', async () => {
+    const onValueChange = jest.fn()
+    await show(<NumberStepper label="Reps" defaultValue={0} onValueChange={onValueChange} />)
+    jest.useFakeTimers()
+    await fireEvent(button('Increase Reps'), 'pressIn')
+    await act(async () => {
+      jest.advanceTimersByTime(400 + 100 * 3 + 10)
+    })
+    await fireEvent(button('Increase Reps'), 'pressOut')
+    await press('Increase Reps')
+    await act(async () => {
+      jest.advanceTimersByTime(1000)
+    })
+    // One on press-in, repeats at 400, 500, 600 and 700 ms, and the release press is ignored.
+    expect(onValueChange).toHaveBeenCalledTimes(5)
+    expect(onValueChange).toHaveBeenLastCalledWith(5)
+  })
+
+  it('lets a typed value in, snapped to the step', async () => {
+    const onValueChange = jest.fn()
+    await show(
+      <NumberStepper
+        label="Weight"
+        defaultValue={20}
+        step={2.5}
+        unit="kg"
+        onValueChange={onValueChange}
+      />,
+    )
+    await press('Weight: 20 kg')
+    const input = screen.getByLabelText('Weight')
+    await fireEvent.changeText(input, '42,54')
+    await fireEvent(input, 'submitEditing')
+    expect(onValueChange).toHaveBeenLastCalledWith(42.5)
+    expect(button('Weight: 42.5 kg')).toBeTruthy()
+  })
+
+  it('keeps the value when the typed text is not a number', async () => {
+    const onValueChange = jest.fn()
+    await show(<NumberStepper label="Reps" defaultValue={8} onValueChange={onValueChange} />)
+    await press('Reps: 8')
+    await fireEvent.changeText(screen.getByLabelText('Reps'), 'ten')
+    await fireEvent(screen.getByLabelText('Reps'), 'blur')
+    expect(onValueChange).not.toHaveBeenCalled()
+    expect(button('Reps: 8')).toBeTruthy()
+  })
+})
+
+describe('SetLogger', () => {
+  it('starts from the last set, takes an RPE, and logs the draft', async () => {
+    const onLog = jest.fn()
+    await show(
+      <SetLogger
+        setNumber={2}
+        targetSets={4}
+        loadUnit="kg"
+        last={{ weight: 22.5, reps: 9 }}
+        onLog={onLog}
+      />,
+    )
+    expect(button('Weight: 22.5 kg')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Same as last' })).toBeNull()
+    await press('Increase Weight')
+    await press('Decrease Reps')
+    await fireEvent.press(screen.getByRole('radio', { name: 'RPE 8, 2 reps left' }))
+    expect(screen.getByText('RPE 8, 2 reps left')).toBeTruthy()
+    await press('Log set 2 of 4')
+    expect(onLog).toHaveBeenCalledWith({ weight: 25, reps: 8, rpe: 8 })
+  })
+
+  it('offers "Same as last" only when the draft differs, and copies the numbers', async () => {
+    const onLog = jest.fn()
+    await show(
+      <SetLogger
+        setNumber={3}
+        loadUnit="kg"
+        defaultValues={{ weight: 20, reps: 8, rpe: null }}
+        last={{ weight: 22.5, reps: 10 }}
+        onLog={onLog}
+      />,
+    )
+    await press('Same as last')
+    expect(screen.queryByRole('button', { name: 'Same as last' })).toBeNull()
+    await press('Log set 3')
+    expect(onLog).toHaveBeenCalledWith({ weight: 22.5, reps: 10, rpe: null })
+  })
+
+  it('counts seconds for timed work and leaves weight out for bodyweight', async () => {
+    const onLog = jest.fn()
+    await show(<SetLogger setNumber={1} timed last={{ seconds: 30 }} onLog={onLog} />)
+    expect(screen.queryByRole('button', { name: /Weight/ })).toBeNull()
+    await press('Increase Seconds')
+    await press('Log set 1')
+    expect(onLog).toHaveBeenCalledWith({ seconds: 35, rpe: null })
+  })
+
+  it('ignores everything while disabled', async () => {
+    const onLog = jest.fn()
+    await show(<SetLogger setNumber={1} loadUnit="kg" disabled onLog={onLog} />)
+    await press('Increase Weight')
+    await press('Log set 1')
+    expect(onLog).not.toHaveBeenCalled()
+  })
+})

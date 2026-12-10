@@ -3,7 +3,10 @@ import type { StorybookConfig } from '@storybook/react-native-web-vite'
 // The React Native components, drawn in a browser by react-native-web so they can be
 // shared as a link. `npm run storybook:native` runs them on a phone.
 const config: StorybookConfig = {
-  stories: ['../../../packages/native/src/**/*.stories.tsx'],
+  stories: [
+    '../../../packages/native/src/**/*.stories.tsx',
+    '../../../packages/fitness/src/native/**/*.stories.tsx',
+  ],
   addons: ['@storybook/addon-docs'],
   framework: '@storybook/react-native-web-vite',
   core: { disableTelemetry: true },

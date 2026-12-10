@@ -23,7 +23,7 @@ export default defineConfig([
     languageOptions: { globals: globals.node },
   },
   {
-    files: ['packages/{web,native}/**/*.{ts,tsx}', 'apps/**/*.{ts,tsx}'],
+    files: ['packages/{web,native,fitness}/**/*.{ts,tsx}', 'apps/**/*.{ts,tsx}'],
     extends: [reactHooks.configs.flat.recommended],
     languageOptions: { globals: globals.browser },
   },
@@ -33,7 +33,7 @@ export default defineConfig([
   },
   {
     // The two platforms share code only through core.
-    files: ['packages/web/**', 'packages/core/**'],
+    files: ['packages/web/**', 'packages/core/**', 'packages/fitness/src/{web,core}/**'],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -42,7 +42,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['packages/native/**', 'packages/core/**'],
+    files: ['packages/native/**', 'packages/core/**', 'packages/fitness/src/{native,core}/**'],
     rules: {
       'no-restricted-imports': [
         'error',

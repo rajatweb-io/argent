@@ -1,0 +1,96 @@
+{
+  "name": "@rajatweb/argent-fitness",
+  "version": "0.0.0",
+  "description": "Training components built on Argent: steppers, set logging, rest timers and metric tiles.",
+  "license": "MIT",
+  "author": "Rajat Kumar (https://rajatweb.io)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rajatweb-io/argent.git",
+    "directory": "packages/fitness"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "argent-source": "./src/web/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./native": {
+      "argent-source": "./src/native/index.ts",
+      "types": "./dist/native.d.ts",
+      "default": "./dist/native.js"
+    },
+    "./styles.css": {
+      "argent-source": "./src/web/styles.css",
+      "default": "./dist/styles.css"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.web.json && tsc -p tsconfig.native.json",
+    "test": "jest"
+  },
+  "peerDependencies": {
+    "@rajatweb/argent": "^0.0.0",
+    "@rajatweb/argent-native": "^0.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-native": ">=0.76"
+  },
+  "peerDependenciesMeta": {
+    "@rajatweb/argent": {
+      "optional": true
+    },
+    "@rajatweb/argent-native": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@rajatweb/tokens": "^0.0.0"
+  },
+  "devDependencies": {
+    "@rajatweb/argent": "^0.0.0",
+    "@rajatweb/argent-native": "^0.0.0",
+    "@react-native/jest-preset": "^0.88.1",
+    "@storybook/react-native": "^10.7.3",
+    "@storybook/react-vite": "^10.6.9",
+    "@testing-library/react-native": "^14.1.0",
+    "@types/jest": "^30.0.0",
+    "expo": "~58.1.0",
+    "jest": "^30.5.2",
+    "jest-expo": "~58.0.16",
+    "react-native": "0.88.1",
+    "react-native-svg": "15.16.0",
+    "storybook": "^10.6.9",
+    "test-renderer": "^1.3.1"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "testMatch": [
+      "<rootDir>/src/native/**/*.test.tsx"
+    ],
+    "testEnvironmentOptions": {
+      "customExportConditions": [
+        "argent-source",
+        "require",
+        "react-native"
+      ]
+    }
+  }
+}

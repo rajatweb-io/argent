@@ -83,12 +83,17 @@ Every component below is on web and React Native, except ThemeToggle, which is w
 
 Values report through `onValueChange`, `onCheckedChange` and `onOpenChange` on both platforms. On React Native, Select opens a bottom sheet and Tooltip opens on a long press.
 
+## Fitness
+
+`@rajatweb/argent-fitness` holds training components built on Argent, used by Repwise: NumberStepper (web and native) and SetLogger (native), with RestTimer, MetricTile, ProgressRing and SyncBadge to follow. Web imports from the package root plus `@rajatweb/argent-fitness/styles.css`; React Native imports from `@rajatweb/argent-fitness/native`. They take values and callbacks only and know nothing about the app's data. See `packages/fitness/README.md`.
+
 ## How it fits together
 
 ```
 tokens (JSON) ──► tokens-cli ──► CSS variables ──► web
                             └──► native theme ───► native
 core (prop types, defaults) ─────► both
+fitness (web + native entries) ──► built on web and native
 ```
 
 - **Shared:** tokens, prop names, defaults and the component manifest.

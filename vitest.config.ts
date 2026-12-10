@@ -17,6 +17,17 @@ export default defineConfig({
       {
         test: { name: 'native', include: ['packages/native/test/**/*.test.ts'] },
       },
+      {
+        test: { name: 'fitness', include: ['packages/fitness/test/**/*.test.ts'] },
+      },
+      {
+        test: {
+          name: 'fitness-web',
+          environment: 'jsdom',
+          include: ['packages/fitness/src/web/**/*.test.{ts,tsx}'],
+          setupFiles: ['packages/web/test/setup.ts'],
+        },
+      },
     ],
   },
 })
