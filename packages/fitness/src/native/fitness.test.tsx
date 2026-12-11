@@ -2,7 +2,7 @@ import { ArgentProvider } from '@rajatweb/argent-native'
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
 import type { ReactElement } from 'react'
 import { AccessibilityInfo } from 'react-native'
-import { NumberStepper, SetLogger } from './index'
+import { MetricTile, NumberStepper, ProgressRing, SetLogger, SyncBadge, WeekStrip } from './index'
 
 // render and fireEvent are async here: React 19 commits through act.
 const show = (ui: ReactElement) => render(<ArgentProvider theme="dark">{ui}</ArgentProvider>)
@@ -142,5 +142,35 @@ describe('SetLogger', () => {
     await press('Increase Weight')
     await press('Log set 1')
     expect(onLog).not.toHaveBeenCalled()
+  })
+})
+
+describe('dashboard tiles', () => {
+  it('ProgressRing reports its value and shows the text', async () => {
+    await show(
+      <>
+        <ProgressRing
+          label="Sessions this week"
+          value={0.75}
+          valueText="3"
+          valueSuffix="/4"
+          caption="Sessions"
+        />
+        <MetricTile label="Volume this week" value="3,120" unit="kg" tone="accent" />
+        <SyncBadge pending={2} />
+        <WeekStrip
+          label="This week"
+          days={[
+            { key: 'a', label: 'Mon', state: 'done' },
+            { key: 'b', label: 'Thu', state: 'planned', today: true },
+          ]}
+        />
+      </>,
+    )
+    const ring = screen.getByRole('progressbar', { name: 'Sessions this week' })
+    expect(ring.props.accessibilityValue).toMatchObject({ now: 75, text: '3/4, Sessions' })
+    expect(screen.getByLabelText('Volume this week: 3,120 kg')).toBeTruthy()
+    expect(screen.getByText('2 to sync')).toBeTruthy()
+    expect(screen.getByLabelText('Thu: today, planned')).toBeTruthy()
   })
 })

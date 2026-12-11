@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
+  clampRatio,
+  describeDay,
+  ringArc,
+  syncText,
   atBound,
   describeRpe,
   differsFromLast,
@@ -82,5 +86,30 @@ describe('set logger', () => {
     expect(differsFromLast({ weight: 20, reps: 8 }, { weight: 20, reps: 8, rpe: 7 })).toBe(false)
     expect(differsFromLast({ weight: 20, reps: 8 }, { weight: 22.5, reps: 8 })).toBe(true)
     expect(differsFromLast({ reps: 8 }, { weight: 22.5, reps: 8 })).toBe(true)
+  })
+})
+
+describe('dashboard helpers', () => {
+  it('clamps ratios and sizes the ring arc', () => {
+    expect(clampRatio(-1)).toBe(0)
+    expect(clampRatio(2)).toBe(1)
+    expect(clampRatio(Number.NaN)).toBe(0)
+    const arc = ringArc(104, 10, 0.5)
+    expect(arc.radius).toBe(47)
+    expect(arc.filled).toBeCloseTo(arc.length / 2)
+  })
+
+  it('says the sync state in words', () => {
+    expect(syncText(0)).toBe('Synced')
+    expect(syncText(2)).toBe('2 to sync')
+    expect(syncText(0, true)).toBe('Offline')
+    expect(syncText(3, true)).toBe('Offline · 3 to sync')
+  })
+
+  it('describes a day for a screen reader', () => {
+    expect(describeDay({ key: '1', label: 'Thu', state: 'planned', today: true })).toBe(
+      'Thu: today, planned',
+    )
+    expect(describeDay({ key: '2', label: 'Sat', state: 'booked' })).toBe('Sat: session booked')
   })
 })

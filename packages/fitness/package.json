@@ -45,7 +45,8 @@
     "@rajatweb/argent-native": "^0.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-native": ">=0.76"
+    "react-native": ">=0.76",
+    "react-native-svg": ">=15"
   },
   "peerDependenciesMeta": {
     "@rajatweb/argent": {
@@ -58,6 +59,9 @@
       "optional": true
     },
     "react-native": {
+      "optional": true
+    },
+    "react-native-svg": {
       "optional": true
     }
   },

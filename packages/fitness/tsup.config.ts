@@ -17,6 +17,12 @@ export default defineConfig([
     format: ['esm'],
     target: 'es2022',
     dts: { entry: { native: 'src/native/index.ts' } },
-    external: ['react', 'react-native', '@rajatweb/argent-native', '@rajatweb/tokens'],
+    external: [
+      'react',
+      'react-native',
+      'react-native-svg',
+      '@rajatweb/argent-native',
+      '@rajatweb/tokens',
+    ],
   },
 ])
