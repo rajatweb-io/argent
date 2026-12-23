@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { describeRest, formatClock, restProgress, restRemaining } from '../src/core/rest'
 import {
   clampRatio,
   describeDay,
@@ -159,5 +160,30 @@ describe('trend', () => {
     )
     expect(trendLabelIndexes(3)).toEqual([0, 1, 2])
     expect(trendLabelIndexes(10)).toEqual([0, 3, 6, 9])
+  })
+})
+
+describe('rest timer helpers', () => {
+  it('counts whole seconds down and never below zero', () => {
+    expect(restRemaining(10_000, 0)).toBe(10)
+    expect(restRemaining(10_000, 9_100)).toBe(1)
+    expect(restRemaining(10_000, 12_000)).toBe(0)
+  })
+  it('turns remaining into a 0 to 1 share of the rest', () => {
+    expect(restProgress(45, 90)).toBe(0.5)
+    expect(restProgress(120, 90)).toBe(1)
+    expect(restProgress(10, 0)).toBe(0)
+  })
+  it('formats a clock', () => {
+    expect(formatClock(90)).toBe('1:30')
+    expect(formatClock(5)).toBe('0:05')
+    expect(formatClock(725)).toBe('12:05')
+  })
+  it('describes the rest for a screen reader', () => {
+    expect(describeRest(45, 90, 'Next: set 3 of 4')).toBe(
+      'Rest, 45 seconds left of 90. Next: set 3 of 4.',
+    )
+    expect(describeRest(1, 90)).toBe('Rest, 1 second left of 90')
+    expect(describeRest(0, 90)).toBe('Rest over')
   })
 })

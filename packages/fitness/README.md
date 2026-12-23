@@ -21,9 +21,10 @@ import { NumberStepper, SetLogger } from '@rajatweb/argent-fitness/native'
 | WeekStrip     | native      | Seven day tiles with a dot each: trained, planned, missed, booked or rest. Today has the accent edge. Optional `onSelect`.                       |
 | SyncBadge     | native      | "Synced", "2 to sync" or "Offline · 2 to sync" as a status Badge.                                                                                |
 | TrendChart    | native      | A line over a soft area, oldest left, latest point marked: the latest value, the change since the first point, high and low, a few dates.        |
+| RestTimer     | native      | The pause between sets: a clock on a Plate with a TimerRing round the edge, what comes next, +30 s and Skip. Clock derived from a timestamp.     |
 
 `useToneColor(tone)` gives the solid and soft colour for a tone, so an app's icons match the tiles.
 
-Next: RestTimer, SessionCard, ExerciseCard; web twins of the native-only components.
+Next: SessionCard, ExerciseCard; web twins of the native-only components.
 
 Shared logic lives in `src/core` with unit tests: step precision, bounds, parsing typed numbers, RPE words.

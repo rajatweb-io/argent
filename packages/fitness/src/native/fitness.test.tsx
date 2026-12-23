@@ -10,6 +10,7 @@ import {
   SyncBadge,
   TrendChart,
   WeekStrip,
+  RestTimer,
 } from './index'
 
 // render and fireEvent are async here: React 19 commits through act.
@@ -200,5 +201,34 @@ describe('TrendChart', () => {
   it('says when there is not enough data', async () => {
     await show(<TrendChart label="Body weight" points={points.slice(0, 1)} />)
     expect(screen.getByText('Not enough data yet')).toBeTruthy()
+  })
+})
+
+describe('RestTimer', () => {
+  it('counts down, fires onDone once, and extends', async () => {
+    jest.useFakeTimers()
+    const onDone = jest.fn()
+    const onSkip = jest.fn()
+    await show(
+      <RestTimer
+        seconds={2}
+        startedAt={Date.now()}
+        next="Next: set 2 of 3"
+        onDone={onDone}
+        onSkip={onSkip}
+      />,
+    )
+    const clock = (t: string) => screen.getByText(t, { includeHiddenElements: true })
+    expect(clock('0:02')).toBeTruthy()
+    expect(screen.getByText('Next: set 2 of 3')).toBeTruthy()
+    await press('+30 s')
+    expect(clock('0:32')).toBeTruthy()
+    await act(async () => {
+      jest.advanceTimersByTime(33_000)
+    })
+    expect(clock('0:00')).toBeTruthy()
+    expect(onDone).toHaveBeenCalledTimes(1)
+    await press('Next set')
+    expect(onSkip).toHaveBeenCalledTimes(1)
   })
 })

@@ -5,18 +5,24 @@ export { MetricTile, type MetricTileProps } from './MetricTile/MetricTile'
 export { WeekStrip, type WeekStripProps } from './WeekStrip/WeekStrip'
 export { SyncBadge, type SyncBadgeProps } from './SyncBadge/SyncBadge'
 export { TrendChart, type TrendChartProps } from './TrendChart/TrendChart'
+export { RestTimer, type RestTimerProps } from './RestTimer/RestTimer'
 export { useToneColor } from './tone'
 export {
   RPE_SCALE,
   SET_STEPS,
   clampRatio,
   describeDay,
+  describeRest,
   describeRpe,
   describeTrend,
+  formatClock,
   formatNumber,
   formatTrendValue,
   logLabel,
   repsInReserve,
+  restProgress,
+  restRemaining,
+  restTimerDefaults,
   ringArc,
   syncText,
   trendGeometry,
@@ -29,6 +35,7 @@ export {
   type MetricTone,
   type NumberStepperContract,
   type ProgressRingContract,
+  type RestTimerContract,
   type Rpe,
   type SetLoggerContract,
   type SetValues,
