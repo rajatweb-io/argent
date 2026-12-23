@@ -21,6 +21,7 @@ export function MetricTile({
   unit,
   tone = metricTileDefaults.tone,
   emphasis = metricTileDefaults.emphasis,
+  size = metricTileDefaults.size,
   icon,
   layout = 'row',
   style,
@@ -29,6 +30,8 @@ export function MetricTile({
   const { color, fontFamily } = useTheme()
   const { solid, soft } = useToneColor(tone)
   const row = layout === 'row'
+  const large = size === 'lg'
+  const valueSize = large ? base.font.size['3xl'] : base.font.size.xl
   return (
     <Plate
       label={`${label}: ${value}${unit ? ` ${unit}` : ''}`}
@@ -63,9 +66,10 @@ export function MetricTile({
           style={{
             color: emphasis ? solid : color.text.primary,
             fontFamily,
-            fontSize: base.font.size.xl,
+            fontSize: valueSize,
             fontWeight: base.font.weight.bold,
-            lineHeight: base.font.size.xl * 1.2,
+            lineHeight: valueSize * 1.15,
+            letterSpacing: large ? -1 : -0.3,
           }}
         >
           {value}
@@ -73,8 +77,9 @@ export function MetricTile({
             <Text
               style={{
                 color: color.text.muted,
-                fontSize: base.font.size.xs,
+                fontSize: large ? base.font.size.sm : base.font.size.xs,
                 fontWeight: base.font.weight.medium,
+                letterSpacing: 0,
               }}
             >
               {' '}

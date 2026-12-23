@@ -20,8 +20,9 @@ const TONE: Record<WeekDayState, 'success' | 'accent' | 'danger' | 'info' | 'neu
 /** Seven small tiles, one dot each: trained, planned, missed, booked or rest. Today has the accent edge. */
 export function WeekStrip({ label, days, selected, onSelect, style, testID }: WeekStripProps) {
   const { color, fontFamily } = useTheme()
+  const trained = useToneColor('success')
   const tones = {
-    success: useToneColor('success').solid,
+    success: trained.solid,
     accent: useToneColor('accent').solid,
     danger: useToneColor('danger').solid,
     info: useToneColor('info').solid,
@@ -36,7 +37,8 @@ export function WeekStrip({ label, days, selected, onSelect, style, testID }: We
     >
       {days.map((day) => {
         const open = selected === day.key
-        const edge = day.today || open ? tones.accent : color.border.subtle
+        const done = day.state === 'done'
+        const edge = day.today || open ? tones.accent : done ? trained.solid : color.border.subtle
         return (
           <Pressable
             key={day.key}
@@ -51,17 +53,22 @@ export function WeekStrip({ label, days, selected, onSelect, style, testID }: We
               gap: 6,
               paddingVertical: base.space[2] + 2,
               borderRadius: base.radius.lg,
-              backgroundColor: day.today || open ? color.bg.raised : color.bg.surface,
+              backgroundColor: done
+                ? trained.soft
+                : day.today || open
+                  ? color.bg.raised
+                  : color.bg.surface,
               borderWidth: 1,
               borderColor: edge,
             }}
           >
             <Text
               style={{
-                color: day.today ? color.text.primary : color.text.muted,
+                color: day.today || done ? color.text.primary : color.text.muted,
                 fontFamily,
                 fontSize: 11,
-                fontWeight: day.today ? base.font.weight.semibold : base.font.weight.regular,
+                fontWeight:
+                  day.today || done ? base.font.weight.semibold : base.font.weight.regular,
               }}
             >
               {day.label}

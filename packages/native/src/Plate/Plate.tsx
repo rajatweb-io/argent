@@ -53,7 +53,7 @@ export function Plate({ label, tone = 'base', status = 'idle', children, style }
           borderRadius: corners === 'square' ? Math.min(4, cornerSize) : cornerSize,
           boxShadow: tint
             ? `inset 0px 0px 60px -20px ${tint}`
-            : `inset 0px 1px 0px rgba(255, 255, 255, ${metal === 'oxidised' ? 0.06 : 0.5})`,
+            : `inset 0px 1px 0px rgba(255, 255, 255, ${metal === 'oxidised' ? 0.1 : 0.5})`,
         },
         { padding: 20 + inset },
         tint && { borderWidth: 2, borderColor: tint },

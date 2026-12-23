@@ -37,11 +37,14 @@ export type MetricTileContract = {
   tone?: MetricTone
   /** Colour the value too, not just the icon. @default false */
   emphasis?: boolean
+  /** `lg` is the display size: one number the screen is about. @default 'md' */
+  size?: 'md' | 'lg'
 }
 
 export const metricTileDefaults = {
   tone: 'neutral',
   emphasis: false,
+  size: 'md',
 } as const satisfies Partial<MetricTileContract>
 
 export type WeekDayState = 'done' | 'planned' | 'missed' | 'booked' | 'rest'
