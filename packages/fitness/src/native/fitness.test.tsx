@@ -2,7 +2,15 @@ import { ArgentProvider } from '@rajatweb/argent-native'
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
 import type { ReactElement } from 'react'
 import { AccessibilityInfo } from 'react-native'
-import { MetricTile, NumberStepper, ProgressRing, SetLogger, SyncBadge, WeekStrip } from './index'
+import {
+  MetricTile,
+  NumberStepper,
+  ProgressRing,
+  SetLogger,
+  SyncBadge,
+  TrendChart,
+  WeekStrip,
+} from './index'
 
 // render and fireEvent are async here: React 19 commits through act.
 const show = (ui: ReactElement) => render(<ArgentProvider theme="dark">{ui}</ArgentProvider>)
@@ -172,5 +180,25 @@ describe('dashboard tiles', () => {
     expect(screen.getByLabelText('Volume this week: 3,120 kg')).toBeTruthy()
     expect(screen.getByText('2 to sync')).toBeTruthy()
     expect(screen.getByLabelText('Thu: today, planned')).toBeTruthy()
+  })
+})
+
+describe('TrendChart', () => {
+  const points = [4120, 4380, 5210].map((value, i) => ({ key: `w${i}`, label: `W${i + 1}`, value }))
+
+  it('shows the latest value, the change and a summary for a screen reader', async () => {
+    await show(<TrendChart label="Weekly volume" points={points} unit="kg" />)
+    expect(
+      screen.getByLabelText(
+        'Weekly volume: 3 points, from 4,120 kg to 5,210 kg, latest 5,210 kg, up 26%',
+      ),
+    ).toBeTruthy()
+    expect(screen.getByText('5,210')).toBeTruthy()
+    expect(screen.getByText('▲ 1,090 kg since W1')).toBeTruthy()
+  })
+
+  it('says when there is not enough data', async () => {
+    await show(<TrendChart label="Body weight" points={points.slice(0, 1)} />)
+    expect(screen.getByText('Not enough data yet')).toBeTruthy()
   })
 })

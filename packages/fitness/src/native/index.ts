@@ -4,6 +4,7 @@ export { ProgressRing, type ProgressRingProps } from './ProgressRing/ProgressRin
 export { MetricTile, type MetricTileProps } from './MetricTile/MetricTile'
 export { WeekStrip, type WeekStripProps } from './WeekStrip/WeekStrip'
 export { SyncBadge, type SyncBadgeProps } from './SyncBadge/SyncBadge'
+export { TrendChart, type TrendChartProps } from './TrendChart/TrendChart'
 export { useToneColor } from './tone'
 export {
   RPE_SCALE,
@@ -11,11 +12,18 @@ export {
   clampRatio,
   describeDay,
   describeRpe,
+  describeTrend,
   formatNumber,
+  formatTrendValue,
   logLabel,
   repsInReserve,
   ringArc,
   syncText,
+  trendGeometry,
+  trendLabelIndexes,
+  trendRange,
+  type TrendChartContract,
+  type TrendPoint,
   type LoadUnit,
   type MetricTileContract,
   type MetricTone,

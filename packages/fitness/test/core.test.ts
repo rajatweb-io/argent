@@ -2,8 +2,13 @@ import { describe, expect, it } from 'vitest'
 import {
   clampRatio,
   describeDay,
+  describeTrend,
+  formatTrendValue,
   ringArc,
   syncText,
+  trendGeometry,
+  trendLabelIndexes,
+  trendRange,
   atBound,
   describeRpe,
   differsFromLast,
@@ -111,5 +116,48 @@ describe('dashboard helpers', () => {
       'Thu: today, planned',
     )
     expect(describeDay({ key: '2', label: 'Sat', state: 'booked' })).toBe('Sat: session booked')
+  })
+})
+
+describe('trend', () => {
+  const points = [4120, 4380, 4260, 5210].map((value, i) => ({
+    key: `w${i}`,
+    label: `W${i + 1}`,
+    value,
+  }))
+
+  it('formats to one decimal with grouping', () => {
+    expect(formatTrendValue(5210)).toBe('5,210')
+    expect(formatTrendValue(80.75)).toBe('80.8')
+    expect(formatTrendValue(81)).toBe('81')
+  })
+
+  it('pads the range and never drops below zero for positive data', () => {
+    expect(trendRange([])).toEqual({ min: 0, max: 1 })
+    expect(trendRange([80, 80])).toEqual({ min: 72, max: 88 })
+    const r = trendRange([0, 10])
+    expect(r.min).toBe(0)
+    expect(r.max).toBeCloseTo(11.2)
+  })
+
+  it('places the first point left, the last right, the high at the top', () => {
+    const g = trendGeometry(points, 200, 100, 10)
+    const [first, , , last] = g.coords
+    expect(first?.x).toBe(10)
+    expect(last?.x).toBe(190)
+    expect(last!.y).toBeLessThan(first!.y)
+    expect(g.line.startsWith('M10 ')).toBe(true)
+    expect(g.area.endsWith('Z')).toBe(true)
+  })
+
+  it('describes the trend and picks sparse labels', () => {
+    expect(describeTrend('Weekly volume', points, 'kg')).toBe(
+      'Weekly volume: 4 points, from 4,120 kg to 5,210 kg, latest 5,210 kg, up 26%',
+    )
+    expect(describeTrend('Weekly volume', points.slice(0, 1))).toBe(
+      'Weekly volume: not enough data yet',
+    )
+    expect(trendLabelIndexes(3)).toEqual([0, 1, 2])
+    expect(trendLabelIndexes(10)).toEqual([0, 3, 6, 9])
   })
 })
