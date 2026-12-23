@@ -23,12 +23,18 @@ export type TrendChartContract = {
   format?: (value: number) => string
   /** What to say with fewer than two points. @default 'Not enough data yet' */
   emptyText?: string
+  /**
+   * Which way is good, so the change line can be green or amber. Body weight is `either`:
+   * the app does not know whether the client wants it up or down. @default 'up'
+   */
+  goal?: 'up' | 'down' | 'either'
 }
 
 export const trendChartDefaults = {
   tone: 'accent',
   height: 120,
   emptyText: 'Not enough data yet',
+  goal: 'up',
 } as const satisfies Partial<TrendChartContract>
 
 /** One decimal at most, no trailing ".0", thousands grouped. */

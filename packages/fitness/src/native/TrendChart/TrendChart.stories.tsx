@@ -39,7 +39,7 @@ type Story = StoryObj<typeof meta>
 
 export const Volume: Story = {}
 export const BodyWeight: Story = {
-  args: { label: 'Body weight', points: weight, unit: 'kg', tone: 'info' },
+  args: { label: 'Body weight', points: weight, unit: 'kg', tone: 'info', goal: 'either' },
 }
 export const TopSet: Story = {
   args: {

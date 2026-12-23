@@ -31,6 +31,7 @@ export function TrendChart({
   height = trendChartDefaults.height,
   format = formatTrendValue,
   emptyText = trendChartDefaults.emptyText,
+  goal = trendChartDefaults.goal,
   style,
   testID,
 }: TrendChartProps) {
@@ -65,6 +66,12 @@ export function TrendChart({
   const hi = Math.max(...points.map((p) => p.value))
   const lo = Math.min(...points.map((p) => p.value))
   const up = last.value >= first.value
+  const changeColor =
+    goal === 'either' || last.value === first.value
+      ? color.text.muted
+      : (goal === 'up') === up
+        ? color.status.success
+        : color.status.warning
 
   return (
     <View
@@ -99,7 +106,7 @@ export function TrendChart({
             </Text>
           ) : null}
         </Text>
-        <Text style={{ ...muted, color: up ? color.status.success : color.status.warning }}>
+        <Text style={{ ...muted, color: changeColor }}>
           {up ? '▲' : '▼'} {format(Math.abs(last.value - first.value))}
           {unit ? ` ${unit}` : ''} since {first.label}
         </Text>
