@@ -13,6 +13,9 @@ const metals = [
   ['oxidised', 'Oxidised', '', 'Silver darkened on purpose. Used for contrast plates.'],
   ['vermeil', 'Vermeil', '', 'Gold over silver. An accent.'],
   ['rose', 'Rose vermeil', '', 'Rose gold over silver. An accent.'],
+  ['coral', 'Coral', '', 'Enamel, not metal: coral to orange. An accent.'],
+  ['mint', 'Mint', '', 'Enamel: mint green. An accent.'],
+  ['sky', 'Sky', '', 'Enamel: sky blue. An accent.'],
 ] as const
 
 export default function Metal() {

@@ -61,13 +61,13 @@ Argent is silver, so everything is made of it. Choose a metal and a finish once:
 </ArgentProvider>
 ```
 
-| Prop      | Values                                      |
-| --------- | ------------------------------------------- |
-| `metal`   | `fine` `britannia` `sterling` `coin` `gold` |
-| `finish`  | `satin` `brushed` `mirror`                  |
-| `pairing` | `mixed` `bright` `dark`                     |
-| `accent`  | `rose` `vermeil` `none`                     |
-| `corners` | `round` `square` `chamfer` `scoop`          |
+| Prop      | Values                                       |
+| --------- | -------------------------------------------- |
+| `metal`   | `fine` `britannia` `sterling` `coin` `gold`  |
+| `finish`  | `satin` `brushed` `mirror`                   |
+| `pairing` | `mixed` `bright` `dark`                      |
+| `accent`  | `rose` `vermeil` `coral` `mint` `sky` `none` |
+| `corners` | `round` `square` `chamfer` `scoop`           |
 
 Also `cornerSize`, `groove`, `texture`, `patina` and `maker`. Everything on a plate takes colours that suit its metal, and controls take the opposite metal. Put each status in words too: `status` only draws it.
 

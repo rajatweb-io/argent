@@ -32,7 +32,7 @@ export const choices = {
   metal: ['fine', 'britannia', 'sterling', 'coin', 'gold'],
   finish: ['satin', 'brushed', 'mirror'],
   pairing: ['mixed', 'bright', 'dark'],
-  accent: ['rose', 'vermeil', 'none'],
+  accent: ['rose', 'vermeil', 'coral', 'mint', 'sky', 'none'],
   corners: ['round', 'square', 'chamfer', 'scoop'],
 } as const
 

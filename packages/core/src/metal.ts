@@ -3,14 +3,14 @@ import type { ThemeName } from './common'
 /** Metals an app can be made of. */
 export type BaseMetal = 'fine' | 'britannia' | 'sterling' | 'coin' | 'gold'
 
-/** Every metal, including the plated and darkened ones. */
-export type Metal = BaseMetal | 'oxidised' | 'vermeil' | 'rose'
+/** Every metal, including the plated and darkened ones, and the three enamel accents (coral, mint, sky). */
+export type Metal = BaseMetal | 'oxidised' | 'vermeil' | 'rose' | 'coral' | 'mint' | 'sky'
 
 export type Finish = 'satin' | 'brushed' | 'mirror'
 
 export type Pairing = 'mixed' | 'bright' | 'dark'
 
-export type Accent = 'rose' | 'vermeil' | 'none'
+export type Accent = 'rose' | 'vermeil' | 'coral' | 'mint' | 'sky' | 'none'
 
 export type Corners = 'round' | 'square' | 'chamfer' | 'scoop'
 

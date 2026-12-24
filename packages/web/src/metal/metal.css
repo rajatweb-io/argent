@@ -63,6 +63,30 @@
   --argent-m-on: var(--argent-color-metal-rose-on);
 }
 
+[data-argent-metal='coral'] {
+  --argent-m-hi: var(--argent-color-metal-coral-hi);
+  --argent-m-mid: var(--argent-color-metal-coral-mid);
+  --argent-m-lo: var(--argent-color-metal-coral-lo);
+  --argent-m-edge: var(--argent-color-metal-coral-edge);
+  --argent-m-on: var(--argent-color-metal-coral-on);
+}
+
+[data-argent-metal='mint'] {
+  --argent-m-hi: var(--argent-color-metal-mint-hi);
+  --argent-m-mid: var(--argent-color-metal-mint-mid);
+  --argent-m-lo: var(--argent-color-metal-mint-lo);
+  --argent-m-edge: var(--argent-color-metal-mint-edge);
+  --argent-m-on: var(--argent-color-metal-mint-on);
+}
+
+[data-argent-metal='sky'] {
+  --argent-m-hi: var(--argent-color-metal-sky-hi);
+  --argent-m-mid: var(--argent-color-metal-sky-mid);
+  --argent-m-lo: var(--argent-color-metal-sky-lo);
+  --argent-m-edge: var(--argent-color-metal-sky-edge);
+  --argent-m-on: var(--argent-color-metal-sky-on);
+}
+
 [data-argent-control='fine'] {
   --argent-c-hi: var(--argent-color-metal-fine-hi);
   --argent-c-mid: var(--argent-color-metal-fine-mid);

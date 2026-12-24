@@ -344,6 +344,27 @@
         "on": {
           "$value": "#170903"
         }
+      },
+      "coral": {
+        "hi": { "$value": "#ff9a5c" },
+        "mid": { "$value": "#ff6b78" },
+        "lo": { "$value": "#ff5c7a" },
+        "edge": { "$value": "#d9476a" },
+        "on": { "$value": "#14060a" }
+      },
+      "mint": {
+        "hi": { "$value": "#9af0cf" },
+        "mid": { "$value": "#5fd3a6" },
+        "lo": { "$value": "#3fbf90" },
+        "edge": { "$value": "#2f9a73" },
+        "on": { "$value": "#06201a" }
+      },
+      "sky": {
+        "hi": { "$value": "#a6daff" },
+        "mid": { "$value": "#6ab8ff" },
+        "lo": { "$value": "#4fa3f5" },
+        "edge": { "$value": "#2f78c2" },
+        "on": { "$value": "#031018" }
       }
     },
     "ring": {
